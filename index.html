@@ -40,12 +40,10 @@
       </a>
 
       <nav class="main-nav" id="main-nav" aria-label="Primary">
-        <a href="#home" data-i18n="navHome"></a>
-        <a href="#accounts" data-i18n="navAccounts"></a>
-        <a href="#ledger" data-i18n="navLedger"></a>
-        <a href="#future-plan" data-i18n="navPlan"></a>
-        <a href="#gallery" data-i18n="navGallery"></a>
-        <a href="#posters" data-i18n="navPosters"></a>
+        <a href="#home" data-tab-link="home" data-i18n="navHome"></a>
+        <a href="#portal" data-tab-link="portal" data-i18n="navPortal"></a>
+        <a href="#future-plan" data-tab-link="future-plan" data-i18n="navPlan"></a>
+        <a href="#gallery" data-tab-link="gallery" data-i18n="navGallery"></a>
       </nav>
 
       <div class="header-actions">
@@ -72,6 +70,8 @@
   </header>
 
   <main id="main-content">
+    <!-- ==================== TAB 1: HOME ==================== -->
+    <div class="tab-panel active" data-tab-panel="home">
     <!-- Hero Section -->
     <section class="hero" id="home">
       <div class="hero-bg" aria-hidden="true">
@@ -85,9 +85,9 @@
           <p class="hero-subtitle" data-i18n="heroSubtitle"></p>
 
           <div class="hero-cta-row">
-            <a href="#about" class="btn btn-gold" data-i18n="heroCtaAbout"></a>
+            <a href="#portal" class="btn btn-gold" data-i18n="heroCtaPortal"></a>
             <a href="#future-plan" class="btn btn-outline-light" data-i18n="heroCtaPlan"></a>
-            <a href="#ledger" class="btn btn-ghost-light" data-i18n="heroCtaLedger"></a>
+            <a href="#about" class="btn btn-ghost-light" data-i18n="heroCtaAbout"></a>
           </div>
         </div>
 
@@ -165,7 +165,8 @@
             </div>
 
             <div class="about-actions">
-              <a href="#future-plan" class="btn btn-maroon" data-i18n="aboutBtnPlan"></a>
+              <a href="#portal" class="btn btn-maroon" data-i18n="aboutBtnPortal"></a>
+              <a href="#future-plan" class="btn btn-outline-maroon" data-i18n="aboutBtnPlan"></a>
               <button type="button" class="btn btn-gold" data-open-donate data-i18n="donateQrBtn"></button>
             </div>
           </div>
@@ -191,6 +192,23 @@
         </div>
       </div>
     </section>
+    </div><!-- /tab-panel: home -->
+
+    <!-- ==================== TAB 2: PUBLIC FINANCIAL TRANSPARENCY PORTAL ==================== -->
+    <div class="tab-panel" data-tab-panel="portal" hidden>
+      <div class="portal-subnav-bar" id="portal">
+        <div class="container portal-subnav-inner">
+          <div class="portal-subnav-title">
+            <span class="portal-dot" aria-hidden="true"></span>
+            <span data-i18n="navPortal"></span>
+          </div>
+          <div class="portal-subnav-links" role="navigation" aria-label="Portal sections">
+            <a href="#accounts" data-i18n="navAccounts"></a>
+            <a href="#ledger" data-i18n="navLedger"></a>
+            <a href="#posters" data-i18n="navPosters"></a>
+          </div>
+        </div>
+      </div>
 
     <!-- Key Highlights / At a Glance -->
     <section class="section section-accounts" id="accounts">
@@ -367,6 +385,48 @@
       </div>
     </section>
 
+    <!-- Official Verification Posters Section -->
+    <section class="section section-posters" id="posters">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-kicker" data-i18n="postersKicker"></span>
+          <h2 class="section-title" data-i18n="postersTitle"></h2>
+          <p class="section-desc" data-i18n="postersDesc"></p>
+        </div>
+
+        <div class="posters-grid">
+          <article class="poster-card">
+            <div class="poster-thumb-wrap" data-open-poster="income" role="button" tabindex="0" aria-label="Open full income poster">
+              <img src="images/aavak-rashi-income-poster.jpg" alt="Income Poster Aavak Rashi 54,58,311" loading="lazy" />
+              <span class="poster-badge badge-income" data-i18n="posterIncomeBadge"></span>
+            </div>
+            <div class="poster-body">
+              <span class="poster-file-label">aavak-rashi-income-poster.jpg</span>
+              <h3 data-i18n="posterIncomeTitle"></h3>
+              <p data-i18n="posterIncomeDesc"></p>
+              <button type="button" class="btn btn-maroon btn-sm" data-open-poster="income" data-i18n="btnViewFull"></button>
+            </div>
+          </article>
+
+          <article class="poster-card">
+            <div class="poster-thumb-wrap" data-open-poster="expense" role="button" tabindex="0" aria-label="Open full expense poster">
+              <img src="images/javak-kharch-expense-poster.jpg" alt="Expense Poster Javak Kharch Rashi 58,92,500" loading="lazy" />
+              <span class="poster-badge badge-expense" data-i18n="posterExpenseBadge"></span>
+            </div>
+            <div class="poster-body">
+              <span class="poster-file-label">javak-kharch-expense-poster.jpg</span>
+              <h3 data-i18n="posterExpenseTitle"></h3>
+              <p data-i18n="posterExpenseDesc"></p>
+              <button type="button" class="btn btn-maroon btn-sm" data-open-poster="expense" data-i18n="btnViewFull"></button>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+    </div><!-- /tab-panel: portal -->
+
+    <!-- ==================== TAB 3: FUTURE PLAN ==================== -->
+    <div class="tab-panel" data-tab-panel="future-plan" hidden>
     <!-- Future Plan Section -->
     <section class="section section-masterplan" id="future-plan">
       <div class="container">
@@ -423,7 +483,10 @@
         </div>
       </div>
     </section>
+    </div><!-- /tab-panel: future-plan -->
 
+    <!-- ==================== TAB 4: GALLERY ==================== -->
+    <div class="tab-panel" data-tab-panel="gallery" hidden>
     <!-- Named Photo Gallery Section -->
     <section class="section section-gallery" id="gallery">
       <div class="container">
@@ -438,45 +501,7 @@
         <div class="gallery-grid" id="gallery-grid"></div>
       </div>
     </section>
-
-    <!-- Official Verification Posters Section -->
-    <section class="section section-posters" id="posters">
-      <div class="container">
-        <div class="section-head">
-          <span class="section-kicker" data-i18n="postersKicker"></span>
-          <h2 class="section-title" data-i18n="postersTitle"></h2>
-          <p class="section-desc" data-i18n="postersDesc"></p>
-        </div>
-
-        <div class="posters-grid">
-          <article class="poster-card">
-            <div class="poster-thumb-wrap" data-open-poster="income" role="button" tabindex="0" aria-label="Open full income poster">
-              <img src="images/aavak-rashi-income-poster.jpg" alt="Income Poster Aavak Rashi 54,58,311" loading="lazy" />
-              <span class="poster-badge badge-income" data-i18n="posterIncomeBadge"></span>
-            </div>
-            <div class="poster-body">
-              <span class="poster-file-label">aavak-rashi-income-poster.jpg</span>
-              <h3 data-i18n="posterIncomeTitle"></h3>
-              <p data-i18n="posterIncomeDesc"></p>
-              <button type="button" class="btn btn-maroon btn-sm" data-open-poster="income" data-i18n="btnViewFull"></button>
-            </div>
-          </article>
-
-          <article class="poster-card">
-            <div class="poster-thumb-wrap" data-open-poster="expense" role="button" tabindex="0" aria-label="Open full expense poster">
-              <img src="images/javak-kharch-expense-poster.jpg" alt="Expense Poster Javak Kharch Rashi 58,92,500" loading="lazy" />
-              <span class="poster-badge badge-expense" data-i18n="posterExpenseBadge"></span>
-            </div>
-            <div class="poster-body">
-              <span class="poster-file-label">javak-kharch-expense-poster.jpg</span>
-              <h3 data-i18n="posterExpenseTitle"></h3>
-              <p data-i18n="posterExpenseDesc"></p>
-              <button type="button" class="btn btn-maroon btn-sm" data-open-poster="expense" data-i18n="btnViewFull"></button>
-            </div>
-          </article>
-        </div>
-      </div>
-    </section>
+    </div><!-- /tab-panel: gallery -->
 
     <!-- Gratitude / Community Pledge Banner -->
     <section class="gratitude-banner">
@@ -512,11 +537,12 @@
         <h4 data-i18n="footerNavTitle"></h4>
         <ul>
           <li><a href="#home" data-i18n="navHome"></a></li>
+          <li><a href="#portal" data-i18n="navPortal"></a></li>
           <li><a href="#accounts" data-i18n="navAccounts"></a></li>
           <li><a href="#ledger" data-i18n="navLedger"></a></li>
+          <li><a href="#posters" data-i18n="navPosters"></a></li>
           <li><a href="#future-plan" data-i18n="navPlan"></a></li>
           <li><a href="#gallery" data-i18n="navGallery"></a></li>
-          <li><a href="#posters" data-i18n="navPosters"></a></li>
         </ul>
       </div>
       <div class="footer-summary">

@@ -31,6 +31,7 @@
       en: "Khidiya Kurmi · Gaushala Construction Record"
     },
     navHome: { hi: "होम", en: "Home" },
+    navPortal: { hi: "पारदर्शिता पोर्टल", en: "Transparency Portal" },
     navAccounts: { hi: "आय-व्यय", en: "Accounts" },
     navLedger: { hi: "खर्च सूची", en: "Ledger" },
     navPlan: { hi: "भविष्य योजना", en: "Future Plan" },
@@ -60,6 +61,7 @@
       hi: "समस्त गौ-सेवक दानदाताओं के क्षेत्रीय योगदान से निर्मित गौशाला की संपूर्ण आवक राशि, 25 मदों का जावक खर्च विवरण, आगामी निर्माण कार्य योजना और नामित स्थल छायाचित्र एक ही स्थान पर।",
       en: "Complete record of community donations received, all 25 itemized construction expenses, the upcoming Gaushala master plan, and named site photographs—presented transparently in Hindi and English."
     },
+    heroCtaPortal: { hi: "पारदर्शिता पोर्टल", en: "Transparency Portal" },
     heroCtaAbout: { hi: "गौशाला परिचय", en: "About Gaushala" },
     heroCtaPlan: { hi: "भविष्य योजना", en: "Future Plan" },
     heroCtaLedger: { hi: "खर्च सूची देखें", en: "View Full Ledger" },
@@ -85,6 +87,7 @@
     pillar3Desc: { hi: "समस्त गौ-सेवक दानदाताओं के स्वेच्छापूर्ण योगदान से संचालित।", en: "Powered by voluntary regional donations from Gau-Sevak families." },
     pillar4Title: { hi: "पूर्ण पारदर्शिता", en: "Open Transparency" },
     pillar4Desc: { hi: "सभी 25 खर्च मदें, आवक-जावक पोस्टर एवं रजिस्टर सार्वजनिक।", en: "All 25 expense items, original posters & committee register open to all." },
+    aboutBtnPortal: { hi: "पारदर्शिता पोर्टल खोलें", en: "Open Transparency Portal" },
     aboutBtnPlan: { hi: "भविष्य योजना देखें", en: "Explore Future Plan" },
     mosaicMainCap: { hi: "12,000 वर्ग फिट मुख्य टीन शेड", en: "12,000 sq. ft. Main Tin Shed" },
     mosaicSub1Cap: { hi: "समिति बैठक एवं जन-संवाद", en: "Committee & Community Gathering" },
@@ -417,6 +420,7 @@
   // App State
   const state = {
     lang: localStorage.getItem("jbgs_lang") || "both",
+    tab: "home",
     category: "all",
     search: "",
     sort: "poster",
@@ -424,6 +428,63 @@
     lightboxList: [],
     lightboxIndex: 0
   };
+
+  // Map URL hashes to their parent tab panel
+  const HASH_TO_TAB = {
+    "": "home",
+    home: "home",
+    about: "home",
+    portal: "portal",
+    accounts: "portal",
+    ledger: "portal",
+    posters: "portal",
+    "future-plan": "future-plan",
+    gallery: "gallery"
+  };
+
+  function switchTab(tabId, scrollToId, updateHash = true) {
+    const validTab = ["home", "portal", "future-plan", "gallery"].includes(tabId) ? tabId : "home";
+    state.tab = validTab;
+
+    document.querySelectorAll("[data-tab-panel]").forEach((panel) => {
+      const active = panel.dataset.tabPanel === validTab;
+      panel.hidden = !active;
+      panel.classList.toggle("active", active);
+    });
+
+    document.querySelectorAll("[data-tab-link]").forEach((link) => {
+      const active = link.dataset.tabLink === validTab;
+      link.classList.toggle("active", active);
+      link.setAttribute("aria-current", active ? "page" : "false");
+    });
+
+    if (updateHash) {
+      const nextHash = "#" + (scrollToId && scrollToId !== validTab ? scrollToId : validTab);
+      if (window.location.hash !== nextHash) {
+        history.pushState(null, "", nextHash);
+      }
+    }
+
+    if (scrollToId && scrollToId !== validTab) {
+      const target = document.getElementById(scrollToId);
+      if (target) {
+        requestAnimationFrame(() => target.scrollIntoView({ behavior: "smooth" }));
+      }
+    } else {
+      window.scrollTo(0, 0);
+    }
+  }
+
+  function applyHashRoute(smoothScroll) {
+    const raw = window.location.hash.replace(/^#/, "").trim();
+    const mappedTab = HASH_TO_TAB[raw] || "home";
+    const subTarget = raw && raw !== mappedTab && raw !== "donate" ? raw : null;
+    switchTab(mappedTab, subTarget, false);
+    if (!smoothScroll && subTarget) {
+      const el = document.getElementById(subTarget);
+      if (el) el.scrollIntoView();
+    }
+  }
 
   if (!["hi", "en", "both"].includes(state.lang)) state.lang = "both";
 
@@ -896,23 +957,22 @@
       header.classList.toggle("scrolled", window.scrollY > 12);
     }, { passive: true });
 
-    // Highlight active navigation link on scroll (treating #about as part of Home)
-    const navLinks = [...document.querySelectorAll(".main-nav a[href^='#']")];
-    const observedSections = [...document.querySelectorAll("main section[id]")];
-    if ("IntersectionObserver" in window && observedSections.length) {
-      const observer = new IntersectionObserver(
-        (entries) => {
-          entries.forEach((entry) => {
-            if (!entry.isIntersecting) return;
-            const targetId = entry.target.id === "about" ? "#home" : `#${entry.target.id}`;
-            if (!navLinks.some((a) => a.getAttribute("href") === targetId)) return;
-            navLinks.forEach((a) => a.classList.toggle("active", a.getAttribute("href") === targetId));
-          });
-        },
-        { rootMargin: "-30% 0px -60% 0px", threshold: 0 }
-      );
-      observedSections.forEach((sec) => observer.observe(sec));
-    }
+    // Highlight active navigation link on tab switch & handle hash routing
+    document.addEventListener("click", (e) => {
+      const anchor = e.target.closest("a[href^='#']");
+      if (!anchor) return;
+      const hash = anchor.getAttribute("href").replace(/^#/, "");
+      if (hash === "donate") return;
+      if (Object.prototype.hasOwnProperty.call(HASH_TO_TAB, hash)) {
+        e.preventDefault();
+        const targetTab = HASH_TO_TAB[hash];
+        const subId = hash !== targetTab ? hash : null;
+        switchTab(targetTab, subId, true);
+        nav.classList.remove("open");
+        menuBtn.setAttribute("aria-expanded", "false");
+      }
+    });
+    window.addEventListener("hashchange", () => applyHashRoute(true));
 
     // Search & sort
     document.getElementById("ledger-search").addEventListener("input", (e) => {
@@ -937,7 +997,7 @@
       if (chartTarget) {
         state.category = chartTarget.dataset.filterCat;
         renderLedger();
-        document.getElementById("ledger").scrollIntoView({ behavior: "smooth" });
+        switchTab("portal", "ledger", true);
         return;
       }
 
@@ -1017,4 +1077,5 @@
   // Initialize
   renderAll();
   bindEvents();
+  applyHashRoute(false);
 })();

@@ -473,6 +473,69 @@ body[data-lang="both"] .kpi-value .bi-en::before {
   border-bottom-color: var(--gold-500);
 }
 
+/* Tab Panels & Portal Sub-Navigation Bar */
+.tab-panel[hidden] {
+  display: none !important;
+}
+.tab-panel.active {
+  animation: tabFadeIn 0.24s ease;
+}
+@keyframes tabFadeIn {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.portal-subnav-bar {
+  background: var(--maroon-900);
+  color: #fff;
+  border-bottom: 2px solid var(--gold-500);
+  padding: 0.78rem 0;
+}
+.portal-subnav-inner {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+.portal-subnav-title {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 1.05rem;
+  color: var(--gold-200);
+}
+.portal-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--gold-400);
+  flex-shrink: 0;
+}
+.portal-subnav-links {
+  display: flex;
+  gap: 0.55rem;
+  flex-wrap: wrap;
+}
+.portal-subnav-links a {
+  text-decoration: none;
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: #fff;
+  background: rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(247, 227, 183, 0.35);
+  border-radius: 999px;
+  padding: 0.35rem 0.85rem;
+  transition: background-color 0.18s ease, color 0.18s ease, border-color 0.18s ease;
+}
+.portal-subnav-links a:hover {
+  background: var(--gold-400);
+  color: var(--maroon-950);
+  border-color: var(--gold-400);
+}
+
 .header-actions {
   display: flex;
   align-items: center;
