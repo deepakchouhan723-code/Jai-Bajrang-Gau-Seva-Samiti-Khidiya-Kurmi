@@ -30,11 +30,12 @@
       hi: "खिड़िया कुर्मी · गौशाला निर्माण विवरण",
       en: "Khidiya Kurmi · Gaushala Construction Record"
     },
+    navHome: { hi: "होम", en: "Home" },
     navAccounts: { hi: "आय-व्यय", en: "Accounts" },
     navLedger: { hi: "खर्च सूची", en: "Ledger" },
-    navPlan: { hi: "कार्य योजना", en: "Master Plan" },
-    navGallery: { hi: "फोटो गैलरी", en: "Gallery" },
-    navPosters: { hi: "मूल पोस्टर", en: "Posters" },
+    navPlan: { hi: "भविष्य योजना", en: "Future Plan" },
+    navGallery: { hi: "गैलरी", en: "Gallery" },
+    navPosters: { hi: "पोस्टर", en: "Posters" },
     headerDonateBtn: { hi: "दान QR", en: "Donate" },
     donateQrBtn: { hi: "QR से दान करें", en: "Donate via QR" },
     footerQrTitle: { hi: "गौ-सेवा दान QR कोड", en: "Scan to Donate (UPI QR)" },
@@ -59,9 +60,36 @@
       hi: "समस्त गौ-सेवक दानदाताओं के क्षेत्रीय योगदान से निर्मित गौशाला की संपूर्ण आवक राशि, 25 मदों का जावक खर्च विवरण, आगामी निर्माण कार्य योजना और नामित स्थल छायाचित्र एक ही स्थान पर।",
       en: "Complete record of community donations received, all 25 itemized construction expenses, the upcoming Gaushala master plan, and named site photographs—presented transparently in Hindi and English."
     },
+    heroCtaAbout: { hi: "गौशाला परिचय", en: "About Gaushala" },
+    heroCtaPlan: { hi: "भविष्य योजना", en: "Future Plan" },
     heroCtaLedger: { hi: "खर्च सूची देखें", en: "View Full Ledger" },
-    heroCtaGallery: { hi: "नामित फोटो गैलरी", en: "Named Photo Gallery" },
-    heroCtaPosters: { hi: "मूल पोस्टर सत्यापित करें", en: "Verify Posters" },
+
+    aboutKicker: { hi: "गौशाला परिचय", en: "About Our Gaushala" },
+    aboutTitle: {
+      hi: "जन-सहयोग से निर्मित सेवा एवं आस्था का केंद्र",
+      en: "A Sanctuary Built Through Community Devotion"
+    },
+    aboutLead: {
+      hi: "जय बजरंग गौ-सेवा समिति, खिड़िया कुर्मी क्षेत्र के समस्त गौ-सेवक दानदाताओं के सहयोग से संचालित एक समर्पित गौशाला है।",
+      en: "Jai Bajrang Gau-Seva Samiti, Khidiya Kurmi is a community-led Gaushala built and sustained entirely through regional contributions from Gau-Sevak donors."
+    },
+    aboutBody: {
+      hi: "पहाड़ियों की शांत पृष्ठभूमि में 2 एकड़ खरीदी गई भूमि पर मिट्टी व लाल कोपरा भराई, 12,000 वर्ग फिट टीन शेड और फर्श निर्माण, 300 ट्रॉली भूसा भण्डार, फेंसिंग जाली, बिजली सीमेंट खम्भे, पानी की मोटर, खनोटे तथा रखवाला आवास जैसे मूलभूत कार्य पूरे हो चुके हैं।",
+      en: "Set against serene hills on 2 acres of purchased land, foundational works including black soil & red kopra leveling, a 12,000 sq. ft. tin shed and flooring, 300 trolleys of fodder storage, perimeter fencing, cement electric poles, water motor, feeding troughs, and caretaker quarters are already completed."
+    },
+    pillar1Title: { hi: "सुरक्षित गौ-आवास", en: "Safe Cattle Shelter" },
+    pillar1Desc: { hi: "2 एकड़ भूमि पर 12,000 वर्ग फिट टीन शेड, फर्श एवं लेबर मकान।", en: "12,000 sq. ft. tin shed, concrete flooring & caretaker quarters on 2 acres." },
+    pillar2Title: { hi: "चारा एवं जल व्यवस्था", en: "Fodder & Water" },
+    pillar2Desc: { hi: "300 ट्रॉली भूसा, भूसा मशीन, खनोटे एवं पानी की मोटर।", en: "300 trolleys bhusa stock, filling machine, troughs & water pump." },
+    pillar3Title: { hi: "क्षेत्रीय जन-भागीदारी", en: "Community Driven" },
+    pillar3Desc: { hi: "समस्त गौ-सेवक दानदाताओं के स्वेच्छापूर्ण योगदान से संचालित।", en: "Powered by voluntary regional donations from Gau-Sevak families." },
+    pillar4Title: { hi: "पूर्ण पारदर्शिता", en: "Open Transparency" },
+    pillar4Desc: { hi: "सभी 25 खर्च मदें, आवक-जावक पोस्टर एवं रजिस्टर सार्वजनिक।", en: "All 25 expense items, original posters & committee register open to all." },
+    aboutBtnPlan: { hi: "भविष्य योजना देखें", en: "Explore Future Plan" },
+    mosaicMainCap: { hi: "12,000 वर्ग फिट मुख्य टीन शेड", en: "12,000 sq. ft. Main Tin Shed" },
+    mosaicSub1Cap: { hi: "समिति बैठक एवं जन-संवाद", en: "Committee & Community Gathering" },
+    mosaicSub2Cap: { hi: "2 एकड़ भूमि समतलीकरण", en: "2-Acre Land Development" },
+    mosaicSub3Cap: { hi: "फेंसिंग जाली, ट्रैक्टर-ट्रॉली एवं खम्भे", en: "Fencing Rolls, Tractor-Trolley & Poles" },
     heroCardBadge: { hi: "सत्यापित सारांश", en: "Verified Summary" },
     heroCardTitle: { hi: "गौशाला निर्माण वित्तीय स्थिति", en: "Construction Financial Status" },
     metricIncomeLabel: { hi: "कुल आवक राशि (दान)", en: "Total Funds Received" },
@@ -119,12 +147,16 @@
     reconExpense: { hi: "कुल जावक (खर्च)", en: "Total Expenses" },
     reconBalance: { hi: "शेष कमी (आवश्यक)", en: "Net Shortfall" },
 
-    planKicker: { hi: "भविष्य का विस्तार", en: "Future Expansion" },
-    planTitle: { hi: "आगामी गौ-शाला निर्माण कार्य योजना", en: "Upcoming Gaushala Master Plan" },
+    planKicker: { hi: "भविष्य योजना · Future Plan", en: "Future Plan" },
+    planTitle: { hi: "आगामी गौ-शाला निर्माण कार्य योजना", en: "Future Gaushala Expansion Plan" },
     planDesc: {
-      hi: "स्थल पर प्रदर्शित मानचित्र (सीधा किया गया चित्र) के अनुसार मुख्य शेड, भूसा भण्डार, नए सोलर शेड और गौशाला हॉल की योजना।",
-      en: "Proposed layout from the on-site architectural board (straightened upright for readability), detailing sheds, fodder stores, solar roofs, and the central hall."
+      hi: "स्थल पर प्रदर्शित मानचित्र (सीधा किया गया चित्र) के अनुसार मुख्य शेड, भूसा भण्डार, नए सोलर शेड और गौशाला हॉल की प्रस्तावित भविष्य योजना।",
+      en: "Proposed expansion layout from the on-site architectural board (straightened upright for readability), detailing future sheds, fodder storage, solar roofs, and the central hall."
     },
+    pmMainLabel: { hi: "मुख्य शेड", en: "Main Shed" },
+    pmFodderLabel: { hi: "2× भूसा भण्डार", en: "2× Fodder Sheds" },
+    pmSolarLabel: { hi: "2× सोलर शेड", en: "2× Solar Sheds" },
+    pmHallLabel: { hi: "गौशाला हॉल", en: "Central Hall" },
     planPhotoTag: { hi: "सीधा किया गया मानचित्र", en: "Upright Master Plan" },
     planCaptionTitle: {
       hi: "नामित चित्र: आगामी गौ-शाला निर्माण कार्य योजना (gaushala-future-master-plan.jpg)",
@@ -863,6 +895,24 @@
     window.addEventListener("scroll", () => {
       header.classList.toggle("scrolled", window.scrollY > 12);
     }, { passive: true });
+
+    // Highlight active navigation link on scroll (treating #about as part of Home)
+    const navLinks = [...document.querySelectorAll(".main-nav a[href^='#']")];
+    const observedSections = [...document.querySelectorAll("main section[id]")];
+    if ("IntersectionObserver" in window && observedSections.length) {
+      const observer = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (!entry.isIntersecting) return;
+            const targetId = entry.target.id === "about" ? "#home" : `#${entry.target.id}`;
+            if (!navLinks.some((a) => a.getAttribute("href") === targetId)) return;
+            navLinks.forEach((a) => a.classList.toggle("active", a.getAttribute("href") === targetId));
+          });
+        },
+        { rootMargin: "-30% 0px -60% 0px", threshold: 0 }
+      );
+      observedSections.forEach((sec) => observer.observe(sec));
+    }
 
     // Search & sort
     document.getElementById("ledger-search").addEventListener("input", (e) => {

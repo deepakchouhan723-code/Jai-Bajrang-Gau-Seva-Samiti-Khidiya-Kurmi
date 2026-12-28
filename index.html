@@ -29,7 +29,7 @@
   <!-- Sticky Header -->
   <header class="site-header" id="site-header">
     <div class="container header-inner">
-      <a href="#hero" class="brand" aria-label="Jai Bajrang Gau-Seva Samiti Home">
+      <a href="#home" class="brand" aria-label="Jai Bajrang Gau-Seva Samiti Home">
         <span class="brand-emblem">
           <img src="images/gaushala-logo.jpg" alt="जय बजरंग गौ-सेवा समिति लोगो — Jai Bajrang Gau-Seva Samiti Logo" width="48" height="48" />
         </span>
@@ -40,9 +40,10 @@
       </a>
 
       <nav class="main-nav" id="main-nav" aria-label="Primary">
+        <a href="#home" data-i18n="navHome"></a>
         <a href="#accounts" data-i18n="navAccounts"></a>
         <a href="#ledger" data-i18n="navLedger"></a>
-        <a href="#masterplan" data-i18n="navPlan"></a>
+        <a href="#future-plan" data-i18n="navPlan"></a>
         <a href="#gallery" data-i18n="navGallery"></a>
         <a href="#posters" data-i18n="navPosters"></a>
       </nav>
@@ -72,7 +73,7 @@
 
   <main id="main-content">
     <!-- Hero Section -->
-    <section class="hero" id="hero">
+    <section class="hero" id="home">
       <div class="hero-bg" aria-hidden="true">
         <img src="images/tin-shed-exterior-12000sqft.jpg" alt="" />
         <div class="hero-overlay"></div>
@@ -84,9 +85,9 @@
           <p class="hero-subtitle" data-i18n="heroSubtitle"></p>
 
           <div class="hero-cta-row">
-            <a href="#ledger" class="btn btn-gold" data-i18n="heroCtaLedger"></a>
-            <a href="#gallery" class="btn btn-outline-light" data-i18n="heroCtaGallery"></a>
-            <a href="#posters" class="btn btn-ghost-light" data-i18n="heroCtaPosters"></a>
+            <a href="#about" class="btn btn-gold" data-i18n="heroCtaAbout"></a>
+            <a href="#future-plan" class="btn btn-outline-light" data-i18n="heroCtaPlan"></a>
+            <a href="#ledger" class="btn btn-ghost-light" data-i18n="heroCtaLedger"></a>
           </div>
         </div>
 
@@ -119,6 +120,75 @@
             </div>
           </div>
         </aside>
+      </div>
+    </section>
+
+    <!-- Home: About Gaushala & Photo Showcase -->
+    <section class="section section-about" id="about">
+      <div class="container">
+        <div class="about-grid">
+          <div class="about-copy">
+            <span class="section-kicker" data-i18n="aboutKicker"></span>
+            <h2 class="about-title" data-i18n="aboutTitle"></h2>
+            <p class="about-lead" data-i18n="aboutLead"></p>
+            <p class="about-body" data-i18n="aboutBody"></p>
+
+            <div class="about-pillars">
+              <article class="pillar-card">
+                <span class="pillar-icon" aria-hidden="true">🏡</span>
+                <div>
+                  <h3 data-i18n="pillar1Title"></h3>
+                  <p data-i18n="pillar1Desc"></p>
+                </div>
+              </article>
+              <article class="pillar-card">
+                <span class="pillar-icon" aria-hidden="true">🌾</span>
+                <div>
+                  <h3 data-i18n="pillar2Title"></h3>
+                  <p data-i18n="pillar2Desc"></p>
+                </div>
+              </article>
+              <article class="pillar-card">
+                <span class="pillar-icon" aria-hidden="true">🤝</span>
+                <div>
+                  <h3 data-i18n="pillar3Title"></h3>
+                  <p data-i18n="pillar3Desc"></p>
+                </div>
+              </article>
+              <article class="pillar-card">
+                <span class="pillar-icon" aria-hidden="true">📋</span>
+                <div>
+                  <h3 data-i18n="pillar4Title"></h3>
+                  <p data-i18n="pillar4Desc"></p>
+                </div>
+              </article>
+            </div>
+
+            <div class="about-actions">
+              <a href="#future-plan" class="btn btn-maroon" data-i18n="aboutBtnPlan"></a>
+              <button type="button" class="btn btn-gold" data-open-donate data-i18n="donateQrBtn"></button>
+            </div>
+          </div>
+
+          <div class="about-mosaic" aria-label="Gaushala Site Photographs">
+            <figure class="mosaic-item mosaic-main" data-lightbox-id="tin-shed-exterior" role="button" tabindex="0">
+              <img src="images/tin-shed-exterior-12000sqft.jpg" alt="12,000 sq. ft. Main Tin Shed" loading="lazy" />
+              <figcaption data-i18n="mosaicMainCap"></figcaption>
+            </figure>
+            <figure class="mosaic-item" data-lightbox-id="samiti-baithak" role="button" tabindex="0">
+              <img src="images/samiti-baithak-tin-shed.jpg" alt="Committee & Community Meeting" class="pos-top" loading="lazy" />
+              <figcaption data-i18n="mosaicSub1Cap"></figcaption>
+            </figure>
+            <figure class="mosaic-item" data-lightbox-id="land-leveling" role="button" tabindex="0">
+              <img src="images/land-leveling-site-view.jpg" alt="2 Acre Land Leveling Site" loading="lazy" />
+              <figcaption data-i18n="mosaicSub2Cap"></figcaption>
+            </figure>
+            <figure class="mosaic-item mosaic-wide" data-lightbox-id="fencing-materials" role="button" tabindex="0">
+              <img src="images/fencing-materials-tractor-site.jpg" alt="Fencing Materials, Tractor-Trolley and Cement Poles" loading="lazy" />
+              <figcaption data-i18n="mosaicSub3Cap"></figcaption>
+            </figure>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -297,13 +367,36 @@
       </div>
     </section>
 
-    <!-- Future Master Plan Section -->
-    <section class="section section-masterplan" id="masterplan">
+    <!-- Future Plan Section -->
+    <section class="section section-masterplan" id="future-plan">
       <div class="container">
         <div class="section-head">
           <span class="section-kicker" data-i18n="planKicker"></span>
           <h2 class="section-title" data-i18n="planTitle"></h2>
           <p class="section-desc" data-i18n="planDesc"></p>
+        </div>
+
+        <div class="plan-metrics-strip">
+          <div class="plan-metric">
+            <span data-i18n="pmMainLabel"></span>
+            <strong>17,640 sq. ft.</strong>
+            <small>210 × 84 ft</small>
+          </div>
+          <div class="plan-metric">
+            <span data-i18n="pmFodderLabel"></span>
+            <strong>7,392 sq. ft.</strong>
+            <small>2 × (84 × 44 ft)</small>
+          </div>
+          <div class="plan-metric">
+            <span data-i18n="pmSolarLabel"></span>
+            <strong>8,800 sq. ft.</strong>
+            <small>2 × (44 × 100 ft)</small>
+          </div>
+          <div class="plan-metric">
+            <span data-i18n="pmHallLabel"></span>
+            <strong>11,000 sq. ft.</strong>
+            <small>100 × 110 ft</small>
+          </div>
         </div>
 
         <div class="masterplan-grid">
@@ -418,9 +511,10 @@
       <div class="footer-links">
         <h4 data-i18n="footerNavTitle"></h4>
         <ul>
+          <li><a href="#home" data-i18n="navHome"></a></li>
           <li><a href="#accounts" data-i18n="navAccounts"></a></li>
           <li><a href="#ledger" data-i18n="navLedger"></a></li>
-          <li><a href="#masterplan" data-i18n="navPlan"></a></li>
+          <li><a href="#future-plan" data-i18n="navPlan"></a></li>
           <li><a href="#gallery" data-i18n="navGallery"></a></li>
           <li><a href="#posters" data-i18n="navPosters"></a></li>
         </ul>
