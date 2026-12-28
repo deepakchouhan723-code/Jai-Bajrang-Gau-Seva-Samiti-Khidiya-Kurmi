@@ -69,14 +69,14 @@
 
     noticeBadgeLabel: { hi: "महत्वपूर्ण सूचना", en: "Important Notice" },
     homeNoticeHeadline: {
-      hi: "रजिस्टर विवरण सार्वजनिक है · शेष निर्माण राशि हेतु ₹4,34,189 का सहयोग अपेक्षित",
-      en: "Official register open for inspection · ₹4,34,189 funding gap remains"
+      hi: "🙏 27 दिसंबर बैठक में पधारे समस्त क्षेत्रवासियों, गौभक्तों एवं दानदाताओं का हृदय से आभार!",
+      en: "🙏 Heartfelt Gratitude to Everyone Who Attended the 27 December Meeting!"
     },
     homeNoticeBody: {
-      hi: "गौ-शाला निर्माण सहयोग राशि एवं सभी 25 खर्च मदों का विस्तृत विवरण रजिस्टर पर उपलब्ध है। दान QR कोड से सीधे सहयोग करें।",
-      en: "Complete donor-wise contributions and all 25 construction expense vouchers are available in the committee register. Donate directly via UPI QR."
+      hi: "जय गौमाता! जय श्री राम! बैठक में पधारकर अमूल्य समय एवं सुझाव देने हेतु समस्त गौसेवकों की ओर से कोटि-कोटि धन्यवाद।",
+      en: "Jai Gaumata! Jai Shri Ram! Sincere thanks from all Gau-Sevaks for your valuable time, blessings, and suggestions."
     },
-    homeNoticeBtn: { hi: "सभी सूचनाएँ देखें →", en: "View All Notices →" },
+    homeNoticeBtn: { hi: "पूरी सूचना पढ़ें →", en: "Read Full Notice →" },
     noticesKicker: { hi: "समिति सूचना पट्ट", en: "Committee Bulletin" },
     noticesTitle: { hi: "महत्वपूर्ण सूचनाएँ", en: "Important Notices" },
     noticesDesc: {
@@ -440,6 +440,45 @@
   const NOTICES = [
     {
       code: "NOTICE-01",
+      featured: true,
+      cls: "notice-featured",
+      tagHi: "27 दिसंबर बैठक · आभार संदेश",
+      tagEn: "27 Dec Meeting · Gratitude",
+      titleHi: "🙏 जय गौमाता 🙏 🚩 जय श्री राम 🚩 — हृदय से आभार एवं धन्यवाद!",
+      titleEn: "🙏 Jai Gaumata 🙏 🚩 Jai Shri Ram 🚩 — Heartfelt Gratitude & Thanks!",
+      bodyHi: `कल दिनांक 27 दिसंबर को खड़िया कुर्मी गौशाला प्रांगण में आयोजित बैठक में पधारे समस्त क्षेत्रवासियों, गौभक्तों एवं दानदाताओं का गौसेवकों की ओर से हृदय की गहराइयों से बहुत-बहुत धन्यवाद एवं आभार।
+
+आप सभी ने अपना अमूल्य समय निकालकर बैठक में सहभागिता की और गौमाता की सेवा एवं गौशाला के निर्माण व संचालन से जुड़े विषयों पर अपने विचार एवं सुझाव साझा किए।
+
+गौसेवा केवल कुछ लोगों की जिम्मेदारी नहीं, बल्कि हम सभी का सामूहिक धर्म और कर्तव्य है। आपका साथ, विश्वास और सहयोग ही हमारी सबसे बड़ी ताकत है।
+
+आशा है कि भविष्य में भी आपका प्रेम, आशीर्वाद एवं सहयोग इसी प्रकार मिलता रहेगा।
+
+गौमाता की सेवा में आपका एक-एक कदम हमारे लिए अनमोल है।
+
+🙏 समस्त गौसेवकों की ओर से आप सभी का कोटि-कोटि धन्यवाद!
+
+जय गौमाता! जय गोपाल! 🐄`,
+      bodyEn: `From the depths of our hearts, all Gau-Sevaks express sincere gratitude and thanks to every villager, Gau-bhakt, and donor who attended the meeting held on 27 December at the Khadiya Kurmi Gaushala premises.
+
+You took out your precious time to participate in the meeting and shared valuable thoughts and suggestions on the service of Gaumata and the construction and management of the Gaushala.
+
+Gau-seva is not the responsibility of just a few individuals, but our shared dharma and duty. Your companionship, trust, and support are our greatest strength.
+
+We hope to continue receiving your love, blessings, and cooperation in the future as well.
+
+Every single step you take in the service of Gaumata is priceless to us.
+
+🙏 Heartfelt thanks from all Gau-Sevaks!
+
+Jai Gaumata! Jai Gopal! 🐄`,
+      actions: [
+        { type: "lightbox", target: "samiti-baithak", cls: "btn-gold", hi: "बैठक का फोटो देखें", en: "View Meeting Photo" },
+        { type: "donate", cls: "btn-maroon", hi: "QR से दान करें", en: "Donate via QR" }
+      ]
+    },
+    {
+      code: "NOTICE-02",
       cls: "",
       tagHi: "आधिकारिक सूचना",
       tagEn: "Official",
@@ -453,7 +492,7 @@
       ]
     },
     {
-      code: "NOTICE-02",
+      code: "NOTICE-03",
       cls: "notice-gold",
       tagHi: "वित्तीय अपील",
       tagEn: "Funding Appeal",
@@ -467,7 +506,7 @@
       ]
     },
     {
-      code: "NOTICE-03",
+      code: "NOTICE-04",
       cls: "notice-sage",
       tagHi: "दान सूचना",
       tagEn: "Donation",
@@ -481,7 +520,7 @@
       ]
     },
     {
-      code: "NOTICE-04",
+      code: "NOTICE-05",
       cls: "notice-blue",
       tagHi: "भविष्य योजना",
       tagEn: "Expansion",
@@ -1009,6 +1048,9 @@
           }
           if (act.type === "poster") {
             return `<button type="button" class="btn ${act.cls} btn-sm" data-open-poster="${act.target}">${label}</button>`;
+          }
+          if (act.type === "lightbox") {
+            return `<button type="button" class="btn ${act.cls} btn-sm" data-lightbox-id="${act.target}">${label}</button>`;
           }
           if (act.type === "download") {
             return `<a href="${act.href}" download="${act.filename}" class="btn ${act.cls} btn-sm">${label}</a>`;
