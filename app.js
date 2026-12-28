@@ -152,10 +152,6 @@
 
     planKicker: { hi: "भविष्य योजना · Future Plan", en: "Future Plan" },
     planTitle: { hi: "आगामी गौ-शाला निर्माण कार्य योजना", en: "Future Gaushala Expansion Plan" },
-    planDesc: {
-      hi: "स्थल पर प्रदर्शित मानचित्र (सीधा किया गया चित्र) के अनुसार मुख्य शेड, भूसा भण्डार, नए सोलर शेड और गौशाला हॉल की प्रस्तावित भविष्य योजना।",
-      en: "Proposed expansion layout from the on-site architectural board (straightened upright for readability), detailing future sheds, fodder storage, solar roofs, and the central hall."
-    },
     pmMainLabel: { hi: "मुख्य शेड", en: "Main Shed" },
     pmFodderLabel: { hi: "2× भूसा भण्डार", en: "2× Fodder Sheds" },
     pmSolarLabel: { hi: "2× सोलर शेड", en: "2× Solar Sheds" },
