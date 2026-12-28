@@ -89,6 +89,7 @@
     pillar4Desc: { hi: "सभी 25 खर्च मदें, आवक-जावक पोस्टर एवं रजिस्टर सार्वजनिक।", en: "All 25 expense items, original posters & committee register open to all." },
     aboutBtnPortal: { hi: "पारदर्शिता पोर्टल खोलें", en: "Open Transparency Portal" },
     aboutBtnPlan: { hi: "भविष्य योजना देखें", en: "Explore Future Plan" },
+    mosaicAnimCap: { hi: "गौ-सेवा एवं गौशाला परिसर", en: "Gaushala Live Animation" },
     mosaicMainCap: { hi: "12,000 वर्ग फिट मुख्य टीन शेड", en: "12,000 sq. ft. Main Tin Shed" },
     mosaicSub1Cap: { hi: "समिति बैठक एवं जन-संवाद", en: "Committee & Community Gathering" },
     mosaicSub2Cap: { hi: "2 एकड़ भूमि समतलीकरण", en: "2-Acre Land Development" },
@@ -1068,6 +1069,29 @@
     document.getElementById("donate-close").addEventListener("click", closeDonateModal);
     document.getElementById("donate-backdrop").addEventListener("click", closeDonateModal);
     document.getElementById("donate-done-btn").addEventListener("click", closeDonateModal);
+
+    // Homepage Animation Video Controls
+    const animVideo = document.getElementById("home-animation-video");
+    const playBtn = document.getElementById("video-toggle-play");
+    const muteBtn = document.getElementById("video-toggle-mute");
+    if (animVideo && playBtn && muteBtn) {
+      playBtn.addEventListener("click", () => {
+        if (animVideo.paused) {
+          animVideo.play().catch(() => {});
+          playBtn.textContent = "❚❚";
+          playBtn.setAttribute("aria-label", "Pause animation");
+        } else {
+          animVideo.pause();
+          playBtn.textContent = "▶";
+          playBtn.setAttribute("aria-label", "Play animation");
+        }
+      });
+      muteBtn.addEventListener("click", () => {
+        animVideo.muted = !animVideo.muted;
+        muteBtn.textContent = animVideo.muted ? "🔇" : "🔊";
+        muteBtn.setAttribute("aria-label", animVideo.muted ? "Unmute animation" : "Mute animation");
+      });
+    }
   }
 
   // Initialize

@@ -171,8 +171,16 @@
             </div>
           </div>
 
-          <div class="about-mosaic" aria-label="Gaushala Site Photographs">
-            <figure class="mosaic-item mosaic-main" data-lightbox-id="tin-shed-exterior" role="button" tabindex="0">
+          <div class="about-mosaic" aria-label="Gaushala Animation and Site Photographs">
+            <figure class="mosaic-item mosaic-main mosaic-video">
+              <video id="home-animation-video" src="images/gaushala-hero-animation.mp4" poster="images/tin-shed-exterior-12000sqft.jpg" autoplay loop muted playsinline preload="auto" aria-label="Gaushala Homepage Animation"></video>
+              <div class="video-controls">
+                <button type="button" class="video-ctrl-btn" id="video-toggle-play" aria-label="Pause animation" title="Play / Pause">❚❚</button>
+                <button type="button" class="video-ctrl-btn" id="video-toggle-mute" aria-label="Unmute animation" title="Mute / Unmute">🔇</button>
+              </div>
+              <figcaption data-i18n="mosaicAnimCap"></figcaption>
+            </figure>
+            <figure class="mosaic-item" data-lightbox-id="tin-shed-exterior" role="button" tabindex="0">
               <img src="images/tin-shed-exterior-12000sqft.jpg" alt="12,000 sq. ft. Main Tin Shed" loading="lazy" />
               <figcaption data-i18n="mosaicMainCap"></figcaption>
             </figure>
@@ -184,7 +192,7 @@
               <img src="images/land-leveling-site-view.jpg" alt="2 Acre Land Leveling Site" loading="lazy" />
               <figcaption data-i18n="mosaicSub2Cap"></figcaption>
             </figure>
-            <figure class="mosaic-item mosaic-wide" data-lightbox-id="fencing-materials" role="button" tabindex="0">
+            <figure class="mosaic-item" data-lightbox-id="fencing-materials" role="button" tabindex="0">
               <img src="images/fencing-materials-tractor-site.jpg" alt="Fencing Materials, Tractor-Trolley and Cement Poles" loading="lazy" />
               <figcaption data-i18n="mosaicSub3Cap"></figcaption>
             </figure>

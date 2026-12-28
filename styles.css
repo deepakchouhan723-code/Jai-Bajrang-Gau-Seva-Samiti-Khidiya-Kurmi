@@ -956,6 +956,45 @@ body[data-lang="both"] .kpi-value .bi-en::before {
 .mosaic-item:hover img {
   transform: scale(1.04);
 }
+.mosaic-item.mosaic-video {
+  aspect-ratio: 508 / 336;
+  cursor: default;
+  border: 2px solid var(--gold-400);
+  box-shadow: var(--shadow-md);
+  background: #1b1614;
+}
+.mosaic-item.mosaic-video video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+.video-controls {
+  position: absolute;
+  top: 0.65rem;
+  right: 0.65rem;
+  display: flex;
+  gap: 0.4rem;
+  z-index: 2;
+}
+.video-ctrl-btn {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.55);
+  background: rgba(35, 18, 15, 0.72);
+  color: #fff;
+  font-size: 0.78rem;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  backdrop-filter: blur(4px);
+  transition: background-color 0.18s ease, transform 0.18s ease;
+}
+.video-ctrl-btn:hover {
+  background: var(--maroon-800);
+  transform: scale(1.06);
+}
 .mosaic-item figcaption {
   position: absolute;
   left: 0;
