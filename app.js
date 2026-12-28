@@ -32,6 +32,7 @@
     },
     navHome: { hi: "होम", en: "Home" },
     navPortal: { hi: "पारदर्शिता पोर्टल", en: "Transparency Portal" },
+    navNotices: { hi: "महत्वपूर्ण सूचना", en: "Important Notice" },
     navAccounts: { hi: "आय-व्यय", en: "Accounts" },
     navLedger: { hi: "खर्च सूची", en: "Ledger" },
     navPlan: { hi: "भविष्य योजना", en: "Future Plan" },
@@ -65,6 +66,27 @@
     heroCtaAbout: { hi: "गौशाला परिचय", en: "About Gaushala" },
     heroCtaPlan: { hi: "भविष्य योजना", en: "Future Plan" },
     heroCtaLedger: { hi: "खर्च सूची देखें", en: "View Full Ledger" },
+
+    noticeBadgeLabel: { hi: "महत्वपूर्ण सूचना", en: "Important Notice" },
+    homeNoticeHeadline: {
+      hi: "रजिस्टर विवरण सार्वजनिक है · शेष निर्माण राशि हेतु ₹4,34,189 का सहयोग अपेक्षित",
+      en: "Official register open for inspection · ₹4,34,189 funding gap remains"
+    },
+    homeNoticeBody: {
+      hi: "गौ-शाला निर्माण सहयोग राशि एवं सभी 25 खर्च मदों का विस्तृत विवरण रजिस्टर पर उपलब्ध है। दान QR कोड से सीधे सहयोग करें।",
+      en: "Complete donor-wise contributions and all 25 construction expense vouchers are available in the committee register. Donate directly via UPI QR."
+    },
+    homeNoticeBtn: { hi: "सभी सूचनाएँ देखें →", en: "View All Notices →" },
+    noticesKicker: { hi: "समिति सूचना पट्ट", en: "Committee Bulletin" },
+    noticesTitle: { hi: "महत्वपूर्ण सूचनाएँ", en: "Important Notices" },
+    noticesDesc: {
+      hi: "जय बजरंग गौ-सेवा समिति, खिड़िया कुर्मी की आधिकारिक सूचनाएँ, वित्तीय अपील एवं आगामी निर्माण संबंधी अपडेट।",
+      en: "Official announcements, funding transparency updates, donation instructions, and upcoming expansion notices from Jai Bajrang Gau-Seva Samiti."
+    },
+    noticesFooterNote: {
+      hi: "आगामी समिति बैठक की तिथियाँ, कार्यक्रम आमंत्रण या संपर्क नंबर समिति द्वारा यहाँ सीधे जोड़े जा सकते हैं।",
+      en: "Upcoming meeting dates, event invitations, and official committee contact numbers can be posted directly to this notice board anytime."
+    },
 
     aboutKicker: { hi: "गौशाला परिचय", en: "About Our Gaushala" },
     aboutTitle: {
@@ -414,6 +436,66 @@
     { id: "posters", hi: "मूल पोस्टर", en: "Posters" }
   ];
 
+  // Important Notices Board Data (grounded strictly in committee posters & records)
+  const NOTICES = [
+    {
+      code: "NOTICE-01",
+      cls: "",
+      tagHi: "आधिकारिक सूचना",
+      tagEn: "Official",
+      titleHi: "रजिस्टर पर संपूर्ण दान एवं खर्च विवरण उपलब्ध",
+      titleEn: "Complete Records Open in Official Register",
+      bodyHi: "गौ-शाला निर्माण सहयोग राशि की जानकारी के लिए समिति के रजिस्टर पर सभी दानराशि और खर्च का विवरण विस्तार पूर्वक उपलब्ध है। किसी भी समय आवक व जावक पोस्टर से मिलान किया जा सकता है।",
+      bodyEn: "Detailed donor-wise contribution records and all expense bills are maintained in the official committee register for transparent public inspection.",
+      actions: [
+        { type: "poster", target: "income", cls: "btn-maroon", hi: "आवक पोस्टर देखें", en: "View Income Poster" },
+        { type: "link", href: "#ledger", cls: "btn-outline-maroon", hi: "25 मद खर्च सूची", en: "25-Item Ledger" }
+      ]
+    },
+    {
+      code: "NOTICE-02",
+      cls: "notice-gold",
+      tagHi: "वित्तीय अपील",
+      tagEn: "Funding Appeal",
+      titleHi: "शेष निर्माण खर्च हेतु ₹4,34,189 का सहयोग अपेक्षित",
+      titleEn: "₹4,34,189 Additional Support Needed",
+      bodyHi: "कुल आवक राशि ₹54,58,311 के मुकाबले अब तक का कुल निर्माण एवं संचालन खर्च ₹58,92,500 रहा है। शेष ₹4,34,189 की पूर्ति तथा आगे के गौ-सेवा कार्य हेतु समस्त दानदाताओं से स्वेच्छापूर्ण सहयोग का विनम्र आग्रह है।",
+      bodyEn: "Against ₹54,58,311 received in donations, total construction and operating expenditure stands at ₹58,92,500. Voluntary contributions are warmly requested to bridge the ₹4,34,189 gap.",
+      actions: [
+        { type: "donate", cls: "btn-gold", hi: "QR से दान करें", en: "Donate via QR" },
+        { type: "link", href: "#accounts", cls: "btn-outline-maroon", hi: "आय-व्यय सारांश", en: "View Summary" }
+      ]
+    },
+    {
+      code: "NOTICE-03",
+      cls: "notice-sage",
+      tagHi: "दान सूचना",
+      tagEn: "Donation",
+      titleHi: "आधिकारिक UPI दान QR कोड के माध्यम से सहयोग",
+      titleEn: "Contribute Directly via Official UPI QR",
+      bodyHi: "आप ₹11, ₹51, ₹101, ₹501, ₹1,001, ₹5,001 या स्वेच्छा अनुसार राशि PhonePe, Google Pay, Paytm अथवा किसी भी UPI ऐप से QR कोड स्कैन करके दान कर सकते हैं। प्रत्येक सहयोग राशि रजिस्टर में दर्ज होती है।",
+      bodyEn: "Scan the official Samiti QR code using PhonePe, Google Pay, Paytm, or any UPI app to donate ₹11, ₹51, ₹101, ₹501, ₹1,001, ₹5,001, or any amount of your choice.",
+      actions: [
+        { type: "donate", cls: "btn-maroon", hi: "बड़ा QR कोड खोलें", en: "Open Donation QR" },
+        { type: "download", href: "images/donation-qr-code.jpg", filename: "jai-bajrang-gaushala-donation-qr.jpg", cls: "btn-outline-maroon", hi: "QR डाउनलोड", en: "Download QR" }
+      ]
+    },
+    {
+      code: "NOTICE-04",
+      cls: "notice-blue",
+      tagHi: "भविष्य योजना",
+      tagEn: "Expansion",
+      titleHi: "आगामी गौ-शाला निर्माण कार्य योजना मानचित्र",
+      titleEn: "Upcoming Gaushala Expansion Layout",
+      bodyHi: "210×84 फिट मुख्य शेड, दो 84×44 फिट भूसा भण्डार, दो 44×100 फिट नए सोलर शेड और 100×110 फिट केंद्रीय गौशाला हॉल की प्रस्तावित रूपरेखा 'भविष्य योजना' टैब में देखी जा सकती है।",
+      bodyEn: "View the proposed 210×84 ft main shed, twin 84×44 ft fodder storage sheds, twin 44×100 ft solar sheds, and 100×110 ft central hall inside the Future Plan tab.",
+      actions: [
+        { type: "link", href: "#future-plan", cls: "btn-maroon", hi: "भविष्य योजना देखें", en: "Open Future Plan" },
+        { type: "link", href: "#gallery", cls: "btn-outline-maroon", hi: "स्थल फोटो गैलरी", en: "Photo Gallery" }
+      ]
+    }
+  ];
+
   // App State
   const state = {
     lang: localStorage.getItem("jbgs_lang") || "both",
@@ -435,12 +517,13 @@
     accounts: "portal",
     ledger: "portal",
     posters: "portal",
+    notices: "notices",
     "future-plan": "future-plan",
     gallery: "gallery"
   };
 
   function switchTab(tabId, scrollToId, updateHash = true) {
-    const validTab = ["home", "portal", "future-plan", "gallery"].includes(tabId) ? tabId : "home";
+    const validTab = ["home", "portal", "notices", "future-plan", "gallery"].includes(tabId) ? tabId : "home";
     state.tab = validTab;
 
     document.querySelectorAll("[data-tab-panel]").forEach((panel) => {
@@ -913,12 +996,47 @@
     return `"${s.replace(/"/g, '""')}"`;
   }
 
+  // Render Important Notices Board Cards
+  function renderNotices() {
+    const el = document.getElementById("notices-grid");
+    if (!el) return;
+    el.innerHTML = NOTICES.map((n) => {
+      const actionsHtml = n.actions
+        .map((act) => {
+          const label = escapeHtml(biPlain(act.hi, act.en));
+          if (act.type === "donate") {
+            return `<button type="button" class="btn ${act.cls} btn-sm" data-open-donate>${label}</button>`;
+          }
+          if (act.type === "poster") {
+            return `<button type="button" class="btn ${act.cls} btn-sm" data-open-poster="${act.target}">${label}</button>`;
+          }
+          if (act.type === "download") {
+            return `<a href="${act.href}" download="${act.filename}" class="btn ${act.cls} btn-sm">${label}</a>`;
+          }
+          return `<a href="${act.href}" class="btn ${act.cls} btn-sm">${label}</a>`;
+        })
+        .join("");
+
+      return `
+        <article class="notice-card ${n.cls}">
+          <div class="notice-card-top">
+            <span class="notice-tag">${escapeHtml(biPlain(n.tagHi, n.tagEn))}</span>
+            <span class="notice-num">${escapeHtml(n.code)}</span>
+          </div>
+          <h3>${biHtml(n.titleHi, n.titleEn)}</h3>
+          <p>${biHtml(n.bodyHi, n.bodyEn)}</p>
+          <div class="notice-card-actions">${actionsHtml}</div>
+        </article>`;
+    }).join("");
+  }
+
   // Full Render Cycle
   function renderAll() {
     applyStaticText();
     renderTotals();
     renderCategoryChart();
     renderLedger();
+    renderNotices();
     renderMasterPlanSpecs();
     renderGallery();
   }

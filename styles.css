@@ -131,6 +131,21 @@ body[data-lang="both"] .bi-en::before {
   opacity: 0.6;
 }
 body[data-lang="both"] .hero-title .bi-hi,
+body[data-lang="both"] .home-notice-content strong .bi-en,
+body[data-lang="both"] .notice-card h3 .bi-en {
+  font-family: "Plus Jakarta Sans", sans-serif;
+  font-size: 0.82em;
+  font-weight: 600;
+  color: var(--ink-muted);
+  margin-top: 0.14rem;
+}
+body[data-lang="both"] .home-notice-content p .bi-en,
+body[data-lang="both"] .notice-card p .bi-en,
+body[data-lang="both"] .notice-footer-box p .bi-en {
+  font-size: 0.88em;
+  opacity: 0.84;
+  margin-top: 0.22rem;
+}
 body[data-lang="both"] .about-title .bi-en {
   font-family: "Fraunces", Georgia, serif;
   font-size: 0.62em;
@@ -210,6 +225,16 @@ body[data-lang="both"] .callout-fact span .bi-hi,
 body[data-lang="both"] .callout-fact span .bi-en,
 body[data-lang="both"] .callout-fact strong .bi-hi,
 body[data-lang="both"] .callout-fact strong .bi-en,
+body[data-lang="both"] .home-notice-content strong .bi-hi,
+body[data-lang="both"] .home-notice-content strong .bi-en,
+body[data-lang="both"] .home-notice-content p .bi-hi,
+body[data-lang="both"] .home-notice-content p .bi-en,
+body[data-lang="both"] .notice-card h3 .bi-hi,
+body[data-lang="both"] .notice-card h3 .bi-en,
+body[data-lang="both"] .notice-card p .bi-hi,
+body[data-lang="both"] .notice-card p .bi-en,
+body[data-lang="both"] .notice-footer-box p .bi-hi,
+body[data-lang="both"] .notice-footer-box p .bi-en,
 body[data-lang="both"] .about-title .bi-hi,
 body[data-lang="both"] .about-title .bi-en,
 body[data-lang="both"] .about-lead .bi-hi,
@@ -263,6 +288,11 @@ body[data-lang="both"] .lightbox-caption h3 .bi-en::before,
 body[data-lang="both"] .lightbox-caption p .bi-en::before,
 body[data-lang="both"] .callout-fact span .bi-en::before,
 body[data-lang="both"] .callout-fact strong .bi-en::before,
+body[data-lang="both"] .home-notice-content strong .bi-en::before,
+body[data-lang="both"] .home-notice-content p .bi-en::before,
+body[data-lang="both"] .notice-card h3 .bi-en::before,
+body[data-lang="both"] .notice-card p .bi-en::before,
+body[data-lang="both"] .notice-footer-box p .bi-en::before,
 body[data-lang="both"] .about-title .bi-en::before,
 body[data-lang="both"] .about-lead .bi-en::before,
 body[data-lang="both"] .about-body .bi-en::before,
@@ -274,6 +304,21 @@ body[data-lang="both"] .donate-note .bi-en::before,
 body[data-lang="both"] .footer-qr-card h4 .bi-en::before,
 body[data-lang="both"] .footer-dl dt .bi-en::before {
   content: none;
+}
+body[data-lang="both"] .home-notice-content strong .bi-en,
+body[data-lang="both"] .notice-card h3 .bi-en {
+  font-family: "Plus Jakarta Sans", sans-serif;
+  font-size: 0.82em;
+  font-weight: 600;
+  color: var(--ink-muted);
+  margin-top: 0.14rem;
+}
+body[data-lang="both"] .home-notice-content p .bi-en,
+body[data-lang="both"] .notice-card p .bi-en,
+body[data-lang="both"] .notice-footer-box p .bi-en {
+  font-size: 0.88em;
+  opacity: 0.84;
+  margin-top: 0.22rem;
 }
 body[data-lang="both"] .about-title .bi-en {
   font-family: "Fraunces", Georgia, serif;
@@ -455,14 +500,14 @@ body[data-lang="both"] .kpi-value .bi-en::before {
 .main-nav {
   display: flex;
   align-items: center;
-  gap: 0.9rem;
+  gap: 0.72rem;
 }
 .main-nav a {
   text-decoration: none;
-  font-size: 0.85rem;
+  font-size: 0.8rem;
   font-weight: 600;
   color: var(--ink);
-  padding: 0.35rem 0.15rem;
+  padding: 0.35rem 0.12rem;
   border-bottom: 2px solid transparent;
   transition: color 0.2s ease, border-color 0.2s ease;
   white-space: nowrap;
@@ -844,6 +889,161 @@ body[data-lang="both"] .kpi-value .bi-en::before {
   font-size: 0.78rem;
   color: var(--ink-muted);
   font-weight: 600;
+}
+
+/* Home Important Notice Strip */
+.home-notice-strip {
+  background: linear-gradient(90deg, #fff6e0 0%, #fcf0cf 50%, #fff6e0 100%);
+  border-top: 2px solid var(--gold-500);
+  border-bottom: 2px solid var(--gold-500);
+  padding: 1.05rem 0;
+}
+.home-notice-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.25rem;
+  flex-wrap: wrap;
+}
+.home-notice-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  background: var(--maroon-800);
+  color: var(--gold-200);
+  padding: 0.4rem 0.9rem;
+  border-radius: 999px;
+  font-size: 0.8rem;
+  font-weight: 800;
+  flex-shrink: 0;
+  box-shadow: 0 3px 10px rgba(110, 17, 21, 0.2);
+}
+.notice-pulse {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--gold-400);
+  box-shadow: 0 0 0 0 rgba(224, 171, 78, 0.75);
+  animation: noticePulse 2s infinite;
+  flex-shrink: 0;
+}
+@keyframes noticePulse {
+  0% { box-shadow: 0 0 0 0 rgba(224, 171, 78, 0.75); }
+  70% { box-shadow: 0 0 0 8px rgba(224, 171, 78, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(224, 171, 78, 0); }
+}
+.home-notice-content {
+  flex: 1 1 360px;
+  min-width: 0;
+}
+.home-notice-content strong {
+  display: block;
+  font-family: var(--font-display);
+  font-size: 1.02rem;
+  color: var(--maroon-900);
+  line-height: 1.3;
+}
+.home-notice-content p {
+  margin: 0.2rem 0 0;
+  font-size: 0.86rem;
+  color: var(--ink-muted);
+  line-height: 1.45;
+}
+.home-notice-actions {
+  flex-shrink: 0;
+}
+
+/* Important Notice Board Tab */
+.section-notices {
+  background: var(--ivory);
+}
+.notices-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.35rem;
+}
+.notice-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-top: 4px solid var(--maroon-800);
+  border-radius: var(--radius-lg);
+  padding: 1.5rem 1.55rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  box-shadow: var(--shadow-sm);
+  transition: transform 0.18s ease, box-shadow 0.2s ease;
+}
+.notice-card:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-md);
+}
+.notice-card.notice-gold { border-top-color: var(--gold-500); }
+.notice-card.notice-sage { border-top-color: var(--sage-600); }
+.notice-card.notice-blue { border-top-color: #265973; }
+.notice-card-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.75rem;
+}
+.notice-tag {
+  display: inline-block;
+  font-size: 0.72rem;
+  font-weight: 800;
+  padding: 0.24rem 0.68rem;
+  border-radius: 999px;
+  background: var(--maroon-100);
+  color: var(--maroon-800);
+}
+.notice-card.notice-gold .notice-tag { background: var(--gold-100); color: var(--gold-600); }
+.notice-card.notice-sage .notice-tag { background: var(--sage-100); color: var(--sage-700); }
+.notice-card.notice-blue .notice-tag { background: #e3eff4; color: #265973; }
+.notice-num {
+  font-size: 0.74rem;
+  font-weight: 800;
+  color: var(--ink-soft);
+  font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+}
+.notice-card h3 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 1.2rem;
+  line-height: 1.28;
+  color: var(--maroon-900);
+}
+.notice-card p {
+  margin: 0;
+  font-size: 0.92rem;
+  color: var(--ink-muted);
+  line-height: 1.62;
+  flex: 1;
+}
+.notice-card-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.55rem;
+  padding-top: 0.35rem;
+}
+.notice-footer-box {
+  margin-top: 1.75rem;
+  background: var(--cream);
+  border: 1px dashed var(--border-strong);
+  border-radius: var(--radius-md);
+  padding: 1rem 1.25rem;
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+}
+.notice-footer-icon {
+  font-size: 1.5rem;
+  line-height: 1;
+  flex-shrink: 0;
+}
+.notice-footer-box p {
+  margin: 0;
+  font-size: 0.86rem;
+  color: var(--ink-muted);
 }
 
 /* Home / About Gaushala Showcase */
@@ -2400,6 +2600,7 @@ body[data-lang="both"] .kpi-value .bi-en::before {
   .kpi-grid,
   .plan-metrics-strip,
   .about-pillars,
+  .notices-grid,
   .gallery-grid,
   .footer-grid {
     grid-template-columns: 1fr;
