@@ -31,12 +31,13 @@
       en: "Khidiya Kurmi · Gaushala Construction Record"
     },
     navHome: { hi: "होम", en: "Home" },
-    navPortal: { hi: "पारदर्शिता पोर्टल", en: "Transparency Portal" },
-    navNotices: { hi: "महत्वपूर्ण सूचना", en: "Important Notice" },
+    navPortal: { hi: "पारदर्शिता पोर्टल", en: "Portal" },
+    navNotices: { hi: "सूचना", en: "Notice" },
     navAccounts: { hi: "आय-व्यय", en: "Accounts" },
     navLedger: { hi: "खर्च सूची", en: "Ledger" },
     navPlan: { hi: "भविष्य योजना", en: "Future Plan" },
     navGallery: { hi: "गैलरी", en: "Gallery" },
+    navContact: { hi: "संपर्क करें", en: "Contact Us" },
     navPosters: { hi: "पोस्टर", en: "Posters" },
     headerDonateBtn: { hi: "दान QR", en: "Donate" },
     donateQrBtn: { hi: "QR से दान करें", en: "Donate via QR" },
@@ -225,6 +226,38 @@
       en: "With your generous support, the Gaushala in Khidiya Kurmi continues to grow. Full donor-wise contribution records and expense vouchers are open for inspection in the official Samiti register."
     },
     gratitudeBtn: { hi: "खर्च रजिस्टर देखें", en: "Inspect Ledger" },
+
+    contactKicker: { hi: "संपर्क एवं सहयोग", en: "Contact & Support" },
+    contactTitle: { hi: "समिति से संपर्क करें", en: "Contact Us" },
+    contactDesc: {
+      hi: "गौशाला निर्माण, दान रजिस्टर सत्यापन अथवा सुझाव साझा करने हेतु नीचे दी गई जानकारी देखें या अपना संदेश तैयार करके कॉपी करें।",
+      en: "Reach out regarding Gaushala construction, register verification, donations, or community suggestions."
+    },
+    contactAddrTitle: { hi: "गौशाला स्थल पता", en: "Gaushala Location" },
+    contactAddrBody: {
+      hi: "जय बजरंग गौ-सेवा समिति, ग्राम: खिड़िया कुर्मी (2 एकड़ परिसर, 12,000 वर्ग फिट मुख्य टीन शेड)।",
+      en: "Jai Bajrang Gau-Seva Samiti, Village: Khidiya Kurmi (2-acre campus with 12,000 sq. ft. main tin shed)."
+    },
+    contactRegTitle: { hi: "दान एवं रजिस्टर सत्यापन", en: "Register & Donation Verification" },
+    contactRegBody: {
+      hi: "सभी दानराशि एवं खर्च विवरण समिति के आधिकारिक रजिस्टर पर विस्तार पूर्वक उपलब्ध हैं। किसी भी समय आवक-जावक पोस्टर से मिलान करें।",
+      en: "Full donor-wise contribution records and expense vouchers are open for public verification in the official Samiti register."
+    },
+    contactPhoneTitle: { hi: "फ़ोन / WhatsApp / ईमेल", en: "Phone / WhatsApp / Email" },
+    contactPhoneBody: {
+      hi: "समिति के आधिकारिक फ़ोन नंबर, WhatsApp एवं ईमेल पते प्राप्त होते ही यहाँ जोड़े जा सकते हैं।",
+      en: "Official Samiti phone numbers, WhatsApp, and email address can be added here directly once provided."
+    },
+    contactFormTitle: { hi: "संदेश / सुझाव लिखें", en: "Draft a Message or Suggestion" },
+    contactFormSub: {
+      hi: "अपना संदेश भरें और WhatsApp या समिति रजिस्टर पर साझा करने के लिए एक क्लिक में कॉपी करें।",
+      en: "Fill in your details and copy the formatted message in one click to share with committee members."
+    },
+    cfNameLabel: { hi: "आपका नाम", en: "Your Name" },
+    cfVillageLabel: { hi: "ग्राम / शहर", en: "Village / City" },
+    cfPhoneLabel: { hi: "मोबाइल नंबर (वैकल्पिक)", en: "Mobile Number (Optional)" },
+    cfMessageLabel: { hi: "आपका संदेश / सुझाव", en: "Your Message / Suggestion" },
+    cfSubmitBtn: { hi: "संदेश कॉपी करें", en: "Copy Message" },
 
     footerNote: {
       hi: "समस्त गौ-सेवक दानदाताओं द्वारा क्षेत्रीय योगदान से निर्मित व संचालित गौशाला।",
@@ -558,11 +591,12 @@ Jai Gaumata! Jai Gopal! 🐄`,
     posters: "portal",
     notices: "notices",
     "future-plan": "future-plan",
-    gallery: "gallery"
+    gallery: "gallery",
+    contact: "contact"
   };
 
   function switchTab(tabId, scrollToId, updateHash = true) {
-    const validTab = ["home", "portal", "notices", "future-plan", "gallery"].includes(tabId) ? tabId : "home";
+    const validTab = ["home", "portal", "notices", "future-plan", "gallery", "contact"].includes(tabId) ? tabId : "home";
     state.tab = validTab;
 
     document.querySelectorAll("[data-tab-panel]").forEach((panel) => {
@@ -1250,6 +1284,53 @@ Jai Gaumata! Jai Gopal! 🐄`,
         animVideo.muted = !animVideo.muted;
         muteBtn.textContent = animVideo.muted ? "🔇" : "🔊";
         muteBtn.setAttribute("aria-label", animVideo.muted ? "Unmute animation" : "Mute animation");
+      });
+    }
+
+    // Contact Us Draft Message Form (copies cleanly for sharing)
+    const contactForm = document.getElementById("contact-form");
+    const cfStatus = document.getElementById("cf-status");
+    if (contactForm && cfStatus) {
+      contactForm.addEventListener("submit", (e) => {
+        e.preventDefault();
+        const name = document.getElementById("cf-name").value.trim();
+        const village = document.getElementById("cf-village").value.trim();
+        const phone = document.getElementById("cf-phone").value.trim();
+        const msg = document.getElementById("cf-message").value.trim();
+        const text = [
+          "जय बजरंग गौ-सेवा समिति, खिड़िया कुर्मी",
+          `नाम / Name: ${name}`,
+          village ? `ग्राम / Village: ${village}` : "",
+          phone ? `मोबाइल / Phone: ${phone}` : "",
+          `संदेश / Message: ${msg}`
+        ]
+          .filter(Boolean)
+          .join("\n");
+
+        const doneMsg = biPlain(
+          "आपका संदेश कॉपी हो गया है! अब आप इसे WhatsApp पर समिति के सदस्य को भेज सकते हैं।",
+          "Your message has been copied! You can now paste and share it with a committee member on WhatsApp."
+        );
+        const failMsg = biPlain(
+          "संदेश तैयार है — कृपया इसे मैन्युअल रूप से कॉपी करें।",
+          "Message ready — please copy it manually from your browser."
+        );
+
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard
+            .writeText(text)
+            .then(() => {
+              cfStatus.textContent = doneMsg;
+              cfStatus.hidden = false;
+            })
+            .catch(() => {
+              cfStatus.textContent = failMsg;
+              cfStatus.hidden = false;
+            });
+        } else {
+          cfStatus.textContent = failMsg;
+          cfStatus.hidden = false;
+        }
       });
     }
   }
