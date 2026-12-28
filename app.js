@@ -1,0 +1,970 @@
+/* ==========================================================================
+   जय बजरंग गौ-सेवा समिति, खिड़िया कुर्मी
+   Bilingual Data & Interactive Application (हिन्दी · English · Both)
+   Verified figures from official committee posters:
+     - आवक राशि (Income Poster):      ₹54,58,311
+     - जावक खर्च (Expense Poster):    ₹58,92,500 (25 line items)
+     - शेष कमी (Net Funding Gap):     -₹4,34,189
+   ========================================================================== */
+
+(() => {
+  "use strict";
+
+  const TOTAL_INCOME = 5458311;
+
+  // Bilingual UI copy dictionary
+  const UI_TEXT = {
+    topMotto: {
+      hi: "समस्त गौ-सेवक दानदाताओं द्वारा क्षेत्रीय योगदान",
+      en: "Regional Contribution by All Gau-Sevak Donors"
+    },
+    topMeta: {
+      hi: "ग्राम: खिड़िया कुर्मी · सार्वजनिक आय-व्यय पारदर्शिता पोर्टल",
+      en: "Village: Khidiya Kurmi · Public Financial Transparency Portal"
+    },
+    brandTitle: {
+      hi: "जय बजरंग गौ-सेवा समिति",
+      en: "Jai Bajrang Gau-Seva Samiti"
+    },
+    brandSub: {
+      hi: "खिड़िया कुर्मी · गौशाला निर्माण विवरण",
+      en: "Khidiya Kurmi · Gaushala Construction Record"
+    },
+    navAccounts: { hi: "आय-व्यय", en: "Accounts" },
+    navLedger: { hi: "खर्च सूची", en: "Ledger" },
+    navPlan: { hi: "कार्य योजना", en: "Master Plan" },
+    navGallery: { hi: "फोटो गैलरी", en: "Gallery" },
+    navPosters: { hi: "मूल पोस्टर", en: "Posters" },
+    headerDonateBtn: { hi: "दान QR", en: "Donate" },
+    donateQrBtn: { hi: "QR से दान करें", en: "Donate via QR" },
+    footerQrTitle: { hi: "गौ-सेवा दान QR कोड", en: "Scan to Donate (UPI QR)" },
+    footerQrEnlarge: { hi: "बड़ा QR देखें", en: "Enlarge QR" },
+    footerQrDownload: { hi: "QR डाउनलोड", en: "Download QR" },
+    footerLogoDownload: { hi: "लोगो डाउनलोड", en: "Download Logo" },
+    donateModalBadge: { hi: "जय बजरंग गौ-सेवा समिति", en: "Jai Bajrang Gau-Seva Samiti" },
+    donateModalTitle: { hi: "गौ-सेवा हेतु दान QR कोड", en: "Gau-Seva Donation QR Code" },
+    donateModalSubtitle: { hi: "PhonePe, Google Pay, Paytm या किसी भी UPI ऐप से स्कैन करें।", en: "Scan using PhonePe, Google Pay, Paytm, or any UPI app." },
+    donateModalNote: { hi: "आपकी प्रत्येक सहयोग राशि समिति के आधिकारिक रजिस्टर में दर्ज की जाती है।", en: "Every contribution is recorded transparently in the official Samiti register." },
+    donateCloseBtn: { hi: "बंद करें", en: "Close" },
+
+    heroEyebrow: {
+      hi: "जय बजरंग गौ-सेवा समिति, खिड़िया कुर्मी",
+      en: "Jai Bajrang Gau-Seva Samiti, Khidiya Kurmi"
+    },
+    heroTitle: {
+      hi: "गौ-शाला निर्माण एवं पारदर्शी आय-व्यय लेखा",
+      en: "Gaushala Construction & Transparency Ledger"
+    },
+    heroSubtitle: {
+      hi: "समस्त गौ-सेवक दानदाताओं के क्षेत्रीय योगदान से निर्मित गौशाला की संपूर्ण आवक राशि, 25 मदों का जावक खर्च विवरण, आगामी निर्माण कार्य योजना और नामित स्थल छायाचित्र एक ही स्थान पर।",
+      en: "Complete record of community donations received, all 25 itemized construction expenses, the upcoming Gaushala master plan, and named site photographs—presented transparently in Hindi and English."
+    },
+    heroCtaLedger: { hi: "खर्च सूची देखें", en: "View Full Ledger" },
+    heroCtaGallery: { hi: "नामित फोटो गैलरी", en: "Named Photo Gallery" },
+    heroCtaPosters: { hi: "मूल पोस्टर सत्यापित करें", en: "Verify Posters" },
+    heroCardBadge: { hi: "सत्यापित सारांश", en: "Verified Summary" },
+    heroCardTitle: { hi: "गौशाला निर्माण वित्तीय स्थिति", en: "Construction Financial Status" },
+    metricIncomeLabel: { hi: "कुल आवक राशि (दान)", en: "Total Funds Received" },
+    metricExpenseLabel: { hi: "कुल जावक खर्च राशि", en: "Total Construction Spend" },
+    metricBalanceLabel: { hi: "अतिरिक्त आवश्यकता (कमी)", en: "Funding Gap (Shortfall)" },
+    heroProgressLabel: { hi: "खर्च की तुलना में प्राप्त राशि", en: "Funded vs. total spend" },
+
+    accountsKicker: { hi: "आर्थिक पारदर्शिता", en: "Financial Transparency" },
+    accountsTitle: { hi: "आय-व्यय का संपूर्ण सारांश", en: "Complete Income & Expense Summary" },
+    accountsDesc: {
+      hi: "समिति के आधिकारिक आवक और जावक पोस्टरों के अनुसार प्रत्येक रुपये का स्पष्ट विवरण नीचे दिया गया है।",
+      en: "Every rupee accounted for directly from the committee's official Income (Aavak) and Expenditure (Javak) posters."
+    },
+    kpiIncomeNote: { hi: "आवक राशि पोस्टर के अनुसार", en: "Per official Aavak Rashi poster" },
+    kpiExpenseNote: { hi: "सभी 25 निर्माण एवं संचालन मदों का योग", en: "Sum of all 25 verified line items" },
+    kpiBalanceNote: { hi: "आवक ₹54,58,311 − खर्च ₹58,92,500", en: "Income ₹54,58,311 − Spend ₹58,92,500" },
+    kpiInfraLabel: { hi: "प्रमुख निर्माण कार्य", en: "Key Assets Built" },
+    kpiInfraValue: { hi: "2 एकड़ · 12,000 वर्ग फिट", en: "2 Acres · 12,000 sq ft" },
+    kpiInfraNote: { hi: "भूमि, टीन शेड, फर्श एवं 300 ट्रॉली भूसा", en: "Land, tin shed, flooring & 300 trolleys fodder" },
+
+    chartTitle: { hi: "श्रेणी अनुसार खर्च विभाजन", en: "Spending Breakdown by Category" },
+    chartSub: { hi: "किसी भी श्रेणी पर क्लिक करके नीचे सूची फ़िल्टर करें।", en: "Click any slice or bar to filter the expense ledger below." },
+    donutTotalLabel: { hi: "कुल खर्च", en: "Total Spend" },
+
+    calloutTitle: { hi: "रजिस्टर सत्यापन सूचना", en: "Official Register Notice" },
+    calloutQuote: {
+      hi: "गौ-शाला निर्माण सहयोग राशि की जानकारी के लिए रजिस्टर पर सभी दानराशि खर्च विवरण विस्तार पूर्वक उपलब्ध है।",
+      en: "Complete donor-wise contribution records and detailed expense bills are maintained in the official committee register."
+    },
+    fact1Label: { hi: "समिति", en: "Committee" },
+    fact1Val: { hi: "जय बजरंग गौ-सेवा समिति", en: "Jai Bajrang Gau-Seva Samiti" },
+    fact2Label: { hi: "स्थान", en: "Location" },
+    fact2Val: { hi: "खिड़िया कुर्मी", en: "Khidiya Kurmi" },
+    fact3Label: { hi: "सत्यापित मदें", en: "Verified Entries" },
+    fact3Val: { hi: "25 जावक खर्च मदें", en: "25 Expense Line Items" },
+    calloutBtn: { hi: "आवक राशि पोस्टर देखें", en: "View Income Poster" },
+
+    ledgerKicker: { hi: "जावक खर्च रजिस्टर", en: "Outgoing Expense Ledger" },
+    ledgerTitle: { hi: "जावक खर्च राशि — संपूर्ण 25 मदों की सूची", en: "Itemized Expenditure — All 25 Entries" },
+    ledgerDesc: {
+      hi: "खोजें, श्रेणी के अनुसार छानें, क्रम बदलें, प्रिंट करें या एक्सेल (CSV) फ़ाइल डाउनलोड करें।",
+      en: "Search, filter by category, sort by amount, print for village display, or download as Excel-compatible CSV."
+    },
+    thParticulars: { hi: "खर्च का विवरण", en: "Particulars" },
+    thCategory: { hi: "श्रेणी", en: "Category" },
+    thShare: { hi: "हिस्सा (%)", en: "Share (%)" },
+    thAmount: { hi: "राशि (₹)", en: "Amount (₹)" },
+    totalRowLabel: { hi: "निर्माण खर्च टोटल (सत्यापित योग)", en: "Total Construction Expenditure" },
+    btnCsv: { hi: "CSV डाउनलोड", en: "Export CSV" },
+    btnPrint: { hi: "प्रिंट करें", en: "Print" },
+    btnReset: { hi: "फ़िल्टर रीसेट करें", en: "Reset Filters" },
+    emptyLedger: { hi: "आपकी खोज से मेल खाने वाला कोई खर्च मद नहीं मिला।", en: "No expense entries match your search or filter." },
+
+    reconIncome: { hi: "कुल आवक (दान)", en: "Total Income" },
+    reconExpense: { hi: "कुल जावक (खर्च)", en: "Total Expenses" },
+    reconBalance: { hi: "शेष कमी (आवश्यक)", en: "Net Shortfall" },
+
+    planKicker: { hi: "भविष्य का विस्तार", en: "Future Expansion" },
+    planTitle: { hi: "आगामी गौ-शाला निर्माण कार्य योजना", en: "Upcoming Gaushala Master Plan" },
+    planDesc: {
+      hi: "स्थल पर प्रदर्शित मानचित्र (सीधा किया गया चित्र) के अनुसार मुख्य शेड, भूसा भण्डार, नए सोलर शेड और गौशाला हॉल की योजना।",
+      en: "Proposed layout from the on-site architectural board (straightened upright for readability), detailing sheds, fodder stores, solar roofs, and the central hall."
+    },
+    planPhotoTag: { hi: "सीधा किया गया मानचित्र", en: "Upright Master Plan" },
+    planCaptionTitle: {
+      hi: "नामित चित्र: आगामी गौ-शाला निर्माण कार्य योजना (gaushala-future-master-plan.jpg)",
+      en: "Allotted Photo Name: Gaushala Future Master Plan (gaushala-future-master-plan.jpg)"
+    },
+    planCaptionText: {
+      hi: "ज़ूम करने के लिए दाईं ओर नीचे मैग्नीफायर बटन दबाएँ।",
+      en: "Click the zoom button on the image to inspect all labels and dimensions at full resolution."
+    },
+
+    galleryKicker: { hi: "नामित स्थल छायाचित्र", en: "Named Site Photographs" },
+    galleryTitle: { hi: "गौशाला निर्माण एवं समिति फोटो गैलरी", en: "Construction & Community Photo Gallery" },
+    galleryDesc: {
+      hi: "प्रत्येक फोटो को स्पष्ट हिन्दी व अंग्रेज़ी नाम तथा फ़ाइल नाम आवंटित किया गया है। बड़ा देखने के लिए किसी भी फोटो पर क्लिक करें।",
+      en: "Every photograph has been allotted a clear bilingual title and descriptive filename. Click any photo to open full-screen view."
+    },
+
+    postersKicker: { hi: "मूल प्रमाण एवं सत्यापन", en: "Original Verification" },
+    postersTitle: { hi: "समिति के मूल आवक एवं जावक पोस्टर", en: "Original Official Posters" },
+    postersDesc: {
+      hi: "वेबसाइट के सभी आँकड़े सीधे समिति के इन दोनों मूल पोस्टरों से मिलान किए गए हैं।",
+      en: "All website totals and line items can be cross-checked directly against the original Samiti posters below."
+    },
+    posterIncomeBadge: { hi: "आवक राशि", en: "Income" },
+    posterExpenseBadge: { hi: "जावक खर्च", en: "Expenses" },
+    posterIncomeTitle: { hi: "आवक राशि पोस्टर — ₹54,58,311", en: "Income Poster — ₹54,58,311" },
+    posterIncomeDesc: {
+      hi: "समस्त गौ-सेवक दानदाताओं द्वारा क्षेत्रीय योगदान एवं रजिस्टर विवरण की सूचना।",
+      en: "Regional community contribution total along with the committee register transparency note."
+    },
+    posterExpenseTitle: { hi: "जावक खर्च पोस्टर — ₹58,92,500", en: "Expense Poster — ₹58,92,500" },
+    posterExpenseDesc: {
+      hi: "भूमि, टीन शेड, फर्श, भूसा भण्डार, फेंसिंग और रखवाला सहित सभी 25 खर्च मदें।",
+      en: "All 25 itemized construction and operating expenses totaling ₹58,92,500/-."
+    },
+    btnViewFull: { hi: "पूरा पोस्टर देखें", en: "View Full Poster" },
+
+    gratitudeTitle: {
+      hi: "समस्त गौ-सेवक दानदाताओं का कोटिश धन्यवाद",
+      en: "Heartfelt Gratitude to All Gau-Sevak Donors"
+    },
+    gratitudeDesc: {
+      hi: "आप सभी के सहयोग से खिड़िया कुर्मी में गौ-सेवा का यह पुनीत कार्य निरंतर प्रगति पर है। विस्तृत दान व खर्च विवरण समिति के आधिकारिक रजिस्टर पर उपलब्ध है।",
+      en: "With your generous support, the Gaushala in Khidiya Kurmi continues to grow. Full donor-wise contribution records and expense vouchers are open for inspection in the official Samiti register."
+    },
+    gratitudeBtn: { hi: "खर्च रजिस्टर देखें", en: "Inspect Ledger" },
+
+    footerNote: {
+      hi: "समस्त गौ-सेवक दानदाताओं द्वारा क्षेत्रीय योगदान से निर्मित व संचालित गौशाला।",
+      en: "Built and sustained through regional contributions by Gau-Sevak donors."
+    },
+    footerNavTitle: { hi: "त्वरित लिंक", en: "Quick Links" },
+    footerSummaryTitle: { hi: "वित्तीय सारांश", en: "Financial Snapshot" },
+    footerRegisterHint: {
+      hi: "संपर्क नंबर एवं दान खाते का विवरण समिति द्वारा सीधे जोड़ा जा सकता है।",
+      en: "Official committee contact details and bank/UPI details can be added directly by the Samiti."
+    },
+    footerCopy: {
+      hi: "© जय बजरंग गौ-सेवा समिति, खिड़िया कुर्मी",
+      en: "© Jai Bajrang Gau-Seva Samiti, Khidiya Kurmi"
+    },
+    footerSource: {
+      hi: "स्रोत: समिति के मूल आवक-जावक पोस्टर एवं स्थल छायाचित्र",
+      en: "Source: Original Samiti posters & site photographs"
+    },
+    searchPlaceholder: {
+      hi: "खर्च मद खोजें (उदा. टीन शेड, जमीन, भूसा, मोटर, फेंसिंग)...",
+      en: "Search expenses (e.g., Tin Shed, Land, Fodder, Tractor, Pipe)..."
+    }
+  };
+
+  // Expense Categories
+  const CATEGORIES = {
+    all: { hi: "सभी मदें", en: "All Items", color: "#6e1115" },
+    construction: { hi: "निर्माण एवं शेड", en: "Construction & Shed", color: "#6e1115" },
+    land: { hi: "भूमि एवं भराई", en: "Land & Earthwork", color: "#a86b18" },
+    fodder: { hi: "भूसा एवं गौ-आवास", en: "Fodder & Troughs", color: "#2e5d3a" },
+    infrastructure: { hi: "बिजली, पानी, फेंसिंग", en: "Utilities & Fencing", color: "#265973" },
+    equipment: { hi: "वाहन एवं मशीन", en: "Vehicles & Machines", color: "#6b4b8a" },
+    operations: { hi: "रखवाला एवं संचालन", en: "Caretaker & Ops", color: "#8f472d" }
+  };
+
+  // All 25 Verified Expense Line Items (Exact match with javak-kharch-expense-poster.jpg)
+  const EXPENSES = [
+    { id: 1,  hi: "वेयर हाउस से 30 ट्राली पुरानी ईंट एवं सीमेंट चादर", en: "30 Trolleys Old Bricks & Cement Sheets (Warehouse)", cat: "construction", amount: 150000 },
+    { id: 2,  hi: "वेयर हाउस से 70 क्विंटल पुराना पाईप", en: "70 Quintals Old Steel Pipes (Warehouse)", cat: "construction", amount: 240000 },
+    { id: 3,  hi: "पुराने ट्रेक्टर-ट्रॉली खरीदे", en: "Used Tractor & Trolley Purchase", cat: "equipment", amount: 140000 },
+    { id: 4,  hi: "खेत कम्प्यूटर लेवल करवाया", en: "Computerized Land Leveling", cat: "land", amount: 150000 },
+    { id: 5,  hi: "सिविल भीम कॉलम", en: "Civil Beam & Column Work", cat: "construction", amount: 320000 },
+    { id: 6,  hi: "काली मिट्टी भरती 300 ट्राली", en: "Black Soil Filling (300 Trolleys)", cat: "land", amount: 140000 },
+    { id: 7,  hi: "लाल कोपरा / सी.आर.एम.400 ट्राली", en: "Red Kopra / CRM Filling (400 Trolleys)", cat: "land", amount: 280000 },
+    { id: 8,  hi: "टीन शेड निर्माण 12000 वर्ग फिट", en: "Tin Shed Construction (12,000 sq. ft.)", cat: "construction", amount: 1410000 },
+    { id: 9,  hi: "फर्श निर्माण 12000 वर्ग फिट", en: "Flooring Construction (12,000 sq. ft.)", cat: "construction", amount: 340000 },
+    { id: 10, hi: "लेबर मकान साइज 50x30", en: "Labor / Caretaker House (50×30 ft)", cat: "construction", amount: 120000 },
+    { id: 11, hi: "बिजली सीमेन्ट खम्भा 100 नग", en: "Cement Electric Poles (100 units)", cat: "infrastructure", amount: 100000 },
+    { id: 12, hi: "फेंसिंग जाली 80 बंडल", en: "Fencing Mesh Rolls (80 bundles)", cat: "infrastructure", amount: 250000 },
+    { id: 13, hi: "भूसा भण्डार 300 ट्रॉली", en: "Fodder / Bhusa Stock (300 Trolleys)", cat: "fodder", amount: 600000 },
+    { id: 14, hi: "भूसा लेबर भाड़ा", en: "Fodder Labor & Transport Charges", cat: "fodder", amount: 180000 },
+    { id: 15, hi: "2 एकड़ जमीन खरीदी", en: "2 Acres Land Purchase", cat: "land", amount: 1050000 },
+    { id: 16, hi: "खनोटे बनवाए", en: "Cattle Feeding & Water Troughs (Khanote)", cat: "fodder", amount: 85000 },
+    { id: 17, hi: "01 रखवाला 12 माह खर्च", en: "1 Watchman / Caretaker Expense (12 Months)", cat: "operations", amount: 108000 },
+    { id: 18, hi: "दान पात्र बनवाए", en: "Donation Boxes Fabrication (Daan Patra)", cat: "operations", amount: 72000 },
+    { id: 19, hi: "बिजली बायर के बिल", en: "Electrical Wiring & Electricity Bills", cat: "infrastructure", amount: 65000 },
+    { id: 20, hi: "भूसा भरने की मशीन", en: "Fodder Filling Machine", cat: "equipment", amount: 25000 },
+    { id: 21, hi: "फेंसिंग तार 05 बंडल", en: "Fencing Wire (5 bundles)", cat: "infrastructure", amount: 15000 },
+    { id: 22, hi: "पेड़ सुरक्षा जाली", en: "Tree Protection Guards / Mesh", cat: "infrastructure", amount: 20000 },
+    { id: 23, hi: "पुरानी टाइल्स", en: "Reclaimed / Old Tiles", cat: "construction", amount: 12000 },
+    { id: 24, hi: "पानी लक्कड़ पाईप", en: "Water Conduit & Pipes (Lakkar Pipe)", cat: "infrastructure", amount: 10500 },
+    { id: 25, hi: "पानी की मोटर", en: "Water Pump Motor", cat: "equipment", amount: 10000 }
+  ];
+
+  // Upcoming Master Plan Structures (read directly from gaushala-future-master-plan.jpg)
+  const PLAN_SPECS = [
+    {
+      cls: "",
+      titleHi: "मुख्य गौशाला शेड",
+      titleEn: "Main Gaushala Shed",
+      dimHi: "210 × 84 फिट",
+      dimEn: "210 × 84 ft",
+      descHi: "17,640 वर्ग फिट क्षेत्रफल वाला हवादार मुख्य शेड, छत के पंखों व पशु आवास पंक्तियों सहित।",
+      descEn: "17,640 sq. ft. ventilated main cattle shelter with overhead fans and central passage."
+    },
+    {
+      cls: "spec-sage",
+      titleHi: "2× विस्तारित शेड / भूसा भण्डार",
+      titleEn: "2× Extended Sheds / Fodder Storage",
+      dimHi: "84 × 44 फिट (प्रत्येक)",
+      dimEn: "84 × 44 ft (each)",
+      descHi: "मुख्य शेड के दोनों ओर दो बड़े भूसा भण्डार (EX SHED) — वर्ष भर के चारे के सुरक्षित भंडारण हेतु।",
+      descEn: "Two dedicated side fodder storage sheds flanking the main structure for year-round bhusa stock."
+    },
+    {
+      cls: "spec-gold",
+      titleHi: "2× नए सोलर गौ-शेड",
+      titleEn: "2× New Solar-Equipped Sheds",
+      dimHi: "44 × 100 फिट (प्रत्येक)",
+      dimEn: "44 × 100 ft (each)",
+      descHi: "मुख्य द्वार के दोनों किनारों पर नए आधुनिक शेड, हरित प्रांगण एवं सौर ऊर्जा पैनल के साथ।",
+      descEn: "Twin front-wing cattle sheds featuring landscaped side yards and rooftop solar arrays."
+    },
+    {
+      cls: "spec-blue",
+      titleHi: "केंद्रीय गौशाला हॉल व मुख्य द्वार",
+      titleEn: "Central Hall & Main Gate",
+      dimHi: "100 × 110 फिट",
+      dimEn: "100 × 110 ft",
+      descHi: "वृक्षारोपण, खुला प्रांगण, मुख्य प्रवेश द्वार (MAIN GATE) एवं चारों ओर पक्की परिधि सड़क।",
+      descEn: "Central courtyard hall with shade trees, grand main gate entrance, and perimeter access road."
+    }
+  ];
+
+  // Allotted Named Photographs Gallery
+  const GALLERY = [
+    {
+      id: "tin-shed-exterior",
+      src: "images/tin-shed-exterior-12000sqft.jpg",
+      filename: "tin-shed-exterior-12000sqft.jpg",
+      code: "PHOTO-01",
+      cat: "construction",
+      badgeHi: "निर्माण कार्य",
+      badgeEn: "Construction",
+      nameHi: "नवनिर्मित 12,000 वर्ग फिट टीन शेड (बाहरी दृश्य)",
+      nameEn: "Newly Built 12,000 sq. ft. Tin Shed (Exterior)",
+      descHi: "सफेद प्लास्टर दीवार, लोहे की संरचना और ध्वजारोहण के साथ गौशाला मुख्य शेड का बाहरी दृश्य।",
+      descEn: "Completed steel-framed tin shed featuring white plastered boundary walls, flags, and visitor area."
+    },
+    {
+      id: "samiti-baithak",
+      src: "images/samiti-baithak-tin-shed.jpg",
+      filename: "samiti-baithak-tin-shed.jpg",
+      code: "PHOTO-02",
+      cat: "community",
+      badgeHi: "समिति बैठक",
+      badgeEn: "Community",
+      portrait: true,
+      nameHi: "गौ-सेवा समिति बैठक एवं जन-संवाद (शेड परिसर)",
+      nameEn: "Committee Meeting & Community Gathering",
+      descHi: "नवनिर्मित टीन शेड के भीतर ग्रामवासियों, वरिष्ठ सदस्यों एवं दानदाताओं की समीक्षा बैठक।",
+      descEn: "Village elders, committee members, and Gau-Sevak donors gathered inside the completed tin shed."
+    },
+    {
+      id: "land-leveling",
+      src: "images/land-leveling-site-view.jpg",
+      filename: "land-leveling-site-view.jpg",
+      code: "PHOTO-03",
+      cat: "construction",
+      badgeHi: "भूमि विकास",
+      badgeEn: "Land Work",
+      nameHi: "गौशाला भूमि समतलीकरण एवं लाल कोपरा भराई",
+      nameEn: "Land Leveling & Red Soil Filling Site",
+      descHi: "पहाड़ियों की मनोरम पृष्ठभूमि में ट्रैक्टर/डोज़र से भूमि समतलीकरण और दाईं ओर लेबर मकान।",
+      descEn: "Active ground leveling with tractor/dozer against scenic hills and the labor quarters on the right."
+    },
+    {
+      id: "fencing-materials",
+      src: "images/fencing-materials-tractor-site.jpg",
+      filename: "fencing-materials-tractor-site.jpg",
+      code: "PHOTO-04",
+      cat: "construction",
+      badgeHi: "सामग्री एवं परिसर",
+      badgeEn: "Materials",
+      nameHi: "फेंसिंग जाली (80 बंडल), ट्रैक्टर-ट्रॉली एवं सीमेंट खम्भे",
+      nameEn: "Fencing Mesh Rolls, Tractor-Trolley & Poles",
+      descHi: "निर्माण स्थल पर रखी गई फेंसिंग जाली के बंडल, कृषि कार्य हेतु ट्रॉली और सीमेंट बिजली खम्भे।",
+      descEn: "On-site fencing mesh bundles, utility tractor-trolley, electric cement poles, and community vehicles."
+    },
+    {
+      id: "master-plan",
+      src: "images/gaushala-future-master-plan.jpg",
+      filename: "gaushala-future-master-plan.jpg",
+      code: "PLAN-05",
+      cat: "plan",
+      badgeHi: "कार्य योजना",
+      badgeEn: "Master Plan",
+      nameHi: "आगामी गौ-शाला निर्माण कार्य योजना (मानचित्र)",
+      nameEn: "Future Gaushala Construction Master Plan",
+      descHi: "210×84 मुख्य शेड, दो 84×44 भूसा भण्डार, दो 44×100 सोलर शेड और 100×110 गौशाला हॉल की प्रस्तावित रूपरेखा।",
+      descEn: "Architectural master plan showing the 210×84 main shed, twin fodder sheds, solar wings, and central hall."
+    },
+    {
+      id: "income-poster",
+      src: "images/aavak-rashi-income-poster.jpg",
+      filename: "aavak-rashi-income-poster.jpg",
+      code: "DOC-06",
+      cat: "posters",
+      badgeHi: "आवक पोस्टर",
+      badgeEn: "Income Poster",
+      poster: true,
+      nameHi: "आधिकारिक आवक राशि पोस्टर (₹54,58,311)",
+      nameEn: "Official Income Poster — Aavak Rashi (₹54,58,311)",
+      descHi: "समस्त दानदाताओं से प्राप्त कुल सहयोग राशि एवं रजिस्टर पारदर्शिता सूचना का मूल पोस्टर।",
+      descEn: "Original committee poster certifying total regional donations received and open register availability."
+    },
+    {
+      id: "expense-poster",
+      src: "images/javak-kharch-expense-poster.jpg",
+      filename: "javak-kharch-expense-poster.jpg",
+      code: "DOC-07",
+      cat: "posters",
+      badgeHi: "जावक पोस्टर",
+      badgeEn: "Expense Poster",
+      poster: true,
+      nameHi: "आधिकारिक जावक खर्च पोस्टर (₹58,92,500)",
+      nameEn: "Official Expense Poster — Javak Kharch (₹58,92,500)",
+      descHi: "निर्माण, भूमि, भूसा एवं संचालन से जुड़ी सभी 25 खर्च मदों का मूल सत्यापित पोस्टर।",
+      descEn: "Original committee poster listing all 25 construction and operational expenses totaling ₹58,92,500/-."
+    }
+  ];
+
+  const GALLERY_CATS = [
+    { id: "all", hi: "सभी चित्र", en: "All Photos" },
+    { id: "construction", hi: "निर्माण कार्य", en: "Construction" },
+    { id: "community", hi: "समिति बैठक", en: "Community" },
+    { id: "plan", hi: "कार्य योजना", en: "Master Plan" },
+    { id: "posters", hi: "मूल पोस्टर", en: "Posters" }
+  ];
+
+  // App State
+  const state = {
+    lang: localStorage.getItem("jbgs_lang") || "both",
+    category: "all",
+    search: "",
+    sort: "poster",
+    galleryCat: "all",
+    lightboxList: [],
+    lightboxIndex: 0
+  };
+
+  if (!["hi", "en", "both"].includes(state.lang)) state.lang = "both";
+
+  // Totals computed strictly from EXPENSES array
+  const TOTAL_EXPENSE = EXPENSES.reduce((sum, item) => sum + item.amount, 0);
+  const NET_BALANCE = TOTAL_INCOME - TOTAL_EXPENSE;
+
+  // Format currency in Indian numbering style (e.g., 58,92,500)
+  function formatINR(num) {
+    return "₹" + Math.abs(num).toLocaleString("en-IN");
+  }
+
+  function formatSignedINR(num) {
+    return (num < 0 ? "−" : "") + formatINR(num);
+  }
+
+  // Bilingual HTML helper
+  function biHtml(hi, en) {
+    if (state.lang === "hi") return escapeHtml(hi);
+    if (state.lang === "en") return escapeHtml(en);
+    return `<span class="bi-hi">${escapeHtml(hi)}</span><span class="bi-en">${escapeHtml(en)}</span>`;
+  }
+
+  function biPlain(hi, en) {
+    if (state.lang === "hi") return hi;
+    if (state.lang === "en") return en;
+    return `${hi} / ${en}`;
+  }
+
+  function escapeHtml(str) {
+    return String(str)
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;");
+  }
+
+  // Apply static i18n labels
+  function applyStaticText() {
+    document.body.dataset.lang = state.lang;
+    document.documentElement.lang = state.lang === "en" ? "en" : "hi";
+
+    document.querySelectorAll("[data-i18n]").forEach((el) => {
+      const key = el.getAttribute("data-i18n");
+      const entry = UI_TEXT[key];
+      if (!entry) return;
+      el.innerHTML = biHtml(entry.hi, entry.en);
+    });
+
+    const searchInput = document.getElementById("ledger-search");
+    if (searchInput) {
+      searchInput.placeholder = biPlain(
+        UI_TEXT.searchPlaceholder.hi,
+        UI_TEXT.searchPlaceholder.en
+      );
+    }
+
+    const sortSelect = document.getElementById("ledger-sort");
+    if (sortSelect) {
+      const current = state.sort;
+      sortSelect.innerHTML = [
+        ["poster", biPlain("पोस्टर क्रम", "Poster Order")],
+        ["desc", biPlain("राशि: अधिक से कम", "Amount: High → Low")],
+        ["asc", biPlain("राशि: कम से अधिक", "Amount: Low → High")]
+      ]
+        .map(([val, label]) => `<option value="${val}"${val === current ? " selected" : ""}>${escapeHtml(label)}</option>`)
+        .join("");
+    }
+
+    document.querySelectorAll("[data-set-lang]").forEach((btn) => {
+      const active = btn.dataset.setLang === state.lang;
+      btn.classList.toggle("active", active);
+      btn.setAttribute("aria-pressed", String(active));
+    });
+  }
+
+  // Render hero & KPI totals dynamically
+  function renderTotals() {
+    const pct = Math.min(100, (TOTAL_INCOME / TOTAL_EXPENSE) * 100);
+    document.getElementById("hero-income").textContent = formatINR(TOTAL_INCOME);
+    document.getElementById("hero-expense").textContent = formatINR(TOTAL_EXPENSE);
+    document.getElementById("hero-balance").textContent = formatSignedINR(NET_BALANCE);
+    document.getElementById("hero-progress-fill").style.width = `${pct.toFixed(2)}%`;
+    document.getElementById("hero-progress-pct").textContent = `${pct.toFixed(1)}%`;
+
+    document.getElementById("kpi-income").textContent = formatINR(TOTAL_INCOME);
+    document.getElementById("kpi-expense").textContent = formatINR(TOTAL_EXPENSE);
+    document.getElementById("kpi-balance").textContent = formatSignedINR(NET_BALANCE);
+
+    document.getElementById("donut-total").textContent = formatINR(TOTAL_EXPENSE);
+    document.getElementById("donut-items-count").textContent = biPlain(
+      `${EXPENSES.length} मदें`,
+      `${EXPENSES.length} items`
+    );
+  }
+
+  // Compute category totals
+  function getCategorySummary() {
+    const map = {};
+    Object.keys(CATEGORIES).forEach((k) => {
+      if (k !== "all") map[k] = { key: k, total: 0, count: 0 };
+    });
+    EXPENSES.forEach((item) => {
+      map[item.cat].total += item.amount;
+      map[item.cat].count += 1;
+    });
+    return Object.values(map).sort((a, b) => b.total - a.total);
+  }
+
+  // Render Donut SVG + Category Bar list
+  function renderCategoryChart() {
+    const summary = getCategorySummary();
+    const svg = document.getElementById("donut-svg");
+    const barsEl = document.getElementById("category-bars");
+
+    const r = 82;
+    const circumference = 2 * Math.PI * r;
+    let offset = 0;
+
+    svg.innerHTML = summary
+      .map((row) => {
+        const frac = row.total / TOTAL_EXPENSE;
+        const dash = frac * circumference;
+        const cat = CATEGORIES[row.key];
+        const seg = `<circle
+          class="donut-slice"
+          cx="110" cy="110" r="${r}"
+          fill="none"
+          stroke="${cat.color}"
+          stroke-width="32"
+          stroke-dasharray="${dash.toFixed(2)} ${(circumference - dash).toFixed(2)}"
+          stroke-dashoffset="${(-offset).toFixed(2)}"
+          data-filter-cat="${row.key}"
+        ><title>${escapeHtml(biPlain(cat.hi, cat.en))}: ${formatINR(row.total)} (${(frac * 100).toFixed(1)}%)</title></circle>`;
+        offset += dash;
+        return seg;
+      })
+      .join("");
+
+    barsEl.innerHTML = summary
+      .map((row) => {
+        const pct = (row.total / TOTAL_EXPENSE) * 100;
+        const cat = CATEGORIES[row.key];
+        return `
+          <button type="button" class="cat-bar-btn" data-filter-cat="${row.key}">
+            <div class="cat-bar-top">
+              <span class="cat-bar-name">
+                <span class="cat-swatch" style="background:${cat.color}"></span>
+                <span>${escapeHtml(biPlain(cat.hi, cat.en))}</span>
+              </span>
+              <span class="cat-bar-val">${formatINR(row.total)} · ${pct.toFixed(1)}%</span>
+            </div>
+            <div class="cat-bar-track">
+              <div class="cat-bar-fill" style="width:${pct.toFixed(1)}%; background:${cat.color}"></div>
+            </div>
+          </button>`;
+      })
+      .join("");
+  }
+
+  // Render category filter chips for ledger
+  function renderLedgerChips() {
+    const wrap = document.getElementById("category-filters");
+    const counts = { all: EXPENSES.length };
+    EXPENSES.forEach((e) => {
+      counts[e.cat] = (counts[e.cat] || 0) + 1;
+    });
+
+    wrap.innerHTML = Object.entries(CATEGORIES)
+      .map(([key, meta]) => {
+        const active = state.category === key;
+        const dot = key !== "all" ? `<span class="cat-swatch" style="background:${active ? "#fff" : meta.color}"></span>` : "";
+        return `
+          <button type="button" class="chip${active ? " active" : ""}" data-chip-cat="${key}" aria-pressed="${active}">
+            ${dot}
+            <span>${escapeHtml(biPlain(meta.hi, meta.en))}</span>
+            <span class="chip-count">(${counts[key] || 0})</span>
+          </button>`;
+      })
+      .join("");
+  }
+
+  // Get filtered & sorted expenses
+  function getFilteredExpenses() {
+    const q = state.search.trim().toLowerCase();
+    let list = EXPENSES.filter((item) => {
+      if (state.category !== "all" && item.cat !== state.category) return false;
+      if (!q) return true;
+      const cat = CATEGORIES[item.cat];
+      return (
+        item.hi.toLowerCase().includes(q) ||
+        item.en.toLowerCase().includes(q) ||
+        cat.hi.toLowerCase().includes(q) ||
+        cat.en.toLowerCase().includes(q) ||
+        String(item.amount).includes(q) ||
+        String(item.id) === q
+      );
+    });
+
+    if (state.sort === "desc") {
+      list = [...list].sort((a, b) => b.amount - a.amount);
+    } else if (state.sort === "asc") {
+      list = [...list].sort((a, b) => a.amount - b.amount);
+    } else {
+      list = [...list].sort((a, b) => a.id - b.id);
+    }
+    return list;
+  }
+
+  // Render Expense Ledger Table
+  function renderLedger() {
+    renderLedgerChips();
+    const list = getFilteredExpenses();
+    const tbody = document.getElementById("ledger-tbody");
+    const emptyEl = document.getElementById("ledger-empty");
+    const tableScroll = document.querySelector(".table-scroll");
+
+    const filteredSum = list.reduce((s, r) => s + r.amount, 0);
+    const filteredPct = (filteredSum / TOTAL_EXPENSE) * 100;
+
+    document.getElementById("ledger-showing").textContent = biPlain(
+      `प्रदर्शित: ${list.length} / ${EXPENSES.length} मदें`,
+      `Showing ${list.length} of ${EXPENSES.length} entries`
+    );
+    document.getElementById("ledger-subtotal").textContent = biPlain(
+      `चयनित योग: ${formatINR(filteredSum)}/- (${filteredPct.toFixed(1)}%)`,
+      `Subtotal: ${formatINR(filteredSum)}/- (${filteredPct.toFixed(1)}%)`
+    );
+
+    if (list.length === 0) {
+      tableScroll.hidden = true;
+      emptyEl.hidden = false;
+      return;
+    }
+
+    tableScroll.hidden = false;
+    emptyEl.hidden = true;
+
+    tbody.innerHTML = list
+      .map((item) => {
+        const cat = CATEGORIES[item.cat];
+        const share = (item.amount / TOTAL_EXPENSE) * 100;
+        let particularsHtml = "";
+        if (state.lang === "hi") {
+          particularsHtml = `<span class="item-title-hi">${escapeHtml(item.hi)}</span>`;
+        } else if (state.lang === "en") {
+          particularsHtml = `<span class="item-title-hi">${escapeHtml(item.en)}</span>`;
+        } else {
+          particularsHtml = `<span class="item-title-hi">${escapeHtml(item.hi)}</span><span class="item-title-en">${escapeHtml(item.en)}</span>`;
+        }
+        return `
+          <tr>
+            <td class="col-num">${item.id}</td>
+            <td class="col-item">${particularsHtml}</td>
+            <td class="col-cat">
+              <span class="cat-pill">
+                <span class="cat-swatch" style="background:${cat.color}"></span>
+                <span>${escapeHtml(biPlain(cat.hi, cat.en))}</span>
+              </span>
+            </td>
+            <td class="col-share">
+              <div>${share.toFixed(1)}%</div>
+              <div class="share-track"><div class="share-fill" style="width:${Math.min(100, share * 3.4).toFixed(1)}%; background:${cat.color}"></div></div>
+            </td>
+            <td class="col-amt">${formatINR(item.amount)}/-</td>
+          </tr>`;
+      })
+      .join("");
+
+    document.getElementById("ledger-total-pct").textContent = `${filteredPct.toFixed(1)}%`;
+    document.getElementById("ledger-total-amt").textContent = `${formatINR(filteredSum)}/-`;
+  }
+
+  // Render Master Plan Specification Cards
+  function renderMasterPlanSpecs() {
+    const el = document.getElementById("plan-specs");
+    el.innerHTML = PLAN_SPECS.map(
+      (s) => `
+        <article class="spec-card ${s.cls}">
+          <div class="spec-top">
+            <span class="spec-title">${biHtml(s.titleHi, s.titleEn)}</span>
+            <span class="spec-dim">${escapeHtml(state.lang === "hi" ? s.dimHi : s.dimEn)}</span>
+          </div>
+          <p class="spec-desc">${biHtml(s.descHi, s.descEn)}</p>
+        </article>`
+    ).join("");
+  }
+
+  // Render Named Photo Gallery
+  function renderGallery() {
+    const filtersEl = document.getElementById("gallery-filters");
+    const counts = { all: GALLERY.length };
+    GALLERY.forEach((p) => {
+      counts[p.cat] = (counts[p.cat] || 0) + 1;
+    });
+
+    filtersEl.innerHTML = GALLERY_CATS.map((c) => {
+      const active = state.galleryCat === c.id;
+      return `
+        <button type="button" class="chip${active ? " active" : ""}" data-gallery-cat="${c.id}" aria-pressed="${active}">
+          <span>${escapeHtml(biPlain(c.hi, c.en))}</span>
+          <span class="chip-count">(${counts[c.id] || 0})</span>
+        </button>`;
+    }).join("");
+
+    const visible = state.galleryCat === "all"
+      ? GALLERY
+      : GALLERY.filter((g) => g.cat === state.galleryCat);
+
+    const grid = document.getElementById("gallery-grid");
+    grid.innerHTML = visible
+      .map((photo) => {
+        const fitCls = photo.poster ? " poster-fit" : photo.portrait ? " portrait-fit" : "";
+        return `
+          <article class="photo-card">
+            <div class="photo-media${fitCls}" data-lightbox-id="${photo.id}" role="button" tabindex="0" aria-label="${escapeHtml(photo.nameEn)}">
+              <img src="${photo.src}" alt="${escapeHtml(photo.nameHi)} — ${escapeHtml(photo.nameEn)}" loading="lazy" />
+              <span class="photo-tag">${escapeHtml(biPlain(photo.badgeHi, photo.badgeEn))}</span>
+              <span class="photo-allotted-code">${escapeHtml(photo.code)}</span>
+            </div>
+            <div class="photo-body">
+              <h3 class="photo-name">${biHtml(photo.nameHi, photo.nameEn)}</h3>
+              <p class="photo-desc">${biHtml(photo.descHi, photo.descEn)}</p>
+              <div class="photo-footer">
+                <span class="poster-file-label">${escapeHtml(photo.filename)}</span>
+                <button type="button" class="photo-open-link" data-lightbox-id="${photo.id}">
+                  ${escapeHtml(biPlain("देखें →", "Open →"))}
+                </button>
+              </div>
+            </div>
+          </article>`;
+      })
+      .join("");
+  }
+
+  // Lightbox Logic
+  function openLightbox(photoId, listOverride) {
+    const list = listOverride || GALLERY;
+    const idx = Math.max(0, list.findIndex((p) => p.id === photoId));
+    state.lightboxList = list;
+    state.lightboxIndex = idx;
+    updateLightboxView();
+    document.getElementById("lightbox").hidden = false;
+    document.body.style.overflow = "hidden";
+    document.getElementById("lightbox-close").focus();
+  }
+
+  function updateLightboxView() {
+    const photo = state.lightboxList[state.lightboxIndex];
+    if (!photo) return;
+    const img = document.getElementById("lightbox-img");
+    img.src = photo.src;
+    img.alt = `${photo.nameHi} — ${photo.nameEn}`;
+    document.getElementById("lightbox-badge").textContent = biPlain(photo.badgeHi, photo.badgeEn);
+    document.getElementById("lightbox-filename").textContent = `${photo.code} · ${photo.filename}`;
+    document.getElementById("lightbox-counter").textContent = `${state.lightboxIndex + 1} / ${state.lightboxList.length}`;
+    document.getElementById("lightbox-title").innerHTML = biHtml(photo.nameHi, photo.nameEn);
+    document.getElementById("lightbox-desc").innerHTML = biHtml(photo.descHi, photo.descEn);
+
+    const showNav = state.lightboxList.length > 1;
+    document.getElementById("lightbox-prev").style.display = showNav ? "block" : "none";
+    document.getElementById("lightbox-next").style.display = showNav ? "block" : "none";
+  }
+
+  function closeLightbox() {
+    document.getElementById("lightbox").hidden = true;
+    document.body.style.overflow = "";
+  }
+
+  // Donation QR Modal Logic
+  function openDonateModal() {
+    const modal = document.getElementById("donate-modal");
+    if (!modal) return;
+    modal.hidden = false;
+    document.body.style.overflow = "hidden";
+    document.getElementById("donate-close").focus();
+  }
+
+  function closeDonateModal() {
+    const modal = document.getElementById("donate-modal");
+    if (!modal) return;
+    modal.hidden = true;
+    document.body.style.overflow = "";
+  }
+
+  function stepLightbox(delta) {
+    const len = state.lightboxList.length;
+    if (len <= 1) return;
+    state.lightboxIndex = (state.lightboxIndex + delta + len) % len;
+    updateLightboxView();
+  }
+
+  // Export CSV (UTF-8 with BOM so Hindi opens cleanly in Excel)
+  function exportCSV() {
+    const rows = getFilteredExpenses();
+    const header = [
+      "Sr. No.",
+      "Particulars (Hindi)",
+      "Particulars (English)",
+      "Category (Hindi)",
+      "Category (English)",
+      "Amount (INR)",
+      "Share (%)"
+    ];
+    const lines = [header.map(csvCell).join(",")];
+    rows.forEach((r) => {
+      const cat = CATEGORIES[r.cat];
+      const share = ((r.amount / TOTAL_EXPENSE) * 100).toFixed(2) + "%";
+      lines.push([r.id, r.hi, r.en, cat.hi, cat.en, r.amount, share].map(csvCell).join(","));
+    });
+    const subtotal = rows.reduce((s, r) => s + r.amount, 0);
+    lines.push(["", "निर्माण खर्च टोटल", "Total Expenditure", "", "", subtotal, ((subtotal / TOTAL_EXPENSE) * 100).toFixed(2) + "%"].map(csvCell).join(","));
+    lines.push(["", "आवक राशि (दान)", "Total Income Received", "", "", TOTAL_INCOME, ""].map(csvCell).join(","));
+    lines.push(["", "शेष कमी", "Net Funding Gap", "", "", NET_BALANCE, ""].map(csvCell).join(","));
+
+    const blob = new Blob(["\uFEFF" + lines.join("\r\n")], { type: "text/csv;charset=utf-8;" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = "jai-bajrang-gaushala-khidiya-kurmi-ledger.csv";
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    URL.revokeObjectURL(url);
+  }
+
+  function csvCell(val) {
+    const s = String(val);
+    return `"${s.replace(/"/g, '""')}"`;
+  }
+
+  // Full Render Cycle
+  function renderAll() {
+    applyStaticText();
+    renderTotals();
+    renderCategoryChart();
+    renderLedger();
+    renderMasterPlanSpecs();
+    renderGallery();
+  }
+
+  // Wire Events
+  function bindEvents() {
+    // Language switcher
+    document.querySelectorAll("[data-set-lang]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        state.lang = btn.dataset.setLang;
+        localStorage.setItem("jbgs_lang", state.lang);
+        renderAll();
+      });
+    });
+
+    // Mobile menu
+    const menuBtn = document.getElementById("menu-toggle");
+    const nav = document.getElementById("main-nav");
+    menuBtn.addEventListener("click", () => {
+      const open = nav.classList.toggle("open");
+      menuBtn.setAttribute("aria-expanded", String(open));
+    });
+    nav.querySelectorAll("a").forEach((a) => {
+      a.addEventListener("click", () => {
+        nav.classList.remove("open");
+        menuBtn.setAttribute("aria-expanded", "false");
+      });
+    });
+
+    // Header scroll shadow
+    const header = document.getElementById("site-header");
+    window.addEventListener("scroll", () => {
+      header.classList.toggle("scrolled", window.scrollY > 12);
+    }, { passive: true });
+
+    // Search & sort
+    document.getElementById("ledger-search").addEventListener("input", (e) => {
+      state.search = e.target.value;
+      renderLedger();
+    });
+    document.getElementById("ledger-sort").addEventListener("change", (e) => {
+      state.sort = e.target.value;
+      renderLedger();
+    });
+
+    // Delegated clicks for chips, chart slices, lightbox, posters
+    document.addEventListener("click", (e) => {
+      const chip = e.target.closest("[data-chip-cat]");
+      if (chip) {
+        state.category = chip.dataset.chipCat;
+        renderLedger();
+        return;
+      }
+
+      const chartTarget = e.target.closest("[data-filter-cat]");
+      if (chartTarget) {
+        state.category = chartTarget.dataset.filterCat;
+        renderLedger();
+        document.getElementById("ledger").scrollIntoView({ behavior: "smooth" });
+        return;
+      }
+
+      const galleryChip = e.target.closest("[data-gallery-cat]");
+      if (galleryChip) {
+        state.galleryCat = galleryChip.dataset.galleryCat;
+        renderGallery();
+        return;
+      }
+
+      const posterTrigger = e.target.closest("[data-open-poster]");
+      if (posterTrigger) {
+        const id = posterTrigger.dataset.openPoster === "income" ? "income-poster" : "expense-poster";
+        openLightbox(id, GALLERY);
+        return;
+      }
+
+      const lbTrigger = e.target.closest("[data-lightbox-id]");
+      if (lbTrigger) {
+        openLightbox(lbTrigger.dataset.lightboxId, GALLERY);
+        return;
+      }
+
+      const donateTrigger = e.target.closest("[data-open-donate]");
+      if (donateTrigger) {
+        openDonateModal();
+      }
+    });
+
+    // Keyboard activation for poster/photo divs
+    document.addEventListener("keydown", (e) => {
+      const donateModal = document.getElementById("donate-modal");
+      if (donateModal && !donateModal.hidden) {
+        if (e.key === "Escape") closeDonateModal();
+        return;
+      }
+      const lightbox = document.getElementById("lightbox");
+      if (!lightbox.hidden) {
+        if (e.key === "Escape") closeLightbox();
+        if (e.key === "ArrowRight") stepLightbox(1);
+        if (e.key === "ArrowLeft") stepLightbox(-1);
+        return;
+      }
+      if (e.key === "Enter" || e.key === " ") {
+        const target = e.target.closest("[data-lightbox-id], [data-open-poster]");
+        if (target && target.tagName !== "BUTTON") {
+          e.preventDefault();
+          target.click();
+        }
+      }
+    });
+
+    // Reset filters
+    document.getElementById("reset-filters-btn").addEventListener("click", () => {
+      state.category = "all";
+      state.search = "";
+      document.getElementById("ledger-search").value = "";
+      renderLedger();
+    });
+
+    // Export CSV & Print
+    document.getElementById("export-csv-btn").addEventListener("click", exportCSV);
+    document.getElementById("print-ledger-btn").addEventListener("click", () => window.print());
+
+    // Lightbox controls
+    document.getElementById("lightbox-close").addEventListener("click", closeLightbox);
+    document.getElementById("lightbox-backdrop").addEventListener("click", closeLightbox);
+    document.getElementById("lightbox-prev").addEventListener("click", () => stepLightbox(-1));
+    document.getElementById("lightbox-next").addEventListener("click", () => stepLightbox(1));
+
+    // Donation QR Modal controls
+    document.getElementById("donate-close").addEventListener("click", closeDonateModal);
+    document.getElementById("donate-backdrop").addEventListener("click", closeDonateModal);
+    document.getElementById("donate-done-btn").addEventListener("click", closeDonateModal);
+  }
+
+  // Initialize
+  renderAll();
+  bindEvents();
+})();

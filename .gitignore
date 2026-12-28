@@ -1,0 +1,12 @@
+# Keep duplicate raw uploaded UUID images out of Git (named copies live in images/)
+0a914cdf-48e0-46b8-a9b9-b0c2a161ee55.jpg
+1578ed72-2028-4b27-86c0-7cebf8550dbe.jpg
+2b334f5e-6ca6-44ba-8679-e2cc0b0ff3f9.jpg
+8178d13f-33a1-4398-bb09-fa784412eafb.jpg
+a9dde1ee-91e6-46ef-a4f3-85ee8c2927df.jpg
+ab24f2e1-63b7-401e-8fb4-77345c03b1e3.jpg
+c662b519-a780-40a4-a5a7-278226698a18.jpg
+
+# OS metadata
+.DS_Store
+Thumbs.db
