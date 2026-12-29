@@ -243,6 +243,10 @@
       en: "Reach out regarding Gaushala construction, register verification, donations, or community suggestions."
     },
     contactAddrTitle: { hi: "गौशाला स्थल पता", en: "Gaushala Location" },
+    contactAddrBody: {
+      hi: "जय बजरंग गौ-सेवा समिति, ग्राम खिड़िया कुर्मी, तहसील बुदनी, ज़िला सीहोर, मध्य प्रदेश — 466554",
+      en: "Jai Bajrang Gau-Seva Samiti, Village Khidiya Kurmi, Tehsil Budni, District Sehore, Madhya Pradesh — 466554"
+    },
     contactRegTitle: { hi: "दान एवं रजिस्टर सत्यापन", en: "Register & Donation Verification" },
     contactRegBody: {
       hi: "सभी दानराशि एवं खर्च विवरण समिति के आधिकारिक रजिस्टर पर विस्तार पूर्वक उपलब्ध हैं। किसी भी समय आवक-जावक पोस्टर से मिलान करें।",
