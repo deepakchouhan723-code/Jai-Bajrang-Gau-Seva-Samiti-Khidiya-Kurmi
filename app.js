@@ -24,6 +24,13 @@
       hi: "ग्राम: खिड़िया कुर्मी · सार्वजनिक आय-व्यय पारदर्शिता पोर्टल",
       en: "Village: Khidiya Kurmi · Public Financial Transparency Portal"
     },
+    mapLinkShort: { hi: "📍 लोकेशन देखें", en: "View Location" },
+    mapDirectionsBtn: { hi: "📍 Google Maps पर रास्ता देखें", en: "Open in Google Maps" },
+    mapBannerTitle: { hi: "गौशाला स्थल — Google Maps लोकेशन", en: "Gaushala Location on Google Maps" },
+    mapBannerDesc: {
+      hi: "जय बजरंग गौ-सेवा समिति, खिड़िया कुर्मी तक सीधे पहुँचने के लिए Google Maps खोलें।",
+      en: "Open Google Maps directly for turn-by-turn directions to Jai Bajrang Gau-Seva Samiti, Khidiya Kurmi."
+    },
     brandTitle: {
       hi: "जय बजरंग गौ-सेवा समिति",
       en: "Jai Bajrang Gau-Seva Samiti"

@@ -131,6 +131,7 @@ body[data-lang="both"] .bi-en::before {
   opacity: 0.6;
 }
 body[data-lang="both"] .hero-title .bi-hi,
+body[data-lang="both"] .map-banner-text h3 .bi-en,
 body[data-lang="both"] .contact-card h3 .bi-en,
 body[data-lang="both"] .contact-qr-info h3 .bi-en,
 body[data-lang="both"] .contact-form-card h3 .bi-en,
@@ -142,6 +143,7 @@ body[data-lang="both"] .notice-card h3 .bi-en {
   color: var(--ink-muted);
   margin-top: 0.14rem;
 }
+body[data-lang="both"] .map-banner-text p .bi-en,
 body[data-lang="both"] .contact-card p .bi-en,
 body[data-lang="both"] .contact-form-sub .bi-en,
 body[data-lang="both"] .home-notice-content p .bi-en,
@@ -230,9 +232,15 @@ body[data-lang="both"] .callout-fact span .bi-hi,
 body[data-lang="both"] .callout-fact span .bi-en,
 body[data-lang="both"] .callout-fact strong .bi-hi,
 body[data-lang="both"] .callout-fact strong .bi-en,
+body[data-lang="both"] .map-banner-text h3 .bi-hi,
+body[data-lang="both"] .map-banner-text h3 .bi-en,
+body[data-lang="both"] .map-banner-text p .bi-hi,
+body[data-lang="both"] .map-banner-text p .bi-en,
 body[data-lang="both"] .contact-card h3 .bi-hi,
+body[data-lang="both"] .map-banner-text h3 .bi-en,
 body[data-lang="both"] .contact-card h3 .bi-en,
 body[data-lang="both"] .contact-card p .bi-hi,
+body[data-lang="both"] .map-banner-text p .bi-en,
 body[data-lang="both"] .contact-card p .bi-en,
 body[data-lang="both"] .contact-qr-info h3 .bi-hi,
 body[data-lang="both"] .contact-qr-info h3 .bi-en,
@@ -241,11 +249,13 @@ body[data-lang="both"] .contact-form-card h3 .bi-en,
 body[data-lang="both"] .contact-form-sub .bi-hi,
 body[data-lang="both"] .contact-form-sub .bi-en,
 body[data-lang="both"] .home-notice-content strong .bi-hi,
+body[data-lang="both"] .map-banner-text h3 .bi-en,
 body[data-lang="both"] .contact-card h3 .bi-en,
 body[data-lang="both"] .contact-qr-info h3 .bi-en,
 body[data-lang="both"] .contact-form-card h3 .bi-en,
 body[data-lang="both"] .home-notice-content strong .bi-en,
 body[data-lang="both"] .home-notice-content p .bi-hi,
+body[data-lang="both"] .map-banner-text p .bi-en,
 body[data-lang="both"] .contact-card p .bi-en,
 body[data-lang="both"] .contact-form-sub .bi-en,
 body[data-lang="both"] .home-notice-content p .bi-en,
@@ -308,6 +318,8 @@ body[data-lang="both"] .lightbox-caption h3 .bi-en::before,
 body[data-lang="both"] .lightbox-caption p .bi-en::before,
 body[data-lang="both"] .callout-fact span .bi-en::before,
 body[data-lang="both"] .callout-fact strong .bi-en::before,
+body[data-lang="both"] .map-banner-text h3 .bi-en::before,
+body[data-lang="both"] .map-banner-text p .bi-en::before,
 body[data-lang="both"] .contact-card h3 .bi-en::before,
 body[data-lang="both"] .contact-card p .bi-en::before,
 body[data-lang="both"] .contact-qr-info h3 .bi-en::before,
@@ -330,6 +342,7 @@ body[data-lang="both"] .footer-qr-card h4 .bi-en::before,
 body[data-lang="both"] .footer-dl dt .bi-en::before {
   content: none;
 }
+body[data-lang="both"] .map-banner-text h3 .bi-en,
 body[data-lang="both"] .contact-card h3 .bi-en,
 body[data-lang="both"] .contact-qr-info h3 .bi-en,
 body[data-lang="both"] .contact-form-card h3 .bi-en,
@@ -341,6 +354,7 @@ body[data-lang="both"] .notice-card h3 .bi-en {
   color: var(--ink-muted);
   margin-top: 0.14rem;
 }
+body[data-lang="both"] .map-banner-text p .bi-en,
 body[data-lang="both"] .contact-card p .bi-en,
 body[data-lang="both"] .contact-form-sub .bi-en,
 body[data-lang="both"] .home-notice-content p .bi-en,
@@ -460,8 +474,18 @@ body[data-lang="both"] .kpi-value .bi-en::before {
   flex-shrink: 0;
 }
 .top-meta {
-  opacity: 0.88;
+  opacity: 0.92;
   font-size: 0.78rem;
+}
+.top-map-link {
+  color: var(--gold-200);
+  text-decoration: none;
+  font-weight: 700;
+  border-bottom: 1px dashed rgba(247, 227, 183, 0.55);
+}
+.top-map-link:hover {
+  color: #fff;
+  border-bottom-color: #fff;
 }
 
 /* Sticky Header */
@@ -964,6 +988,51 @@ body[data-lang="both"] .kpi-value .bi-en::before {
   font-size: 0.88rem;
   color: var(--ink-muted);
   line-height: 1.55;
+}
+.contact-card-body {
+  flex: 1;
+  min-width: 0;
+}
+.contact-map-btn {
+  margin-top: 0.7rem;
+}
+.contact-map-banner {
+  margin-top: 1.5rem;
+  background: linear-gradient(125deg, #fffaf0 0%, #f5ead4 100%);
+  border: 1.5px solid var(--gold-500);
+  border-radius: var(--radius-lg);
+  padding: 1.35rem 1.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.25rem;
+  flex-wrap: wrap;
+  box-shadow: var(--shadow-sm);
+}
+.map-banner-pin {
+  font-size: 2.2rem;
+  line-height: 1;
+  flex-shrink: 0;
+}
+.map-banner-text {
+  flex: 1 1 320px;
+}
+.map-banner-text h3 {
+  margin: 0 0 0.25rem;
+  font-family: var(--font-display);
+  font-size: 1.18rem;
+  color: var(--maroon-900);
+}
+.map-banner-text p {
+  margin: 0;
+  font-size: 0.88rem;
+  color: var(--ink-muted);
+}
+.footer-brand-actions {
+  margin-top: 0.95rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
 }
 .contact-qr-box {
   background: linear-gradient(155deg, #fffaf0 0%, #fff2d8 100%);
@@ -2824,7 +2893,52 @@ body[data-lang="both"] .notice-card.notice-featured p .bi-en {
   .footer-grid {
     grid-template-columns: 1fr;
   }
-  .contact-qr-box {
+  .contact-card-body {
+  flex: 1;
+  min-width: 0;
+}
+.contact-map-btn {
+  margin-top: 0.7rem;
+}
+.contact-map-banner {
+  margin-top: 1.5rem;
+  background: linear-gradient(125deg, #fffaf0 0%, #f5ead4 100%);
+  border: 1.5px solid var(--gold-500);
+  border-radius: var(--radius-lg);
+  padding: 1.35rem 1.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.25rem;
+  flex-wrap: wrap;
+  box-shadow: var(--shadow-sm);
+}
+.map-banner-pin {
+  font-size: 2.2rem;
+  line-height: 1;
+  flex-shrink: 0;
+}
+.map-banner-text {
+  flex: 1 1 320px;
+}
+.map-banner-text h3 {
+  margin: 0 0 0.25rem;
+  font-family: var(--font-display);
+  font-size: 1.18rem;
+  color: var(--maroon-900);
+}
+.map-banner-text p {
+  margin: 0;
+  font-size: 0.88rem;
+  color: var(--ink-muted);
+}
+.footer-brand-actions {
+  margin-top: 0.95rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+.contact-qr-box {
     flex-direction: column;
     text-align: center;
   }
