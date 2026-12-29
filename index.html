@@ -47,6 +47,7 @@
         <a href="#home" data-tab-link="home" data-i18n="navHome"></a>
         <a href="#portal" data-tab-link="portal" data-i18n="navPortal"></a>
         <a href="#notices" data-tab-link="notices" data-i18n="navNotices"></a>
+        <a href="#quotes" data-tab-link="quotes" data-i18n="navQuotes"></a>
         <a href="#future-plan" data-tab-link="future-plan" data-i18n="navPlan"></a>
         <a href="#gallery" data-tab-link="gallery" data-i18n="navGallery"></a>
         <a href="#contact" data-tab-link="contact" data-i18n="navContact"></a>
@@ -476,6 +477,40 @@
       </section>
     </div><!-- /tab-panel: notices -->
 
+    <!-- ==================== TAB: DAILY QUOTES ==================== -->
+    <div class="tab-panel" data-tab-panel="quotes" hidden>
+      <section class="section section-quotes" id="quotes">
+        <div class="container">
+          <div class="section-head">
+            <h2 class="section-title" data-i18n="quotesTitle"></h2>
+          </div>
+
+          <article class="daily-quote-hero" aria-live="polite">
+            <div class="dq-top-row">
+              <span class="dq-badge" id="dq-badge"></span>
+              <span class="dq-date" id="dq-date"></span>
+            </div>
+            <div class="dq-om" aria-hidden="true">ॐ</div>
+            <blockquote class="dq-sanskrit" id="dq-sanskrit"></blockquote>
+            <p class="dq-meaning" id="dq-meaning"></p>
+            <cite class="dq-source" id="dq-source"></cite>
+            <div class="dq-actions">
+              <button type="button" class="btn btn-outline-light btn-sm" id="dq-prev-btn" data-i18n="dqPrevBtn"></button>
+              <button type="button" class="btn btn-gold btn-sm" id="dq-copy-btn" data-i18n="dqCopyBtn"></button>
+              <button type="button" class="btn btn-outline-light btn-sm" id="dq-next-btn" data-i18n="dqNextBtn"></button>
+              <button type="button" class="btn btn-ghost-light btn-sm" id="dq-today-btn" data-i18n="dqTodayBtn" hidden></button>
+            </div>
+            <p class="dq-toast" id="dq-toast" role="status" hidden></p>
+          </article>
+
+          <div class="dq-list-head">
+            <h3 data-i18n="dqCollectionTitle"></h3>
+          </div>
+          <div class="dq-grid" id="dq-grid"></div>
+        </div>
+      </section>
+    </div><!-- /tab-panel: quotes -->
+
     <!-- ==================== TAB 3: FUTURE PLAN ==================== -->
     <div class="tab-panel" data-tab-panel="future-plan" hidden>
     <!-- Future Plan Section -->
@@ -683,6 +718,7 @@
           <li><a href="#home" data-i18n="navHome"></a></li>
           <li><a href="#portal" data-i18n="navPortal"></a></li>
           <li><a href="#notices" data-i18n="navNotices"></a></li>
+          <li><a href="#quotes" data-i18n="navQuotes"></a></li>
           <li><a href="#accounts" data-i18n="navAccounts"></a></li>
           <li><a href="#ledger" data-i18n="navLedger"></a></li>
           <li><a href="#posters" data-i18n="navPosters"></a></li>

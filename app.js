@@ -40,13 +40,14 @@
       en: "Khidiya Kurmi · Gaushala Construction Record"
     },
     navHome: { hi: "होम", en: "Home" },
-    navPortal: { hi: "पारदर्शिता पोर्टल", en: "Portal" },
+    navPortal: { hi: "पोर्टल", en: "Portal" },
     navNotices: { hi: "सूचना", en: "Notice" },
+    navQuotes: { hi: "दैनिक विचार", en: "Daily Quote" },
     navAccounts: { hi: "आय-व्यय", en: "Accounts" },
     navLedger: { hi: "खर्च सूची", en: "Ledger" },
     navPlan: { hi: "भविष्य योजना", en: "Future Plan" },
     navGallery: { hi: "गैलरी", en: "Gallery" },
-    navContact: { hi: "संपर्क करें", en: "Contact Us" },
+    navContact: { hi: "संपर्क", en: "Contact" },
     navPosters: { hi: "पोस्टर", en: "Posters" },
     headerDonateBtn: { hi: "दान QR", en: "Donate" },
     donateQrBtn: { hi: "QR से दान करें", en: "Donate via QR" },
@@ -235,6 +236,13 @@
       en: "With your generous support, the Gaushala in Khidiya Kurmi continues to grow. Full donor-wise contribution records and expense vouchers are open for inspection in the official Samiti register."
     },
     gratitudeBtn: { hi: "खर्च रजिस्टर देखें", en: "Inspect Ledger" },
+
+    quotesTitle: { hi: "आज का पावन सुविचार", en: "Daily Sacred Thought" },
+    dqPrevBtn: { hi: "← पिछला", en: "← Prev" },
+    dqNextBtn: { hi: "अगला →", en: "Next →" },
+    dqCopyBtn: { hi: "विचार कॉपी करें", en: "Copy Quote" },
+    dqTodayBtn: { hi: "आज का विचार", en: "Today's Quote" },
+    dqCollectionTitle: { hi: "31 पावन सुविचार संग्रह", en: "31-Day Scripture Quote Collection" },
 
     contactKicker: { hi: "संपर्क एवं सहयोग", en: "Contact & Support" },
     contactTitle: { hi: "समिति से संपर्क करें", en: "Contact Us" },
@@ -579,6 +587,233 @@ Jai Gaumata! Jai Gopal! 🐄`,
     }
   ];
 
+  // 31 Positive Quotes from Hindu Scriptures & Mythology (auto-updates daily!)
+  const DAILY_QUOTES = [
+    {
+      sanskrit: "कर्मण्येवाधिकारस्ते मा फलेषु कदाचन।",
+      hi: "आपका अधिकार केवल कर्म करने में है, फल की चिंता करने में नहीं। निस्वार्थ भाव से श्रेष्ठ कर्म करें।",
+      en: "You have the right to perform your duty sincerely, never to cling anxiously to its fruits.",
+      sourceHi: "श्रीमद्भगवद्गीता · अध्याय 2, श्लोक 47",
+      sourceEn: "Bhagavad Gita · 2.47"
+    },
+    {
+      sanskrit: "सर्वे भवन्तु सुखिनः, सर्वे सन्तु निरामयाः।",
+      hi: "सभी प्राणी सुखी हों, सभी रोगमुक्त हों और सबका कल्याण हो।",
+      sourceHi: "बृहदारण्यक उपनिषद् · शांति मंत्र",
+      sourceEn: "Vedic Peace Invocation",
+      en: "May all beings be happy, may all be healthy, and may everyone witness goodness."
+    },
+    {
+      sanskrit: "अहिंसा परमो धर्मः।",
+      hi: "करुणा और अहिंसा ही सबसे बड़ा धर्म है। सभी जीवों के प्रति दया रखें।",
+      en: "Compassion and non-violence toward all living beings are the highest dharma.",
+      sourceHi: "महाभारत · अनुशासन पर्व",
+      sourceEn: "Mahabharata · Anushasana Parva"
+    },
+    {
+      sanskrit: "गावो विश्वस्य मातरः।",
+      hi: "गौमाता संपूर्ण विश्व की माता हैं; उनकी सेवा से जीवन में सुख, शांति और समृद्धि आती है।",
+      en: "The sacred cow is the mother of the universe; serving her brings peace, grace, and prosperity.",
+      sourceHi: "अथर्ववेद / वैदिक परंपरा",
+      sourceEn: "Vedic Tradition"
+    },
+    {
+      sanskrit: "उद्धरेदात्मनात्मानं नात्मानमवसादयेत्।",
+      hi: "अपने मन और कर्मों से स्वयं का उत्थान करें, कभी निराश न हों — आप स्वयं अपने सबसे अच्छे मित्र हैं।",
+      en: "Uplift yourself by the power of your own mind and actions; never let yourself fall into despair.",
+      sourceHi: "श्रीमद्भगवद्गीता · अध्याय 6, श्लोक 5",
+      sourceEn: "Bhagavad Gita · 6.5"
+    },
+    {
+      sanskrit: "तमसो मा ज्योतिर्गमय।",
+      hi: "हे प्रभु, हमें अज्ञान के अंधकार से ज्ञान और आशा के प्रकाश की ओर ले चलें।",
+      en: "Lead us from darkness into the light of knowledge, hope, and wisdom.",
+      sourceHi: "बृहदारण्यक उपनिषद् · 1.3.28",
+      sourceEn: "Brihadaranyaka Upanishad · 1.3.28"
+    },
+    {
+      sanskrit: "सत्यमेव जयते नानृतम्।",
+      hi: "अंत में सदैव सत्य की ही विजय होती है, असत्य की नहीं।",
+      en: "Truth alone triumphs in the end, never falsehood.",
+      sourceHi: "मुण्डक उपनिषद् · 3.1.6",
+      sourceEn: "Mundaka Upanishad · 3.1.6"
+    },
+    {
+      sanskrit: "वसुधैव कुटुम्बकम्।",
+      hi: "उदार हृदय वालों के लिए संपूर्ण संसार ही एक परिवार है।",
+      en: "For those of noble and generous heart, the entire world is one single family.",
+      sourceHi: "महोपनिषद् · अध्याय 6, श्लोक 71",
+      sourceEn: "Maha Upanishad · 6.71"
+    },
+    {
+      sanskrit: "परहित सरिस धर्म नहिं भाई।",
+      hi: "दूसरों की भलाई और सेवा करने से बड़ा कोई धर्म नहीं है।",
+      en: "There is no greater dharma than serving others and wishing for their well-being.",
+      sourceHi: "श्रीरामचरितमानस · उत्तरकाण्ड",
+      sourceEn: "Ramcharitmanas · Uttara Kanda"
+    },
+    {
+      sanskrit: "यदा यदा हि धर्मस्य ग्लानिर्भवति भारत।",
+      hi: "सच्चाई और धर्म के मार्ग पर चलने वालों की रक्षा स्वयं ईश्वर करते हैं — साहस बनाए रखें।",
+      en: "Whenever righteousness declines, divine grace rises to protect goodness — keep faith and courage.",
+      sourceHi: "श्रीमद्भगवद्गीता · अध्याय 4, श्लोक 7",
+      sourceEn: "Bhagavad Gita · 4.7"
+    },
+    {
+      sanskrit: "आ नो भद्राः क्रतवो यन्तु विश्वतः।",
+      hi: "हमारे पास चारों दिशाओं से श्रेष्ठ, शुभ और सकारात्मक विचार आएँ।",
+      en: "Let noble, uplifting, and auspicious thoughts come to us from every direction.",
+      sourceHi: "ऋग्वेद · मण्डल 1, सूक्त 89",
+      sourceEn: "Rigveda · 1.89.1"
+    },
+    {
+      sanskrit: "योगः कर्मसु कौशलम्।",
+      hi: "अपने प्रत्येक कार्य को पूर्ण ध्यान, प्रेम और उत्कृष्टता से करना ही सच्चा योग है।",
+      en: "Excellence, grace, and mindfulness in every action is the true spirit of Yoga.",
+      sourceHi: "श्रीमद्भगवद्गीता · अध्याय 2, श्लोक 50",
+      sourceEn: "Bhagavad Gita · 2.50"
+    },
+    {
+      sanskrit: "मातृदेवो भव। पितृदेवो भव।",
+      hi: "माता, पिता और गुरु का सम्मान ही सच्ची संस्कृति और जीवन की सफलता की नींव है।",
+      en: "Reverence for mother, father, and teacher forms the timeless foundation of a blessed life.",
+      sourceHi: "तैत्तिरीय उपनिषद् · 1.11.2",
+      sourceEn: "Taittiriya Upanishad · 1.11.2"
+    },
+    {
+      sanskrit: "श्रद्धावान् लभते ज्ञानम्।",
+      hi: "सच्ची श्रद्धा, धैर्य और लगन रखने वाले को अवश्य ही ज्ञान और सफलता प्राप्त होती है।",
+      en: "One who walks with sincere faith and devotion attains true wisdom and peace.",
+      sourceHi: "श्रीमद्भगवद्गीता · अध्याय 4, श्लोक 39",
+      sourceEn: "Bhagavad Gita · 4.39"
+    },
+    {
+      sanskrit: "धर्मो रक्षति रक्षितः।",
+      hi: "जो व्यक्ति सत्य, सेवा और धर्म की रक्षा करता है, धर्म सदैव उसकी रक्षा करता है।",
+      en: "Dharma protects those who uphold truth, duty, and compassion.",
+      sourceHi: "महाभारत · वन पर्व",
+      sourceEn: "Mahabharata · Vana Parva"
+    },
+    {
+      sanskrit: "विद्या ददाति विनयम्।",
+      hi: "सच्ची विद्या विनम्रता देती है, और विनम्रता से जीवन में सम्मान व सुख मिलता है।",
+      en: "True wisdom bestows humility, and humility brings grace, respect, and lasting joy.",
+      sourceHi: "हितोपदेश · सुभाषित",
+      sourceEn: "Hitopadesha · Sanskrit Wisdom"
+    },
+    {
+      sanskrit: "संगच्छध्वं संवदध्वं सं वो मनांसि जानताम्।",
+      hi: "हम सब मिलकर आगे बढ़ें, प्रेम से संवाद करें और एक-दूसरे के मन का सम्मान करें।",
+      en: "May we move together in harmony, speak kindly, and unite our hearts in a noble purpose.",
+      sourceHi: "ऋग्वेद · मण्डल 10, सूक्त 191",
+      sourceEn: "Rigveda · 10.191.2"
+    },
+    {
+      sanskrit: "समत्वं योग उच्यते।",
+      hi: "सुख और दुख, सफलता और चुनौती में मन का संतुलन बनाए रखना ही सच्चा योग है।",
+      en: "Evenness of mind in both joy and challenge is the essence of inner peace.",
+      sourceHi: "श्रीमद्भगवद्गीता · अध्याय 2, श्लोक 48",
+      sourceEn: "Bhagavad Gita · 2.48"
+    },
+    {
+      sanskrit: "धैर्यं सर्वत्र साधनम्।",
+      hi: "धैर्य और शांत मन से किया गया प्रयास बड़ी से बड़ी कठिन राह भी आसान बना देता है।",
+      en: "Patience and steady resolve open the way through every challenge in life.",
+      sourceHi: "संस्कृत सुभाषित",
+      sourceEn: "Classical Sanskrit Subhashita"
+    },
+    {
+      sanskrit: "दया धर्म का मूल है।",
+      hi: "हर प्राणी के प्रति दया और करुणा ही धर्म की सच्ची जड़ है।",
+      en: "Kindness and mercy toward every living being is the true root of righteousness.",
+      sourceHi: "गोस्वामी तुलसीदास · रामचरितमानस",
+      sourceEn: "Goswami Tulsidas · Ramcharitmanas"
+    },
+    {
+      sanskrit: "मन एव मनुष्याणां कारणं बन्धमोक्षयोः।",
+      hi: "हमारा सकारात्मक और शांत मन ही हमारे सुख और प्रगति का सबसे बड़ा आधार है।",
+      en: "A calm, positive mind is the key to freedom, strength, and fulfillment.",
+      sourceHi: "अमृतबिन्दु उपनिषद्",
+      sourceEn: "Amritabindu Upanishad"
+    },
+    {
+      sanskrit: "क्षमा वीरस्य भूषणम्।",
+      hi: "क्षमा करना कमजोरी नहीं, बल्कि सच्चे साहसी और उदार व्यक्ति का सबसे सुंदर आभूषण है।",
+      en: "Forgiveness is not weakness — it is the noblest ornament of the truly courageous heart.",
+      sourceHi: "महाभारत · सुभाषित",
+      sourceEn: "Mahabharata Wisdom"
+    },
+    {
+      sanskrit: "परोपकाराय सतां विभूतयः।",
+      hi: "सज्जनों की शक्ति, समय और धन सदैव दूसरों के हित व सेवा में लगते हैं।",
+      en: "The blessings and strength of noble souls are always dedicated to helping others.",
+      sourceHi: "भर्तृहरि · नीतिशतक",
+      sourceEn: "Bhartrihari · Niti Shataka"
+    },
+    {
+      sanskrit: "अनायासः शुभाशयः।",
+      hi: "निरंतर अच्छे विचारों और शुभ संकल्पों से मन तथा वातावरण दोनों पवित्र बनते हैं।",
+      en: "Pure intentions and steady goodwill brighten both the heart and the community around you.",
+      sourceHi: "वैदिक सद्भाव परंपरा",
+      sourceEn: "Vedic Tradition"
+    },
+    {
+      sanskrit: "न हि ज्ञानेन सदृशं पवित्रमिह विद्यते।",
+      hi: "इस संसार में सच्चे ज्ञान और आत्मबोध के समान कुछ भी पवित्र नहीं है।",
+      en: "In this world, there is nothing more purifying than true knowledge and self-awareness.",
+      sourceHi: "श्रीमद्भगवद्गीता · अध्याय 4, श्लोक 38",
+      sourceEn: "Bhagavad Gita · 4.38"
+    },
+    {
+      sanskrit: "उद्यमेन हि सिध्यन्ति कार्याणि न मनोरथैः।",
+      hi: "केवल सोचने से नहीं, बल्कि निरंतर परिश्रम और अच्छे प्रयास से ही सभी कार्य सफल होते हैं।",
+      en: "Goals are accomplished through dedicated effort and action, not by wishing alone.",
+      sourceHi: "हितोपदेश / संस्कृत सुभाषित",
+      sourceEn: "Hitopadesha · Sanskrit Wisdom"
+    },
+    {
+      sanskrit: "माता भूमिः पुत्रोऽहं पृथिव्याः।",
+      hi: "यह धरती हमारी माता है और हम सब इसकी संतान हैं — प्रकृति व जीवों की रक्षा हमारा कर्तव्य है।",
+      en: "The Earth is our mother and we are her children — caring for nature and all creatures is our sacred duty.",
+      sourceHi: "अथर्ववेद · पृथ्वी सूक्त",
+      sourceEn: "Atharvaveda · Prithvi Sukta"
+    },
+    {
+      sanskrit: "संतोषः परमं सुखम्।",
+      hi: "आभार और संतोष से बड़ा कोई धन या सुख नहीं है।",
+      en: "Gratitude and contentment are the highest forms of happiness and wealth.",
+      sourceHi: "पतंजलि योगसूत्र · नियम",
+      sourceEn: "Patanjali Yoga Sutras"
+    },
+    {
+      sanskrit: "जहाँ प्रेम और एकता है, वहीं ईश्वर का वास है।",
+      hi: "परिवार और समाज में आपसी प्रेम, सद्भाव और सेवा से ही साक्षात ईश्वर की कृपा मिलती है।",
+      en: "Where love, unity, and selfless service reside, divine blessings naturally flow.",
+      sourceHi: "भक्ति परंपरा · सद्भाव संदेश",
+      sourceEn: "Bhakti Tradition"
+    },
+    {
+      sanskrit: "अप्प दीपो भव / स्वयं अपना प्रकाश बनो।",
+      hi: "अपने अच्छे कर्मों और सकारात्मक सोच से स्वयं अपना और समाज का मार्ग प्रकाशित करें।",
+      en: "Let your own virtues, wisdom, and kindness become a guiding light for others.",
+      sourceHi: "भारतीय दर्शन परंपरा",
+      sourceEn: "Ancient Indian Philosophy"
+    },
+    {
+      sanskrit: "गाव्यः सुखप्रदाः नित्यं सेविताः शुभदायिकाः।",
+      hi: "गौमाता की निष्काम सेवा से घर, गाँव और समाज में मंगल, आरोग्य एवं शांति का वास होता है।",
+      en: "Selfless service to Gaumata brings lasting auspiciousness, health, and harmony to the community.",
+      sourceHi: "गौ-सेवा परंपरा · पावन सुविचार",
+      sourceEn: "Gau-Seva Sacred Wisdom"
+    }
+  ];
+
+  function getTodayQuoteIndex() {
+    const now = new Date();
+    const utcDay = Math.floor(Date.UTC(now.getFullYear(), now.getMonth(), now.getDate()) / 86400000);
+    return ((utcDay % DAILY_QUOTES.length) + DAILY_QUOTES.length) % DAILY_QUOTES.length;
+  }
+
   // App State
   const state = {
     lang: localStorage.getItem("jbgs_lang") || "both",
@@ -587,6 +822,7 @@ Jai Gaumata! Jai Gopal! 🐄`,
     search: "",
     sort: "poster",
     galleryCat: "all",
+    quoteIndex: getTodayQuoteIndex(),
     lightboxList: [],
     lightboxIndex: 0
   };
@@ -601,13 +837,14 @@ Jai Gaumata! Jai Gopal! 🐄`,
     ledger: "portal",
     posters: "portal",
     notices: "notices",
+    quotes: "quotes",
     "future-plan": "future-plan",
     gallery: "gallery",
     contact: "contact"
   };
 
   function switchTab(tabId, scrollToId, updateHash = true) {
-    const validTab = ["home", "portal", "notices", "future-plan", "gallery", "contact"].includes(tabId) ? tabId : "home";
+    const validTab = ["home", "portal", "notices", "quotes", "future-plan", "gallery", "contact"].includes(tabId) ? tabId : "home";
     state.tab = validTab;
 
     document.querySelectorAll("[data-tab-panel]").forEach((panel) => {
@@ -1114,6 +1351,51 @@ Jai Gaumata! Jai Gopal! 🐄`,
     }).join("");
   }
 
+  // Render Daily Quotes (auto-updated daily from Hindu mythology & scriptures)
+  function renderQuotes() {
+    const badgeEl = document.getElementById("dq-badge");
+    const dateEl = document.getElementById("dq-date");
+    const sanskritEl = document.getElementById("dq-sanskrit");
+    const meaningEl = document.getElementById("dq-meaning");
+    const sourceEl = document.getElementById("dq-source");
+    const todayBtn = document.getElementById("dq-today-btn");
+    const gridEl = document.getElementById("dq-grid");
+    if (!sanskritEl || !gridEl) return;
+
+    const todayIdx = getTodayQuoteIndex();
+    const activeIdx = ((state.quoteIndex % DAILY_QUOTES.length) + DAILY_QUOTES.length) % DAILY_QUOTES.length;
+    const q = DAILY_QUOTES[activeIdx];
+    const isToday = activeIdx === todayIdx;
+
+    const formattedDate = new Date().toLocaleDateString(
+      state.lang === "hi" ? "hi-IN" : "en-IN",
+      { weekday: "long", day: "numeric", month: "long", year: "numeric" }
+    );
+
+    badgeEl.textContent = isToday
+      ? biPlain("आज का सुविचार", "Quote of the Day")
+      : biPlain(`सुविचार #${activeIdx + 1} / ${DAILY_QUOTES.length}`, `Quote #${activeIdx + 1} / ${DAILY_QUOTES.length}`);
+    dateEl.textContent = isToday ? formattedDate : biPlain(`दैनिक संग्रह · #${activeIdx + 1}`, `Daily Collection · #${activeIdx + 1}`);
+    sanskritEl.textContent = `“${q.sanskrit}”`;
+    meaningEl.innerHTML = biHtml(q.hi, q.en);
+    sourceEl.textContent = `— ${biPlain(q.sourceHi, q.sourceEn)}`;
+    if (todayBtn) todayBtn.hidden = isToday;
+
+    gridEl.innerHTML = DAILY_QUOTES.map((item, idx) => {
+      const todayMark = idx === todayIdx;
+      return `
+        <button type="button" class="dq-card${todayMark ? " is-today" : ""}" data-quote-idx="${idx}">
+          <div class="dq-card-top">
+            <span class="dq-card-day">#${idx + 1}</span>
+            ${todayMark ? `<span class="dq-card-today-pill">${escapeHtml(biPlain("आज", "Today"))}</span>` : ""}
+          </div>
+          <p class="dq-card-quote">“${escapeHtml(item.sanskrit)}”</p>
+          <p class="dq-card-meaning">${biHtml(item.hi, item.en)}</p>
+          <span class="dq-card-source">${escapeHtml(biPlain(item.sourceHi, item.sourceEn))}</span>
+        </button>`;
+    }).join("");
+  }
+
   // Full Render Cycle
   function renderAll() {
     applyStaticText();
@@ -1121,6 +1403,7 @@ Jai Gaumata! Jai Gopal! 🐄`,
     renderCategoryChart();
     renderLedger();
     renderNotices();
+    renderQuotes();
     renderMasterPlanSpecs();
     renderGallery();
   }
@@ -1292,6 +1575,61 @@ Jai Gaumata! Jai Gopal! 🐄`,
         animVideo.muted = !animVideo.muted;
         muteBtn.textContent = animVideo.muted ? "🔇" : "🔊";
         muteBtn.setAttribute("aria-label", animVideo.muted ? "Unmute animation" : "Mute animation");
+      });
+    }
+
+    // Daily Quotes Navigation & Copy Controls
+    const dqPrev = document.getElementById("dq-prev-btn");
+    const dqNext = document.getElementById("dq-next-btn");
+    const dqToday = document.getElementById("dq-today-btn");
+    const dqCopy = document.getElementById("dq-copy-btn");
+    const dqToast = document.getElementById("dq-toast");
+    const dqGrid = document.getElementById("dq-grid");
+
+    if (dqPrev) {
+      dqPrev.addEventListener("click", () => {
+        state.quoteIndex = (state.quoteIndex - 1 + DAILY_QUOTES.length) % DAILY_QUOTES.length;
+        renderQuotes();
+      });
+    }
+    if (dqNext) {
+      dqNext.addEventListener("click", () => {
+        state.quoteIndex = (state.quoteIndex + 1) % DAILY_QUOTES.length;
+        renderQuotes();
+      });
+    }
+    if (dqToday) {
+      dqToday.addEventListener("click", () => {
+        state.quoteIndex = getTodayQuoteIndex();
+        renderQuotes();
+      });
+    }
+    if (dqGrid) {
+      dqGrid.addEventListener("click", (e) => {
+        const card = e.target.closest("[data-quote-idx]");
+        if (!card) return;
+        state.quoteIndex = Number(card.dataset.quoteIdx);
+        renderQuotes();
+        document.getElementById("quotes").scrollIntoView({ behavior: "smooth" });
+      });
+    }
+    if (dqCopy && dqToast) {
+      dqCopy.addEventListener("click", () => {
+        const q = DAILY_QUOTES[state.quoteIndex];
+        const txt = `“${q.sanskrit}”\n\n${q.hi}\n${q.en}\n\n— ${q.sourceHi} (${q.sourceEn})\nजय बजरंग गौ-सेवा समिति, खिड़िया कुर्मी`;
+        const showToast = (msg) => {
+          dqToast.textContent = msg;
+          dqToast.hidden = false;
+          setTimeout(() => { dqToast.hidden = true; }, 2600);
+        };
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard
+            .writeText(txt)
+            .then(() => showToast(biPlain("सुविचार कॉपी हो गया!", "Quote copied to clipboard!")))
+            .catch(() => showToast(biPlain("कृपया मैन्युअल कॉपी करें।", "Please copy manually.")));
+        } else {
+          showToast(biPlain("कृपया मैन्युअल कॉपी करें।", "Please copy manually."));
+        }
       });
     }
 
