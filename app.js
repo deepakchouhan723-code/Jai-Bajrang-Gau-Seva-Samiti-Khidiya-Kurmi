@@ -243,10 +243,6 @@
       en: "Reach out regarding Gaushala construction, register verification, donations, or community suggestions."
     },
     contactAddrTitle: { hi: "गौशाला स्थल पता", en: "Gaushala Location" },
-    contactAddrBody: {
-      hi: "जय बजरंग गौ-सेवा समिति, ग्राम: खिड़िया कुर्मी (2 एकड़ परिसर, 12,000 वर्ग फिट मुख्य टीन शेड)।",
-      en: "Jai Bajrang Gau-Seva Samiti, Village: Khidiya Kurmi (2-acre campus with 12,000 sq. ft. main tin shed)."
-    },
     contactRegTitle: { hi: "दान एवं रजिस्टर सत्यापन", en: "Register & Donation Verification" },
     contactRegBody: {
       hi: "सभी दानराशि एवं खर्च विवरण समिति के आधिकारिक रजिस्टर पर विस्तार पूर्वक उपलब्ध हैं। किसी भी समय आवक-जावक पोस्टर से मिलान करें।",

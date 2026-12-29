@@ -993,6 +993,14 @@ body[data-lang="both"] .kpi-value .bi-en::before {
   flex: 1;
   min-width: 0;
 }
+.contact-map-url {
+  word-break: break-all;
+}
+.contact-map-url a {
+  color: var(--maroon-800);
+  font-weight: 600;
+  text-decoration: underline;
+}
 .contact-map-btn {
   margin-top: 0.7rem;
 }
@@ -2896,6 +2904,14 @@ body[data-lang="both"] .notice-card.notice-featured p .bi-en {
   .contact-card-body {
   flex: 1;
   min-width: 0;
+}
+.contact-map-url {
+  word-break: break-all;
+}
+.contact-map-url a {
+  color: var(--maroon-800);
+  font-weight: 600;
+  text-decoration: underline;
 }
 .contact-map-btn {
   margin-top: 0.7rem;
