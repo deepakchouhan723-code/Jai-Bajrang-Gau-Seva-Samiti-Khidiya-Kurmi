@@ -1,0 +1,19 @@
+{
+  "name": "jai-bajrang-gaushala-website",
+  "version": "1.0.0",
+  "description": "Bilingual Gaushala website with MongoDB contact storage and secure Admin Panel",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "hash-password": "node scripts/hash-password.js"
+  },
+  "dependencies": {
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.7",
+    "express": "^4.21.2",
+    "mongoose": "^8.9.5"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}

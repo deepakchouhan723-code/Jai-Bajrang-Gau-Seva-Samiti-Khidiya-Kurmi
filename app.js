@@ -11,6 +11,8 @@
   "use strict";
 
   const TOTAL_INCOME = 5458311;
+  // Set to your deployed backend URL (e.g. "https://your-api.onrender.com") when hosting frontend on GitHub Pages
+  const API_BASE = "";
 
   // Bilingual UI copy dictionary
   const UI_TEXT = {
@@ -248,16 +250,18 @@
       hi: "समिति के आधिकारिक फ़ोन नंबर, WhatsApp एवं ईमेल पते प्राप्त होते ही यहाँ जोड़े जा सकते हैं।",
       en: "Official Samiti phone numbers, WhatsApp, and email address can be added here directly once provided."
     },
-    contactFormTitle: { hi: "संदेश / सुझाव लिखें", en: "Draft a Message or Suggestion" },
+    contactFormTitle: { hi: "संदेश / सुझाव भेजें", en: "Send a Message or Suggestion" },
     contactFormSub: {
-      hi: "अपना संदेश भरें और WhatsApp या समिति रजिस्टर पर साझा करने के लिए एक क्लिक में कॉपी करें।",
-      en: "Fill in your details and copy the formatted message in one click to share with committee members."
+      hi: "आपका संदेश सुरक्षित रूप से समिति के डेटाबेस में सहेजा जाएगा जिसे केवल एडमिन पैनल में देखा जा सकता है।",
+      en: "Your message is saved securely in the committee database and reviewed in the Admin Panel."
     },
     cfNameLabel: { hi: "आपका नाम", en: "Your Name" },
     cfVillageLabel: { hi: "ग्राम / शहर", en: "Village / City" },
     cfPhoneLabel: { hi: "मोबाइल नंबर (वैकल्पिक)", en: "Mobile Number (Optional)" },
     cfMessageLabel: { hi: "आपका संदेश / सुझाव", en: "Your Message / Suggestion" },
-    cfSubmitBtn: { hi: "संदेश कॉपी करें", en: "Copy Message" },
+    cfSubmitBtn: { hi: "संदेश भेजें", en: "Send Message" },
+    cfCopyBtn: { hi: "कॉपी करें", en: "Copy Text" },
+    footerAdminLink: { hi: "एडमिन पैनल", en: "Admin" },
 
     footerNote: {
       hi: "समस्त गौ-सेवक दानदाताओं द्वारा क्षेत्रीय योगदान से निर्मित व संचालित गौशाला।",
@@ -611,11 +615,8 @@ Jai Gaumata! Jai Gopal! 🐄`,
       link.setAttribute("aria-current", active ? "page" : "false");
     });
 
-    if (updateHash) {
-      const nextHash = "#" + (scrollToId && scrollToId !== validTab ? scrollToId : validTab);
-      if (window.location.hash !== nextHash) {
-        history.pushState(null, "", nextHash);
-      }
+    if (updateHash && window.location.hash) {
+      history.replaceState(null, "", window.location.pathname + window.location.search);
     }
 
     if (scrollToId && scrollToId !== validTab) {
@@ -1287,17 +1288,23 @@ Jai Gaumata! Jai Gopal! 🐄`,
       });
     }
 
-    // Contact Us Draft Message Form (copies cleanly for sharing)
+    // Contact Us Form -> Saves directly to MongoDB via POST /api/contact (with Copy fallback)
     const contactForm = document.getElementById("contact-form");
     const cfStatus = document.getElementById("cf-status");
-    if (contactForm && cfStatus) {
-      contactForm.addEventListener("submit", (e) => {
-        e.preventDefault();
-        const name = document.getElementById("cf-name").value.trim();
-        const village = document.getElementById("cf-village").value.trim();
-        const phone = document.getElementById("cf-phone").value.trim();
-        const msg = document.getElementById("cf-message").value.trim();
-        const text = [
+    const cfSubmitBtn = document.getElementById("cf-submit-btn");
+    const cfCopyBtn = document.getElementById("cf-copy-btn");
+
+    function buildContactText() {
+      const name = document.getElementById("cf-name").value.trim();
+      const village = document.getElementById("cf-village").value.trim();
+      const phone = document.getElementById("cf-phone").value.trim();
+      const msg = document.getElementById("cf-message").value.trim();
+      return {
+        name,
+        village,
+        phone,
+        message: msg,
+        formatted: [
           "जय बजरंग गौ-सेवा समिति, खिड़िया कुर्मी",
           `नाम / Name: ${name}`,
           village ? `ग्राम / Village: ${village}` : "",
@@ -1305,31 +1312,85 @@ Jai Gaumata! Jai Gopal! 🐄`,
           `संदेश / Message: ${msg}`
         ]
           .filter(Boolean)
-          .join("\n");
+          .join("\n")
+      };
+    }
 
+    function showCfStatus(msg, isError = false) {
+      if (!cfStatus) return;
+      cfStatus.textContent = msg;
+      cfStatus.classList.toggle("is-error", isError);
+      cfStatus.hidden = false;
+    }
+
+    if (contactForm && cfStatus) {
+      contactForm.addEventListener("submit", async (e) => {
+        e.preventDefault();
+        const payload = buildContactText();
+        if (!payload.name || !payload.message) return;
+
+        cfSubmitBtn.disabled = true;
+        showCfStatus(biPlain("संदेश भेजा जा रहा है...", "Sending message..."), false);
+
+        try {
+          const res = await fetch(`${API_BASE}/api/contact`, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+              name: payload.name,
+              village: payload.village,
+              phone: payload.phone,
+              message: payload.message
+            })
+          });
+          const data = await res.json().catch(() => ({}));
+          if (!res.ok || !data.ok) {
+            showCfStatus(
+              data.error || biPlain("संदेश भेजने में त्रुटि आई। कृपया पुनः प्रयास करें।", "Could not send message. Please try again."),
+              true
+            );
+          } else {
+            contactForm.reset();
+            showCfStatus(
+              biPlain(
+                `धन्यवाद! आपका संदेश सुरक्षित सहेजा गया है (संदर्भ ID: #${data.ref})।`,
+                `Thank you! Your message has been saved securely (Ref ID: #${data.ref}).`
+              ),
+              false
+            );
+          }
+        } catch {
+          showCfStatus(
+            biPlain(
+              "बैकएंड सर्वर उपलब्ध नहीं है। आप 'कॉपी करें' बटन से संदेश कॉपी कर सकते हैं।",
+              "Backend server is currently offline. You can click 'Copy Text' to copy your message."
+            ),
+            true
+          );
+        } finally {
+          cfSubmitBtn.disabled = false;
+        }
+      });
+    }
+
+    if (cfCopyBtn && cfStatus) {
+      cfCopyBtn.addEventListener("click", () => {
+        const { formatted } = buildContactText();
         const doneMsg = biPlain(
-          "आपका संदेश कॉपी हो गया है! अब आप इसे WhatsApp पर समिति के सदस्य को भेज सकते हैं।",
-          "Your message has been copied! You can now paste and share it with a committee member on WhatsApp."
+          "संदेश कॉपी हो गया है! अब आप इसे WhatsApp पर साझा कर सकते हैं।",
+          "Message copied! You can now paste and share it on WhatsApp."
         );
         const failMsg = biPlain(
           "संदेश तैयार है — कृपया इसे मैन्युअल रूप से कॉपी करें।",
           "Message ready — please copy it manually from your browser."
         );
-
         if (navigator.clipboard && navigator.clipboard.writeText) {
           navigator.clipboard
-            .writeText(text)
-            .then(() => {
-              cfStatus.textContent = doneMsg;
-              cfStatus.hidden = false;
-            })
-            .catch(() => {
-              cfStatus.textContent = failMsg;
-              cfStatus.hidden = false;
-            });
+            .writeText(formatted)
+            .then(() => showCfStatus(doneMsg, false))
+            .catch(() => showCfStatus(failMsg, true));
         } else {
-          cfStatus.textContent = failMsg;
-          cfStatus.hidden = false;
+          showCfStatus(failMsg, true);
         }
       });
     }

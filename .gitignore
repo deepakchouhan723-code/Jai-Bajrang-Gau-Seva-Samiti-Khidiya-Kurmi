@@ -11,3 +11,12 @@ WhatsApp Video 2026-12-28 at 15.27.34.mp4
 # OS metadata
 .DS_Store
 Thumbs.db
+
+# Node.js / Environment secrets
+node_modules/
+.env
+*.env
+!.env.example
+.env.local
+.env.*.local
+npm-debug.log*

@@ -1051,6 +1051,14 @@ body[data-lang="both"] .kpi-value .bi-en::before {
   border-color: var(--gold-500);
   background: #fff;
 }
+.cf-btn-row {
+  display: flex;
+  gap: 0.6rem;
+  flex-wrap: wrap;
+}
+.cf-btn-row .btn {
+  flex: 1 1 160px;
+}
 .cf-status {
   margin: 0;
   padding: 0.65rem 0.85rem;
@@ -1060,6 +1068,21 @@ body[data-lang="both"] .kpi-value .bi-en::before {
   border: 1px solid var(--sage-600);
   font-size: 0.84rem;
   font-weight: 600;
+}
+.cf-status.is-error {
+  background: #fdecec;
+  color: #8a161a;
+  border-color: #e6b3b5;
+}
+.footer-admin-link {
+  color: var(--gold-200);
+  text-decoration: none;
+  font-weight: 600;
+  opacity: 0.85;
+}
+.footer-admin-link:hover {
+  opacity: 1;
+  text-decoration: underline;
 }
 
 /* Home Important Notice Strip */

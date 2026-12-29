@@ -618,7 +618,10 @@
                   <span data-i18n="cfMessageLabel"></span>
                   <textarea id="cf-message" rows="4" required></textarea>
                 </label>
-                <button type="submit" class="btn btn-maroon btn-full" data-i18n="cfSubmitBtn"></button>
+                <div class="cf-btn-row">
+                  <button type="submit" class="btn btn-maroon" id="cf-submit-btn" data-i18n="cfSubmitBtn"></button>
+                  <button type="button" class="btn btn-outline-maroon" id="cf-copy-btn" data-i18n="cfCopyBtn"></button>
+                </div>
                 <p class="cf-status" id="cf-status" role="status" aria-live="polite" hidden></p>
               </form>
             </div>
@@ -695,7 +698,11 @@
     <div class="footer-bottom">
       <div class="container footer-bottom-inner">
         <span data-i18n="footerCopy"></span>
-        <span class="footer-lang-hint" data-i18n="footerSource"></span>
+        <span class="footer-lang-hint">
+          <span data-i18n="footerSource"></span>
+          <span aria-hidden="true"> · </span>
+          <a href="/admin" class="footer-admin-link" data-i18n="footerAdminLink"></a>
+        </span>
       </div>
     </div>
   </footer>

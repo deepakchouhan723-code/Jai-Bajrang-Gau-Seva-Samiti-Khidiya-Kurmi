@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Admin Panel | जय बजरंग गौ-सेवा समिति, खिड़िया कुर्मी</title>
+  <link rel="icon" type="image/jpeg" href="images/gaushala-logo.jpg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Tiro+Devanagari+Hindi&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="admin.css" />
+</head>
+<body>
+  <!-- Login View -->
+  <main class="login-screen" id="login-screen">
+    <div class="login-card">
+      <div class="login-brand">
+        <img src="images/gaushala-logo.jpg" alt="Jai Bajrang Gau-Seva Samiti Logo" class="login-logo" />
+        <h1>जय बजरंग गौ-सेवा समिति</h1>
+        <p class="login-sub">खिड़िया कुर्मी · सुरक्षित एडमिन पैनल (Secure Admin Panel)</p>
+      </div>
+
+      <form id="login-form" class="login-form" autocomplete="off">
+        <label>
+          <span>यूज़रनेम / Username</span>
+          <input type="text" id="login-username" name="username" required autocomplete="username" placeholder="admin" />
+        </label>
+        <label>
+          <span>पासवर्ड / Password</span>
+          <input type="password" id="login-password" name="password" required autocomplete="current-password" placeholder="••••••••••••" />
+        </label>
+        <button type="submit" class="btn btn-maroon btn-full" id="login-btn">
+          लॉगिन करें / Sign In
+        </button>
+        <p class="form-error" id="login-error" role="alert" hidden></p>
+      </form>
+
+      <div class="login-footer">
+        <a href="index.html">← मुख्य वेबसाइट पर लौटें / Back to Website</a>
+      </div>
+    </div>
+  </main>
+
+  <!-- Authenticated Dashboard -->
+  <div class="dashboard" id="dashboard" hidden>
+    <header class="admin-header">
+      <div class="container admin-header-inner">
+        <div class="admin-brand">
+          <img src="images/gaushala-logo.jpg" alt="Logo" class="admin-logo" />
+          <div>
+            <strong>गौशाला एडमिन पैनल · Contact Messages</strong>
+            <span>जय बजरंग गौ-सेवा समिति, खिड़िया कुर्मी</span>
+          </div>
+        </div>
+        <div class="admin-header-actions">
+          <span class="db-badge" id="db-status-badge">DB: checking...</span>
+          <span class="admin-user" id="admin-user-label"></span>
+          <a href="index.html" class="btn btn-outline-light btn-sm">वेबसाइट</a>
+          <button type="button" class="btn btn-gold btn-sm" id="logout-btn">लॉगआउट / Logout</button>
+        </div>
+      </div>
+    </header>
+
+    <main class="container admin-main">
+      <!-- Stats Row -->
+      <section class="stats-grid" aria-label="Message statistics">
+        <article class="stat-card">
+          <span>कुल संदेश / Total</span>
+          <strong id="stat-total">0</strong>
+        </article>
+        <article class="stat-card stat-new">
+          <span>नए संदेश / New</span>
+          <strong id="stat-new">0</strong>
+        </article>
+        <article class="stat-card stat-reviewed">
+          <span>देखे गए / Reviewed</span>
+          <strong id="stat-reviewed">0</strong>
+        </article>
+        <article class="stat-card stat-resolved">
+          <span>पूर्ण / Resolved</span>
+          <strong id="stat-resolved">0</strong>
+        </article>
+      </section>
+
+      <!-- Toolbar -->
+      <section class="toolbar">
+        <input type="search" id="search-input" placeholder="नाम, ग्राम, मोबाइल या संदेश खोजें / Search messages..." />
+        <div class="filter-chips" role="group" aria-label="Filter by status">
+          <button type="button" class="chip active" data-status="all">सभी / All</button>
+          <button type="button" class="chip" data-status="new">नए / New</button>
+          <button type="button" class="chip" data-status="reviewed">देखे गए / Reviewed</button>
+          <button type="button" class="chip" data-status="resolved">पूर्ण / Resolved</button>
+        </div>
+        <div class="toolbar-btns">
+          <button type="button" class="btn btn-outline btn-sm" id="refresh-btn">↻ रिफ्रेश</button>
+          <button type="button" class="btn btn-maroon btn-sm" id="export-csv-btn">CSV डाउनलोड</button>
+        </div>
+      </section>
+
+      <!-- Messages List -->
+      <section class="messages-wrap">
+        <div id="messages-list" class="messages-list"></div>
+        <div id="empty-state" class="empty-state" hidden>
+          <p>अभी कोई संदेश उपलब्ध नहीं है। / No contact messages found.</p>
+        </div>
+        <p class="form-error" id="dashboard-error" role="alert" hidden></p>
+      </section>
+    </main>
+  </div>
+
+  <script src="admin.js"></script>
+</body>
+</html>
