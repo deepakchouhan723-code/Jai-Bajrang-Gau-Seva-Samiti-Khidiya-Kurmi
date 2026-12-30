@@ -182,6 +182,10 @@ body[data-lang="both"] .hero-stat-label .bi-hi,
 body[data-lang="both"] .hero-stat-label .bi-en,
 body[data-lang="both"] .main-nav a .bi-hi,
 body[data-lang="both"] .main-nav a .bi-en,
+body[data-lang="both"] .nav-dropdown-trigger > span:first-child .bi-hi,
+body[data-lang="both"] .nav-dropdown-trigger > span:first-child .bi-en,
+body[data-lang="both"] .care-card h3 .bi-hi,
+body[data-lang="both"] .care-card h3 .bi-en,
 body[data-lang="both"] .footer-note .bi-hi,
 body[data-lang="both"] .footer-note .bi-en,
 body[data-lang="both"] .footer-register-hint .bi-hi,
@@ -272,6 +276,8 @@ body[data-lang="both"] .kpi-label .bi-en::before,
 body[data-lang="both"] .kpi-note .bi-en::before,
 body[data-lang="both"] .hero-stat-label .bi-en::before,
 body[data-lang="both"] .main-nav a .bi-en::before,
+body[data-lang="both"] .nav-dropdown-trigger > span:first-child .bi-en::before,
+body[data-lang="both"] .care-card h3 .bi-en::before,
 body[data-lang="both"] .footer-note .bi-en::before,
 body[data-lang="both"] .footer-register-hint .bi-en::before,
 body[data-lang="both"] .lightbox-caption h3 .bi-en::before,
@@ -387,13 +393,22 @@ body[data-lang="both"] .brand-sub .bi-en {
   font-size: 0.9em;
   opacity: 0.78;
 }
-body[data-lang="both"] .main-nav a {
+body[data-lang="both"] .main-nav a,
+body[data-lang="both"] .nav-dropdown-trigger {
   text-align: center;
   line-height: 1.18;
 }
-body[data-lang="both"] .main-nav a .bi-en {
+body[data-lang="both"] .main-nav a .bi-en,
+body[data-lang="both"] .nav-dropdown-trigger > span:first-child .bi-en {
   font-size: 0.7rem;
   opacity: 0.72;
+}
+body[data-lang="both"] .care-card h3 .bi-en {
+  font-family: "Plus Jakarta Sans", sans-serif;
+  font-size: 0.82em;
+  font-weight: 600;
+  color: var(--ink-muted);
+  margin-top: 0.14rem;
 }
 body[data-lang="both"] .photo-name .bi-en,
 body[data-lang="both"] .spec-title .bi-en,
@@ -551,9 +566,129 @@ body[data-lang="both"] .kpi-value .bi-en::before {
   white-space: nowrap;
 }
 .main-nav a:hover,
-.main-nav a.active {
+.main-nav a.active,
+.nav-dropdown-trigger:hover,
+.nav-dropdown-trigger.active {
   color: var(--maroon-800);
   border-bottom-color: var(--gold-500);
+}
+
+/* Nav Dropdown (Cow Care -> Homeopathic / Allopathic) */
+.nav-dropdown {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+}
+.nav-dropdown-trigger {
+  background: transparent;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  padding: 0.3rem 0.1rem;
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: var(--ink);
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.2rem;
+  white-space: nowrap;
+  transition: color 0.2s ease, border-color 0.2s ease;
+}
+.nav-caret {
+  font-size: 0.7rem;
+  opacity: 0.75;
+}
+.nav-submenu {
+  position: absolute;
+  top: calc(100% + 6px);
+  left: 50%;
+  transform: translateX(-50%);
+  min-width: 190px;
+  background: var(--surface);
+  border: 1px solid var(--border-strong);
+  border-top: 3px solid var(--maroon-800);
+  border-radius: 10px;
+  box-shadow: var(--shadow-md);
+  padding: 0.35rem;
+  display: none;
+  flex-direction: column;
+  gap: 0.15rem;
+  z-index: 1000;
+}
+.nav-dropdown:hover .nav-submenu,
+.nav-dropdown:focus-within .nav-submenu,
+.nav-dropdown.open .nav-submenu {
+  display: flex;
+}
+.nav-submenu a {
+  padding: 0.55rem 0.75rem;
+  border-radius: 6px;
+  border-bottom: 0 !important;
+  font-size: 0.82rem;
+  text-align: left !important;
+  color: var(--ink);
+}
+.nav-submenu a:hover {
+  background: var(--cream);
+  color: var(--maroon-800);
+}
+
+/* Cow Care Section */
+.section-cow-care {
+  background: var(--ivory);
+}
+.section-cow-care.alt-bg {
+  background: var(--cream);
+  border-top: 1px solid var(--border);
+}
+.care-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.15rem;
+}
+.care-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-top: 4px solid var(--sage-600);
+  border-radius: var(--radius-md);
+  padding: 1.25rem;
+  box-shadow: var(--shadow-sm);
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+}
+.care-card.allo {
+  border-top-color: #265973;
+}
+.care-card h3 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 1.06rem;
+  color: var(--maroon-900);
+  line-height: 1.28;
+}
+.care-row {
+  font-size: 0.86rem;
+  color: var(--ink-muted);
+  line-height: 1.5;
+}
+.care-row strong {
+  color: var(--ink);
+}
+.care-vet-note-wrap {
+  padding: 0 0 2.75rem;
+  background: var(--ivory);
+}
+.care-vet-note {
+  margin: 1.25rem 0 0;
+  padding: 0.85rem 1.1rem;
+  border-radius: var(--radius-sm);
+  background: var(--gold-100);
+  border: 1px solid var(--gold-400);
+  color: var(--maroon-900);
+  font-size: 0.86rem;
+  font-weight: 700;
+  text-align: center;
 }
 
 /* Tab Panels & Portal Sub-Navigation Bar */
@@ -2977,6 +3112,7 @@ body[data-lang="both"] .notice-card.notice-featured p .bi-en {
   .masterplan-grid {
     grid-template-columns: 1fr;
   }
+  .care-grid,
   .dq-grid,
   .gallery-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -3020,6 +3156,30 @@ body[data-lang="both"] .notice-card.notice-featured p .bi-en {
   .main-nav.open {
     display: flex;
   }
+  .nav-dropdown {
+    width: 100%;
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .nav-dropdown-trigger {
+    width: 100%;
+    justify-content: center;
+    padding: 0.7rem 0.5rem;
+    border-bottom: 1px solid var(--border);
+  }
+  .nav-submenu {
+    position: static;
+    transform: none;
+    box-shadow: none;
+    border: 0;
+    border-top: 0;
+    background: var(--cream);
+    border-radius: 0;
+    padding: 0.25rem 0.75rem;
+  }
+  .nav-submenu a {
+    text-align: center !important;
+  }
   .main-nav a {
     padding: 0.7rem 0.5rem;
     border-bottom: 1px solid var(--border);
@@ -3047,6 +3207,7 @@ body[data-lang="both"] .notice-card.notice-featured p .bi-en {
   .kpi-grid,
   .plan-metrics-strip,
   .about-pillars,
+  .care-grid,
   .dq-grid,
   .notices-grid,
   .gallery-grid,

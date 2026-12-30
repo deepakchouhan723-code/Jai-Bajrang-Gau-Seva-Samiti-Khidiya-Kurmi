@@ -48,6 +48,16 @@
         <a href="#portal" data-tab-link="portal" data-i18n="navPortal"></a>
         <a href="#notices" data-tab-link="notices" data-i18n="navNotices"></a>
         <a href="#quotes" data-tab-link="quotes" data-i18n="navQuotes"></a>
+        <div class="nav-dropdown" id="cow-care-dropdown">
+          <button type="button" class="nav-dropdown-trigger" id="cow-care-trigger" aria-expanded="false" aria-haspopup="true" data-tab-link="cow-care">
+            <span data-i18n="navCowCare"></span>
+            <span class="nav-caret" aria-hidden="true">▾</span>
+          </button>
+          <div class="nav-submenu" role="menu">
+            <a href="#homeopathic" role="menuitem" data-tab-link-sub="homeopathic" data-i18n="navHomeopathic"></a>
+            <a href="#allopathic" role="menuitem" data-tab-link-sub="allopathic" data-i18n="navAllopathic"></a>
+          </div>
+        </div>
         <a href="#future-plan" data-tab-link="future-plan" data-i18n="navPlan"></a>
         <a href="#gallery" data-tab-link="gallery" data-i18n="navGallery"></a>
         <a href="#contact" data-tab-link="contact" data-i18n="navContact"></a>
@@ -511,6 +521,44 @@
       </section>
     </div><!-- /tab-panel: quotes -->
 
+    <!-- ==================== TAB: COW CARE (HOMEOPATHIC & ALLOPATHIC) ==================== -->
+    <div class="tab-panel" data-tab-panel="cow-care" hidden>
+      <div class="portal-subnav-bar">
+        <div class="container portal-subnav-inner">
+          <div class="portal-subnav-title">
+            <span class="portal-dot" aria-hidden="true"></span>
+            <span data-i18n="navCowCare"></span>
+          </div>
+          <div class="portal-subnav-links" role="navigation" aria-label="Treatment type">
+            <a href="#homeopathic" data-care-switch="homeopathic" data-i18n="navHomeopathic"></a>
+            <a href="#allopathic" data-care-switch="allopathic" data-i18n="navAllopathic"></a>
+          </div>
+        </div>
+      </div>
+
+      <section class="section section-cow-care" id="homeopathic">
+        <div class="container">
+          <div class="section-head">
+            <h2 class="section-title" data-i18n="homeoTitle"></h2>
+          </div>
+          <div class="care-grid" id="homeo-grid"></div>
+        </div>
+      </section>
+
+      <section class="section section-cow-care alt-bg" id="allopathic">
+        <div class="container">
+          <div class="section-head">
+            <h2 class="section-title" data-i18n="alloTitle"></h2>
+          </div>
+          <div class="care-grid" id="allo-grid"></div>
+        </div>
+      </section>
+
+      <div class="container care-vet-note-wrap">
+        <p class="care-vet-note" data-i18n="careVetNote"></p>
+      </div>
+    </div><!-- /tab-panel: cow-care -->
+
     <!-- ==================== TAB 3: FUTURE PLAN ==================== -->
     <div class="tab-panel" data-tab-panel="future-plan" hidden>
     <!-- Future Plan Section -->
@@ -719,6 +767,8 @@
           <li><a href="#portal" data-i18n="navPortal"></a></li>
           <li><a href="#notices" data-i18n="navNotices"></a></li>
           <li><a href="#quotes" data-i18n="navQuotes"></a></li>
+          <li><a href="#homeopathic" data-i18n="navHomeopathic"></a></li>
+          <li><a href="#allopathic" data-i18n="navAllopathic"></a></li>
           <li><a href="#accounts" data-i18n="navAccounts"></a></li>
           <li><a href="#ledger" data-i18n="navLedger"></a></li>
           <li><a href="#posters" data-i18n="navPosters"></a></li>

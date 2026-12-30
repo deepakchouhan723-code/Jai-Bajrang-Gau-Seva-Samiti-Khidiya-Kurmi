@@ -42,13 +42,22 @@
     navHome: { hi: "होम", en: "Home" },
     navPortal: { hi: "पोर्टल", en: "Portal" },
     navNotices: { hi: "सूचना", en: "Notice" },
-    navQuotes: { hi: "दैनिक विचार", en: "Daily Quote" },
+    navQuotes: { hi: "सुविचार", en: "Quotes" },
+    navCowCare: { hi: "गौ उपचार", en: "Cow Care" },
+    navHomeopathic: { hi: "होम्योपैथिक", en: "Homeopathic" },
+    navAllopathic: { hi: "एलोपैथिक", en: "Allopathic" },
     navAccounts: { hi: "आय-व्यय", en: "Accounts" },
     navLedger: { hi: "खर्च सूची", en: "Ledger" },
-    navPlan: { hi: "भविष्य योजना", en: "Future Plan" },
+    navPlan: { hi: "योजना", en: "Plan" },
     navGallery: { hi: "गैलरी", en: "Gallery" },
     navContact: { hi: "संपर्क", en: "Contact" },
     navPosters: { hi: "पोस्टर", en: "Posters" },
+    homeoTitle: { hi: "होम्योपैथिक उपचार", en: "Homeopathic Treatment" },
+    alloTitle: { hi: "एलोपैथिक उपचार", en: "Allopathic Treatment" },
+    careVetNote: {
+      hi: "⚠️ किसी भी दवा या इंजेक्शन से पहले पशु चिकित्सक से परामर्श अवश्य लें।",
+      en: "⚠️ Always consult a qualified veterinarian before giving any medicine or injection."
+    },
     headerDonateBtn: { hi: "दान QR", en: "Donate" },
     donateQrBtn: { hi: "QR से दान करें", en: "Donate via QR" },
     footerQrTitle: { hi: "गौ-सेवा दान QR कोड", en: "Scan to Donate (UPI QR)" },
@@ -827,6 +836,109 @@ Jai Gaumata! Jai Gopal! 🐄`,
     lightboxIndex: 0
   };
 
+  // Cow Diseases & Treatments (Homeopathic & Allopathic)
+  const COW_HOMEOPATHIC = [
+    {
+      hi: "खुरपका-मुँहपका (FMD)",
+      en: "Foot & Mouth Disease (FMD)",
+      symHi: "मुँह व खुर में छाले, लार गिरना, बुखार",
+      symEn: "Blisters in mouth/hooves, drooling, fever",
+      medHi: "Mercurius Sol. 200, Borax 30, Calendula (घाव धोने हेतु)",
+      medEn: "Mercurius Sol. 200, Borax 30, Calendula wash"
+    },
+    {
+      hi: "थनैला रोग (Mastitis)",
+      en: "Mastitis (Udder Infection)",
+      symHi: "थन में सूजन, दर्द, दूध में थक्के",
+      symEn: "Swollen painful udder, clotted milk",
+      medHi: "Phytolacca 200, Belladonna 200, Bryonia 200",
+      medEn: "Phytolacca 200, Belladonna 200, Bryonia 200"
+    },
+    {
+      hi: "लम्पी स्किन रोग (LSD)",
+      en: "Lumpy Skin Disease (LSD)",
+      symHi: "त्वचा पर गाँठें, तेज बुखार, कमजोरी",
+      symEn: "Skin nodules, high fever, weakness",
+      medHi: "Thuja 200, Antim Crud. 200, Arsenicum Album 200",
+      medEn: "Thuja 200, Antim Crud. 200, Arsenicum Album 200"
+    },
+    {
+      hi: "अफारा (Bloat / Tympany)",
+      en: "Bloat / Gas (Tympany)",
+      symHi: "पेट फूलना, बेचैनी, सांस लेने में तकलीफ",
+      symEn: "Swollen left flank, restlessness, breathing difficulty",
+      medHi: "Colchicum 30, Nux Vomica 30, Carbo Veg 30",
+      medEn: "Colchicum 30, Nux Vomica 30, Carbo Veg 30"
+    },
+    {
+      hi: "दस्त / पेचिश",
+      en: "Diarrhea / Dysentery",
+      symHi: "पतला गोबर, पानी की कमी, सुस्ती",
+      symEn: "Loose stool, dehydration, lethargy",
+      medHi: "Arsenicum Album 30, Podophyllum 30, China 30",
+      medEn: "Arsenicum Album 30, Podophyllum 30, China 30"
+    },
+    {
+      hi: "घाव / चोट / कीड़े",
+      en: "Wounds / Injury / Maggots",
+      symHi: "खुला घाव, खून या मवाद, कीड़े पड़ना",
+      symEn: "Open cut, pus, maggot infestation",
+      medHi: "Calendula Q, Arnica 200, Silicea 200",
+      medEn: "Calendula Q wash, Arnica 200, Silicea 200"
+    }
+  ];
+
+  const COW_ALLOPATHIC = [
+    {
+      hi: "खुरपका-मुँहपका (FMD)",
+      en: "Foot & Mouth Disease (FMD)",
+      symHi: "मुँह व खुर में छाले, लार गिरना, बुखार",
+      symEn: "Blisters in mouth/hooves, drooling, fever",
+      medHi: "पोटेशियम परमैंगनेट (लाल दवा) से धोना, Anti-inflammatory, Broad-spectrum Antibiotic, FMD टीकाकरण",
+      medEn: "KMnO4 antiseptic wash, Anti-inflammatory, Broad-spectrum Antibiotic, preventive FMD Vaccine"
+    },
+    {
+      hi: "थनैला रोग (Mastitis)",
+      en: "Mastitis (Udder Infection)",
+      symHi: "थन में सूजन, दर्द, दूध में थक्के",
+      symEn: "Swollen painful udder, clotted milk",
+      medHi: "Intramammary Antibiotic tube, Analgesic / Anti-inflammatory, हल्की गुनगुनी सिकाई",
+      medEn: "Intramammary Antibiotic tube, Analgesic / Anti-inflammatory, gentle warm compress"
+    },
+    {
+      hi: "लम्पी स्किन रोग (LSD)",
+      en: "Lumpy Skin Disease (LSD)",
+      symHi: "त्वचा पर गाँठें, तेज बुखार, कमजोरी",
+      symEn: "Skin nodules, high fever, weakness",
+      medHi: "Antipyretic / Pain reliever, Secondary-infection Antibiotic, Antihistamine, LSD टीकाकरण",
+      medEn: "Antipyretic / Analgesic, Antibiotic (secondary infection), Antihistamine, LSD Vaccine"
+    },
+    {
+      hi: "अफारा (Bloat / Tympany)",
+      en: "Bloat / Gas (Tympany)",
+      symHi: "पेट फूलना, बेचैनी, सांस लेने में तकलीफ",
+      symEn: "Swollen left flank, restlessness, breathing difficulty",
+      medHi: "Anti-bloat oral emulsion (Simethicone / Poloxalene), Vet supervision में stomach tube",
+      medEn: "Anti-bloat oral emulsion (Simethicone / Poloxalene), veterinary stomach tube if severe"
+    },
+    {
+      hi: "बुखार / सुस्ती",
+      en: "Fever / Weakness",
+      symHi: "तेज तापमान, चारा न खाना, सुस्त रहना",
+      symEn: "High temperature, loss of appetite, dullness",
+      medHi: "Antipyretic (Meloxicam / Paracetamol vet), Vitamin B-Complex, Electrolyte fluid",
+      medEn: "Antipyretic (Vet Meloxicam / Paracetamol), Vitamin B-Complex, Electrolyte fluids"
+    },
+    {
+      hi: "दस्त / कृमि / किलनी",
+      en: "Diarrhea / Worms / Ticks",
+      symHi: "पतला गोबर, कमजोरी, शरीर पर जूँ/किलनी",
+      symEn: "Loose stool, weakness, ticks/parasites",
+      medHi: "ORS / Fluid therapy, Antidiarrheal, Dewormer (Albendazole / Fenbendazole), Ectoparasiticide",
+      medEn: "Oral/IV Rehydration, Antidiarrheal, Dewormer (Albendazole / Fenbendazole), Ectoparasiticide"
+    }
+  ];
+
   // Map URL hashes to their parent tab panel
   const HASH_TO_TAB = {
     "": "home",
@@ -838,13 +950,16 @@ Jai Gaumata! Jai Gopal! 🐄`,
     posters: "portal",
     notices: "notices",
     quotes: "quotes",
+    "cow-care": "cow-care",
+    homeopathic: "cow-care",
+    allopathic: "cow-care",
     "future-plan": "future-plan",
     gallery: "gallery",
     contact: "contact"
   };
 
   function switchTab(tabId, scrollToId, updateHash = true) {
-    const validTab = ["home", "portal", "notices", "quotes", "future-plan", "gallery", "contact"].includes(tabId) ? tabId : "home";
+    const validTab = ["home", "portal", "notices", "quotes", "cow-care", "future-plan", "gallery", "contact"].includes(tabId) ? tabId : "home";
     state.tab = validTab;
 
     document.querySelectorAll("[data-tab-panel]").forEach((panel) => {
@@ -1396,6 +1511,27 @@ Jai Gaumata! Jai Gopal! 🐄`,
     }).join("");
   }
 
+  // Render Cow Diseases & Treatment Cards (Homeopathic & Allopathic)
+  function renderCowCare() {
+    const homeoEl = document.getElementById("homeo-grid");
+    const alloEl = document.getElementById("allo-grid");
+    const renderList = (el, items, isAllo) => {
+      if (!el) return;
+      el.innerHTML = items
+        .map(
+          (item) => `
+          <article class="care-card${isAllo ? " allo" : ""}">
+            <h3>${biHtml(item.hi, item.en)}</h3>
+            <div class="care-row"><strong>${escapeHtml(biPlain("लक्षण", "Symptoms"))}:</strong> ${escapeHtml(biPlain(item.symHi, item.symEn))}</div>
+            <div class="care-row"><strong>${escapeHtml(biPlain("उपचार", "Treatment"))}:</strong> ${escapeHtml(biPlain(item.medHi, item.medEn))}</div>
+          </article>`
+        )
+        .join("");
+    };
+    renderList(homeoEl, COW_HOMEOPATHIC, false);
+    renderList(alloEl, COW_ALLOPATHIC, true);
+  }
+
   // Full Render Cycle
   function renderAll() {
     applyStaticText();
@@ -1404,6 +1540,7 @@ Jai Gaumata! Jai Gopal! 🐄`,
     renderLedger();
     renderNotices();
     renderQuotes();
+    renderCowCare();
     renderMasterPlanSpecs();
     renderGallery();
   }
@@ -1422,6 +1559,21 @@ Jai Gaumata! Jai Gopal! 🐄`,
     // Mobile menu
     const menuBtn = document.getElementById("menu-toggle");
     const nav = document.getElementById("main-nav");
+    const cowDropdown = document.getElementById("cow-care-dropdown");
+    const cowTrigger = document.getElementById("cow-care-trigger");
+    if (cowTrigger && cowDropdown) {
+      cowTrigger.addEventListener("click", (e) => {
+        e.stopPropagation();
+        const isOpen = cowDropdown.classList.toggle("open");
+        cowTrigger.setAttribute("aria-expanded", String(isOpen));
+      });
+      document.addEventListener("click", (e) => {
+        if (!cowDropdown.contains(e.target)) {
+          cowDropdown.classList.remove("open");
+          cowTrigger.setAttribute("aria-expanded", "false");
+        }
+      });
+    }
     menuBtn.addEventListener("click", () => {
       const open = nav.classList.toggle("open");
       menuBtn.setAttribute("aria-expanded", String(open));
@@ -1452,6 +1604,11 @@ Jai Gaumata! Jai Gopal! 🐄`,
         switchTab(targetTab, subId, true);
         nav.classList.remove("open");
         menuBtn.setAttribute("aria-expanded", "false");
+        if (cowDropdown && cowTrigger) {
+          cowDropdown.classList.remove("open");
+          cowTrigger.setAttribute("aria-expanded", "false");
+          if (anchor.closest(".nav-submenu")) anchor.blur();
+        }
       }
     });
     window.addEventListener("hashchange", () => applyHashRoute(true));
