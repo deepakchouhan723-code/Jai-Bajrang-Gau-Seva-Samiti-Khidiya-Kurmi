@@ -540,7 +540,7 @@ body[data-lang="both"] .kpi-value .bi-en::before {
 .brand-title {
   font-family: var(--font-display);
   font-weight: 700;
-  font-size: 0.96rem;
+  font-size: 0.9rem;
   color: var(--maroon-900);
   white-space: nowrap;
 }
@@ -553,14 +553,14 @@ body[data-lang="both"] .kpi-value .bi-en::before {
 .main-nav {
   display: flex;
   align-items: center;
-  gap: 0.42rem;
+  gap: 0.34rem;
 }
 .main-nav a {
   text-decoration: none;
-  font-size: 0.72rem;
+  font-size: 0.69rem;
   font-weight: 600;
   color: var(--ink);
-  padding: 0.3rem 0.1rem;
+  padding: 0.28rem 0.08rem;
   border-bottom: 2px solid transparent;
   transition: color 0.2s ease, border-color 0.2s ease;
   white-space: nowrap;
@@ -583,14 +583,14 @@ body[data-lang="both"] .kpi-value .bi-en::before {
   background: transparent;
   border: 0;
   border-bottom: 2px solid transparent;
-  padding: 0.3rem 0.1rem;
-  font-size: 0.72rem;
+  padding: 0.28rem 0.08rem;
+  font-size: 0.69rem;
   font-weight: 600;
   color: var(--ink);
   cursor: pointer;
   display: inline-flex;
   align-items: center;
-  gap: 0.2rem;
+  gap: 0.16rem;
   white-space: nowrap;
   transition: color 0.2s ease, border-color 0.2s ease;
 }
@@ -631,6 +631,55 @@ body[data-lang="both"] .kpi-value .bi-en::before {
 .nav-submenu a:hover {
   background: var(--cream);
   color: var(--maroon-800);
+}
+
+/* Donor List Tab */
+.section-donors {
+  background: var(--ivory);
+}
+.donor-stats-strip {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.9rem;
+  margin-bottom: 1.5rem;
+}
+.donor-inkind-pill {
+  display: inline-block;
+  background: var(--sage-100);
+  color: var(--sage-700);
+  border: 1px solid #bfd7c4;
+  padding: 0.22rem 0.65rem;
+  border-radius: 999px;
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+.donor-posters-row {
+  margin-top: 1.75rem;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.15rem;
+}
+.donor-poster-card {
+  margin: 0;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  box-shadow: var(--shadow-sm);
+  cursor: pointer;
+}
+.donor-poster-card img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+.donor-poster-card figcaption {
+  padding: 0.55rem 0.85rem;
+  font-size: 0.78rem;
+  font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+  color: var(--ink-soft);
+  border-top: 1px solid var(--border);
+  background: var(--cream);
 }
 
 /* Cow Care Section */
@@ -3207,7 +3256,8 @@ body[data-lang="both"] .notice-card.notice-featured p .bi-en {
   .kpi-grid,
   .plan-metrics-strip,
   .about-pillars,
-  .care-grid,
+  .donor-stats-strip,
+  .donor-posters-row,
   .dq-grid,
   .notices-grid,
   .gallery-grid,

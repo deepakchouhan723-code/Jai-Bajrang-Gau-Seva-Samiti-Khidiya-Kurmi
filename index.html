@@ -46,6 +46,7 @@
       <nav class="main-nav" id="main-nav" aria-label="Primary">
         <a href="#home" data-tab-link="home" data-i18n="navHome"></a>
         <a href="#portal" data-tab-link="portal" data-i18n="navPortal"></a>
+        <a href="#donors" data-tab-link="donors" data-i18n="navDonors"></a>
         <a href="#notices" data-tab-link="notices" data-i18n="navNotices"></a>
         <a href="#quotes" data-tab-link="quotes" data-i18n="navQuotes"></a>
         <div class="nav-dropdown" id="cow-care-dropdown">
@@ -467,6 +468,86 @@
     </section>
     </div><!-- /tab-panel: portal -->
 
+    <!-- ==================== TAB: DONOR LIST ==================== -->
+    <div class="tab-panel" data-tab-panel="donors" hidden>
+      <section class="section section-donors" id="donors">
+        <div class="container">
+          <div class="section-head">
+            <h2 class="section-title" data-i18n="donorsTitle"></h2>
+          </div>
+
+          <div class="donor-stats-strip">
+            <div class="plan-metric">
+              <span data-i18n="donorStatCount"></span>
+              <strong id="donor-stat-total">0</strong>
+            </div>
+            <div class="plan-metric">
+              <span data-i18n="donorStatCash"></span>
+              <strong id="donor-stat-cash">₹0</strong>
+            </div>
+            <div class="plan-metric">
+              <span data-i18n="donorStatInkind"></span>
+              <strong id="donor-stat-inkind">0</strong>
+            </div>
+          </div>
+
+          <div class="ledger-toolbar">
+            <div class="search-box">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <circle cx="11" cy="11" r="7"></circle>
+                <line x1="20" y1="20" x2="16.5" y2="16.5"></line>
+              </svg>
+              <input type="search" id="donor-search" autocomplete="off" />
+            </div>
+            <div class="toolbar-controls">
+              <label class="select-wrap">
+                <span class="sr-only">Village</span>
+                <select id="donor-village"></select>
+              </label>
+              <label class="select-wrap">
+                <span class="sr-only">Sort donors</span>
+                <select id="donor-sort"></select>
+              </label>
+            </div>
+          </div>
+
+          <div class="filter-chips" id="donor-tier-chips" role="group" aria-label="Filter donors"></div>
+
+          <div class="ledger-meta-bar">
+            <span id="donor-showing"></span>
+            <span class="ledger-subtotal" id="donor-subtotal"></span>
+          </div>
+
+          <div class="table-card">
+            <div class="table-scroll">
+              <table class="ledger-table donor-table">
+                <thead>
+                  <tr>
+                    <th class="col-num">#</th>
+                    <th data-i18n="thDonorName"></th>
+                    <th data-i18n="thVillage"></th>
+                    <th class="col-amt" data-i18n="thContribution"></th>
+                  </tr>
+                </thead>
+                <tbody id="donor-tbody"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="donor-posters-row">
+            <figure class="donor-poster-card" data-lightbox-id="donor-list-2" role="button" tabindex="0">
+              <img src="images/doner2.jpg" alt="Donor List 2" loading="lazy" />
+              <figcaption>doner2.jpg</figcaption>
+            </figure>
+            <figure class="donor-poster-card" data-lightbox-id="donor-list-1" role="button" tabindex="0">
+              <img src="images/doner1.jpg" alt="Donor List 1" loading="lazy" />
+              <figcaption>doner1.jpg</figcaption>
+            </figure>
+          </div>
+        </div>
+      </section>
+    </div><!-- /tab-panel: donors -->
+
     <!-- ==================== TAB: IMPORTANT NOTICE ==================== -->
     <div class="tab-panel" data-tab-panel="notices" hidden>
       <section class="section section-notices" id="notices">
@@ -765,6 +846,7 @@
         <ul>
           <li><a href="#home" data-i18n="navHome"></a></li>
           <li><a href="#portal" data-i18n="navPortal"></a></li>
+          <li><a href="#donors" data-i18n="navDonors"></a></li>
           <li><a href="#notices" data-i18n="navNotices"></a></li>
           <li><a href="#quotes" data-i18n="navQuotes"></a></li>
           <li><a href="#homeopathic" data-i18n="navHomeopathic"></a></li>
@@ -862,6 +944,7 @@
     </div>
   </div>
 
+  <script src="donors.js"></script>
   <script src="app.js"></script>
 </body>
 </html>

@@ -41,9 +41,10 @@
     },
     navHome: { hi: "होम", en: "Home" },
     navPortal: { hi: "पोर्टल", en: "Portal" },
+    navDonors: { hi: "दान दाता", en: "Donor" },
     navNotices: { hi: "सूचना", en: "Notice" },
     navQuotes: { hi: "सुविचार", en: "Quotes" },
-    navCowCare: { hi: "गौ उपचार", en: "Cow Care" },
+    navCowCare: { hi: "उपचार", en: "Care" },
     navHomeopathic: { hi: "होम्योपैथिक", en: "Homeopathic" },
     navAllopathic: { hi: "एलोपैथिक", en: "Allopathic" },
     navAccounts: { hi: "आय-व्यय", en: "Accounts" },
@@ -52,6 +53,13 @@
     navGallery: { hi: "गैलरी", en: "Gallery" },
     navContact: { hi: "संपर्क", en: "Contact" },
     navPosters: { hi: "पोस्टर", en: "Posters" },
+    donorsTitle: { hi: "दान दाता सूची (सत्र 2025-26)", en: "Donor List (2025–26)" },
+    donorStatCount: { hi: "कुल दान दाता", en: "Total Donors" },
+    donorStatCash: { hi: "नकद सहयोग योग", en: "Listed Cash Total" },
+    donorStatInkind: { hi: "भूमि एवं सेवा सहयोग", en: "Land & In-Kind" },
+    thDonorName: { hi: "दान दाता का नाम", en: "Donor Name" },
+    thVillage: { hi: "ग्राम", en: "Village" },
+    thContribution: { hi: "सहयोग राशि", en: "Contribution" },
     homeoTitle: { hi: "होम्योपैथिक उपचार", en: "Homeopathic Treatment" },
     alloTitle: { hi: "एलोपैथिक उपचार", en: "Allopathic Treatment" },
     careVetNote: {
@@ -486,6 +494,34 @@
       nameEn: "Official Expense Poster — Javak Kharch (₹58,92,500)",
       descHi: "निर्माण, भूमि, भूसा एवं संचालन से जुड़ी सभी 25 खर्च मदों का मूल सत्यापित पोस्टर।",
       descEn: "Original committee poster listing all 25 construction and operational expenses totaling ₹58,92,500/-."
+    },
+    {
+      id: "donor-list-2",
+      src: "images/doner2.jpg",
+      filename: "doner2.jpg",
+      code: "DONOR-01",
+      cat: "posters",
+      badgeHi: "दान दाता सूची",
+      badgeEn: "Donor List",
+      poster: true,
+      nameHi: "दान दाता सूची (सत्र 2025-26) — प्रमुख सहयोग",
+      nameEn: "Donor List (2025–26) — Major Contributions",
+      descHi: "40 दान दाता (भूमि, सीमेंट, रेत/गिट्टी एवं ₹51,000+ नकद सहयोग)।",
+      descEn: "40 donors (land, cement, sand/gravel & ₹51,000+ cash contributions)."
+    },
+    {
+      id: "donor-list-1",
+      src: "images/doner1.jpg",
+      filename: "doner1.jpg",
+      code: "DONOR-02",
+      cat: "posters",
+      badgeHi: "दान दाता सूची",
+      badgeEn: "Donor List",
+      poster: true,
+      nameHi: "दान दाता सूची (सत्र 2025-26) — भाग 2",
+      nameEn: "Donor List (2025–26) — Part 2",
+      descHi: "77 दान दाता (₹10,000 से ₹31,000 नकद सहयोग)।",
+      descEn: "77 donors (₹10,000 to ₹31,000 cash contributions)."
     }
   ];
 
@@ -830,6 +866,10 @@ Jai Gaumata! Jai Gopal! 🐄`,
     category: "all",
     search: "",
     sort: "poster",
+    donorTier: "all",
+    donorVillage: "all",
+    donorSearch: "",
+    donorSort: "list",
     galleryCat: "all",
     quoteIndex: getTodayQuoteIndex(),
     lightboxList: [],
@@ -949,6 +989,7 @@ Jai Gaumata! Jai Gopal! 🐄`,
     ledger: "portal",
     posters: "portal",
     notices: "notices",
+    donors: "donors",
     quotes: "quotes",
     "cow-care": "cow-care",
     homeopathic: "cow-care",
@@ -959,7 +1000,7 @@ Jai Gaumata! Jai Gopal! 🐄`,
   };
 
   function switchTab(tabId, scrollToId, updateHash = true) {
-    const validTab = ["home", "portal", "notices", "quotes", "cow-care", "future-plan", "gallery", "contact"].includes(tabId) ? tabId : "home";
+    const validTab = ["home", "portal", "donors", "notices", "quotes", "cow-care", "future-plan", "gallery", "contact"].includes(tabId) ? tabId : "home";
     state.tab = validTab;
 
     document.querySelectorAll("[data-tab-panel]").forEach((panel) => {
@@ -1532,12 +1573,119 @@ Jai Gaumata! Jai Gopal! 🐄`,
     renderList(alloEl, COW_ALLOPATHIC, true);
   }
 
+  // Render Donor List (from donors.js — doner1.jpg & doner2.jpg)
+  function renderDonors() {
+    const tbody = document.getElementById("donor-tbody");
+    const chipsEl = document.getElementById("donor-tier-chips");
+    const villageSel = document.getElementById("donor-village");
+    const sortSel = document.getElementById("donor-sort");
+    const searchInput = document.getElementById("donor-search");
+    if (!tbody || !Array.isArray(window.DONORS_DATA)) return;
+
+    const ALL = window.DONORS_DATA;
+    const totalCash = ALL.reduce((s, d) => s + (d.amount || 0), 0);
+    const inkindCount = ALL.filter((d) => d.kind === "inkind").length;
+
+    document.getElementById("donor-stat-total").textContent = ALL.length;
+    document.getElementById("donor-stat-cash").textContent = formatINR(totalCash);
+    document.getElementById("donor-stat-inkind").textContent = inkindCount;
+
+    if (searchInput) {
+      searchInput.placeholder = biPlain("नाम या ग्राम खोजें...", "Search name or village...");
+    }
+
+    const villages = [...new Set(ALL.map((d) => d.village).filter(Boolean))].sort((a, b) => a.localeCompare(b, "hi"));
+    if (villageSel) {
+      villageSel.innerHTML =
+        `<option value="all">${escapeHtml(biPlain("सभी ग्राम", "All Villages"))}</option>` +
+        villages
+          .map((v) => `<option value="${escapeHtml(v)}"${v === state.donorVillage ? " selected" : ""}>${escapeHtml(v)}</option>`)
+          .join("");
+    }
+    if (sortSel) {
+      sortSel.innerHTML = [
+        ["list", biPlain("सूची क्रम", "List Order")],
+        ["desc", biPlain("राशि: अधिक → कम", "Amount: High → Low")],
+        ["asc", biPlain("राशि: कम → अधिक", "Amount: Low → High")]
+      ]
+        .map(([val, label]) => `<option value="${val}"${val === state.donorSort ? " selected" : ""}>${escapeHtml(label)}</option>`)
+        .join("");
+    }
+
+    const tiers = [
+      ["all", biPlain("सभी", "All"), ALL.length],
+      ["inkind", biPlain("भूमि / सेवा", "Land / In-Kind"), inkindCount],
+      ["100k", "₹1,00,000+", ALL.filter((d) => d.amount >= 100000).length],
+      ["51k", "₹51,000", ALL.filter((d) => d.amount === 51000).length],
+      ["21k", "₹21,000–31,000", ALL.filter((d) => d.amount >= 21000 && d.amount <= 31000).length],
+      ["10k", "₹10,000–15,000", ALL.filter((d) => d.amount >= 10000 && d.amount < 21000).length]
+    ];
+    if (chipsEl) {
+      chipsEl.innerHTML = tiers
+        .map(
+          ([key, label, count]) => `
+          <button type="button" class="chip${state.donorTier === key ? " active" : ""}" data-donor-tier="${key}">
+            <span>${escapeHtml(label)}</span>
+            <span class="chip-count">(${count})</span>
+          </button>`
+        )
+        .join("");
+    }
+
+    const q = state.donorSearch.trim().toLowerCase();
+    let list = ALL.filter((d) => {
+      if (state.donorVillage !== "all" && d.village !== state.donorVillage) return false;
+      if (state.donorTier === "inkind" && d.kind !== "inkind") return false;
+      if (state.donorTier === "100k" && !(d.amount >= 100000)) return false;
+      if (state.donorTier === "51k" && d.amount !== 51000) return false;
+      if (state.donorTier === "21k" && !(d.amount >= 21000 && d.amount <= 31000)) return false;
+      if (state.donorTier === "10k" && !(d.amount >= 10000 && d.amount < 21000)) return false;
+      if (!q) return true;
+      return (
+        d.name.toLowerCase().includes(q) ||
+        (d.village || "").toLowerCase().includes(q) ||
+        (d.text || "").toLowerCase().includes(q) ||
+        String(d.amount || "").includes(q)
+      );
+    });
+
+    if (state.donorSort === "desc") {
+      list = [...list].sort((a, b) => (b.amount || 99999999) - (a.amount || 99999999));
+    } else if (state.donorSort === "asc") {
+      list = [...list].sort((a, b) => (a.amount || 99999999) - (b.amount || 99999999));
+    }
+
+    const subCash = list.reduce((s, d) => s + (d.amount || 0), 0);
+    document.getElementById("donor-showing").textContent = biPlain(
+      `प्रदर्शित: ${list.length} / ${ALL.length}`,
+      `Showing ${list.length} of ${ALL.length}`
+    );
+    document.getElementById("donor-subtotal").textContent = `${biPlain("योग", "Total")}: ${formatINR(subCash)}`;
+
+    tbody.innerHTML = list
+      .map(
+        (d, idx) => `
+        <tr>
+          <td class="col-num">${idx + 1}</td>
+          <td class="col-item"><span class="item-title-hi">${escapeHtml(d.name)}</span></td>
+          <td>${escapeHtml(d.village || "—")}</td>
+          <td class="col-amt">${
+            d.kind === "inkind"
+              ? `<span class="donor-inkind-pill">${escapeHtml(d.text)}</span>`
+              : `${formatINR(d.amount)}/-`
+          }</td>
+        </tr>`
+      )
+      .join("");
+  }
+
   // Full Render Cycle
   function renderAll() {
     applyStaticText();
     renderTotals();
     renderCategoryChart();
     renderLedger();
+    renderDonors();
     renderNotices();
     renderQuotes();
     renderCowCare();
@@ -1623,8 +1771,37 @@ Jai Gaumata! Jai Gopal! 🐄`,
       renderLedger();
     });
 
+    // Donor search / filter / sort controls
+    const donorSearch = document.getElementById("donor-search");
+    const donorVillage = document.getElementById("donor-village");
+    const donorSort = document.getElementById("donor-sort");
+    if (donorSearch) {
+      donorSearch.addEventListener("input", (e) => {
+        state.donorSearch = e.target.value;
+        renderDonors();
+      });
+    }
+    if (donorVillage) {
+      donorVillage.addEventListener("change", (e) => {
+        state.donorVillage = e.target.value;
+        renderDonors();
+      });
+    }
+    if (donorSort) {
+      donorSort.addEventListener("change", (e) => {
+        state.donorSort = e.target.value;
+        renderDonors();
+      });
+    }
+
     // Delegated clicks for chips, chart slices, lightbox, posters
     document.addEventListener("click", (e) => {
+      const donorChip = e.target.closest("[data-donor-tier]");
+      if (donorChip) {
+        state.donorTier = donorChip.dataset.donorTier;
+        renderDonors();
+        return;
+      }
       const chip = e.target.closest("[data-chip-cat]");
       if (chip) {
         state.category = chip.dataset.chipCat;
