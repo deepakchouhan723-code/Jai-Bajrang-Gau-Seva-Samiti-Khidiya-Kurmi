@@ -1558,6 +1558,42 @@ body[data-lang="both"] .kpi-value .bi-en::before {
   color: var(--gold-600);
 }
 
+/* News Cuttings inside Important Notices */
+.news-cuttings-section {
+  margin-bottom: 1.75rem;
+}
+.news-cuttings-heading {
+  margin: 0 0 0.9rem;
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  color: var(--maroon-900);
+}
+.news-cuttings-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.25rem;
+  align-items: start;
+}
+.news-cutting-card {
+  margin: 0;
+  background: var(--surface);
+  border: 1.5px solid var(--border-strong);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  box-shadow: var(--shadow-md);
+  cursor: pointer;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+.news-cutting-card:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-lg);
+}
+.news-cutting-card img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
 /* Important Notice Board Tab */
 .section-notices {
   background: var(--ivory);
@@ -3256,6 +3292,7 @@ body[data-lang="both"] .notice-card.notice-featured p .bi-en {
   .kpi-grid,
   .plan-metrics-strip,
   .about-pillars,
+  .news-cuttings-grid,
   .donor-stats-strip,
   .donor-posters-row,
   .dq-grid,

@@ -115,6 +115,7 @@
       hi: "आगामी समिति बैठक की तिथियाँ, कार्यक्रम आमंत्रण या संपर्क नंबर समिति द्वारा यहाँ सीधे जोड़े जा सकते हैं।",
       en: "Upcoming meeting dates, event invitations, and official committee contact numbers can be posted directly to this notice board anytime."
     },
+    newsCuttingsTitle: { hi: "समाचार पत्र कटिंग", en: "News Cuttings" },
 
     aboutKicker: { hi: "गौशाला परिचय", en: "About Our Gaushala" },
     aboutTitle: {
@@ -209,8 +210,8 @@
     pmHallLabel: { hi: "गौशाला हॉल", en: "Central Hall" },
     planPhotoTag: { hi: "सीधा किया गया मानचित्र", en: "Upright Master Plan" },
     planCaptionTitle: {
-      hi: "नामित चित्र: आगामी गौ-शाला निर्माण कार्य योजना (gaushala-future-master-plan.jpg)",
-      en: "Allotted Photo Name: Gaushala Future Master Plan (gaushala-future-master-plan.jpg)"
+      hi: "आगामी गौ-शाला निर्माण कार्य योजना",
+      en: "Gaushala Future Master Plan"
     },
     planCaptionText: {
       hi: "ज़ूम करने के लिए दाईं ओर नीचे मैग्नीफायर बटन दबाएँ।",
@@ -522,6 +523,34 @@
       nameEn: "Donor List (2025–26) — Part 2",
       descHi: "77 दान दाता (₹10,000 से ₹31,000 नकद सहयोग)।",
       descEn: "77 donors (₹10,000 to ₹31,000 cash contributions)."
+    },
+    {
+      id: "news-cutting-1",
+      src: "images/news2.jpg",
+      filename: "",
+      code: "NEWS-01",
+      cat: "posters",
+      badgeHi: "समाचार कटिंग",
+      badgeEn: "News",
+      poster: true,
+      nameHi: "जय बजरंग गौशाला समिति द्वारा किया सार्वजनिक आय-व्यय का लेखा-जोखा",
+      nameEn: "Public Income & Expenditure Report — News Coverage",
+      descHi: "",
+      descEn: ""
+    },
+    {
+      id: "news-cutting-2",
+      src: "images/newa3.jpg",
+      filename: "",
+      code: "NEWS-02",
+      cat: "posters",
+      badgeHi: "समाचार कटिंग",
+      badgeEn: "News",
+      poster: true,
+      nameHi: "जय बजरंग गौशाला समिति ने सार्वजनिक किया आय-व्यय का लेखा-जोखा",
+      nameEn: "Gaushala Committee Shares Public Accounts — News Coverage",
+      descHi: "",
+      descEn: ""
     }
   ];
 
@@ -1363,7 +1392,6 @@ Jai Gaumata! Jai Gopal! 🐄`,
               <h3 class="photo-name">${biHtml(photo.nameHi, photo.nameEn)}</h3>
               <p class="photo-desc">${biHtml(photo.descHi, photo.descEn)}</p>
               <div class="photo-footer">
-                <span class="poster-file-label">${escapeHtml(photo.filename)}</span>
                 <button type="button" class="photo-open-link" data-lightbox-id="${photo.id}">
                   ${escapeHtml(biPlain("देखें →", "Open →"))}
                 </button>
@@ -1393,7 +1421,6 @@ Jai Gaumata! Jai Gopal! 🐄`,
     img.src = photo.src;
     img.alt = `${photo.nameHi} — ${photo.nameEn}`;
     document.getElementById("lightbox-badge").textContent = biPlain(photo.badgeHi, photo.badgeEn);
-    document.getElementById("lightbox-filename").textContent = `${photo.code} · ${photo.filename}`;
     document.getElementById("lightbox-counter").textContent = `${state.lightboxIndex + 1} / ${state.lightboxList.length}`;
     document.getElementById("lightbox-title").innerHTML = biHtml(photo.nameHi, photo.nameEn);
     document.getElementById("lightbox-desc").innerHTML = biHtml(photo.descHi, photo.descEn);

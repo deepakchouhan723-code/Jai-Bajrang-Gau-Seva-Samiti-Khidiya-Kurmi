@@ -444,7 +444,6 @@
               <span class="poster-badge badge-income" data-i18n="posterIncomeBadge"></span>
             </div>
             <div class="poster-body">
-              <span class="poster-file-label">aavak-rashi-income-poster.jpg</span>
               <h3 data-i18n="posterIncomeTitle"></h3>
               <p data-i18n="posterIncomeDesc"></p>
               <button type="button" class="btn btn-maroon btn-sm" data-open-poster="income" data-i18n="btnViewFull"></button>
@@ -457,7 +456,6 @@
               <span class="poster-badge badge-expense" data-i18n="posterExpenseBadge"></span>
             </div>
             <div class="poster-body">
-              <span class="poster-file-label">javak-kharch-expense-poster.jpg</span>
               <h3 data-i18n="posterExpenseTitle"></h3>
               <p data-i18n="posterExpenseDesc"></p>
               <button type="button" class="btn btn-maroon btn-sm" data-open-poster="expense" data-i18n="btnViewFull"></button>
@@ -535,13 +533,11 @@
           </div>
 
           <div class="donor-posters-row">
-            <figure class="donor-poster-card" data-lightbox-id="donor-list-2" role="button" tabindex="0">
-              <img src="images/doner2.jpg" alt="Donor List 2" loading="lazy" />
-              <figcaption>doner2.jpg</figcaption>
+            <figure class="donor-poster-card" data-lightbox-id="donor-list-2" role="button" tabindex="0" aria-label="View donor list">
+              <img src="images/doner2.jpg" alt="दान दाता सूची" loading="lazy" />
             </figure>
-            <figure class="donor-poster-card" data-lightbox-id="donor-list-1" role="button" tabindex="0">
-              <img src="images/doner1.jpg" alt="Donor List 1" loading="lazy" />
-              <figcaption>doner1.jpg</figcaption>
+            <figure class="donor-poster-card" data-lightbox-id="donor-list-1" role="button" tabindex="0" aria-label="View donor list">
+              <img src="images/doner1.jpg" alt="दान दाता सूची" loading="lazy" />
             </figure>
           </div>
         </div>
@@ -556,6 +552,18 @@
             <span class="section-kicker" data-i18n="noticesKicker"></span>
             <h2 class="section-title" data-i18n="noticesTitle"></h2>
             <p class="section-desc" data-i18n="noticesDesc"></p>
+          </div>
+
+          <div class="news-cuttings-section">
+            <h3 class="news-cuttings-heading" data-i18n="newsCuttingsTitle"></h3>
+            <div class="news-cuttings-grid">
+              <figure class="news-cutting-card" data-lightbox-id="news-cutting-1" role="button" tabindex="0" aria-label="View news cutting">
+                <img src="images/news2.jpg" alt="जय बजरंग गौशाला समिति समाचार कटिंग" loading="lazy" />
+              </figure>
+              <figure class="news-cutting-card" data-lightbox-id="news-cutting-2" role="button" tabindex="0" aria-label="View news cutting">
+                <img src="images/newa3.jpg" alt="जागरण समाचार कटिंग" loading="lazy" />
+              </figure>
+            </div>
           </div>
 
           <div class="notices-grid" id="notices-grid"></div>
@@ -935,7 +943,6 @@
       <div class="lightbox-caption">
         <div class="lightbox-meta-row">
           <span class="lightbox-badge" id="lightbox-badge"></span>
-          <span class="lightbox-filename" id="lightbox-filename"></span>
           <span class="lightbox-counter" id="lightbox-counter"></span>
         </div>
         <h3 id="lightbox-title"></h3>
